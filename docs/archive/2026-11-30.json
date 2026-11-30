@@ -1,0 +1,863 @@
+{
+  "date": "2026-11-30",
+  "sentiment": {
+    "label": "risk_on",
+    "score": 5,
+    "reason_it": "Il VIX a 23.81 (-11,16%) indica un mercato difensivo ma non in panico; il S&P 500 è +1,60% e il STOXX 600 +1,06%, segnalando un forte impulso equity. Il DXY a 104,20 (+0,19%) resta moderatamente forte, penalizzando gli asset risk, ma la contrazione del TLT (-1,18%) e il ribasso del Brent (-3,39%) supportano il bias rialzista. La guerra in Ucraina e i combattimenti in Iraq aggiungono pressione geopolitica (massimo 2 punti), ma l'ampio slancio dei mercati azionari e la riduzione del VIX prevalgono, giustificando un rating risk_on.",
+    "reason_en": "The VIX at 23.81 (-11.16%) shows a defensive market but not panic; the S&P 500 is +1.60% and the STOXX 600 +1.06%, indicating strong equity momentum. The DXY at 104.20 (+0.19%) stays modestly strong, weighing on risk assets, yet the TLT drop (-1.18%) and Brent decline (-3.39%) back a bullish tilt. Ongoing war in Ukraine and fighting in Iraq add geopolitical pressure (max 2 points), but the broad equity rally and falling VIX dominate, supporting a risk_on rating."
+  },
+  "market_impact_summary": {
+    "it": "Le azioni globali spingono al rialzo: S&P 500 +1,60%, STOXX 600 +1,06% e FTSE MIB +1,89%. Il Brent scende a $92,20 (-3,39%) riducendo l'inflazione energetica, mentre l'oro sale a $3.687 (+1,31%) in un contesto di tassi reali ancora elevati. Il TLT 20Y perde -1,18% (tassi in aumento) e il DXY guadagna +0,19%, fattori tradizionalmente bearish per i risk assets, ma la compressione del VIX (-11,16%) indica un ritorno al risk‑on. Le view istituzionali di BlackRock sottolineano la continuità del rally azionario, mentre Goldman Sachs prevede un allentamento del prezzo del petrolio nel 2027, supportando ulteriormente l'ottimismo sui mercati azionari.",
+    "en": "Global equities drive higher: S&P 500 +1.60%, STOXX 600 +1.06% and FTSE MIB +1.89%. Brent falls to $92.20 (-3.39%) easing energy inflation, while gold climbs to $3,687 (+1.31%) amid still‑elevated real rates. The 20Y TLT drops -1.18% (rising rates) and the DXY gains +0.19%, traditionally bearish for risk assets, but the VIX compression (-11.16%) signals a shift back to risk‑on. BlackRock’s institutional outlook highlights the persistence of the equity rally, and Goldman Sachs forecasts oil price easing in 2027, further bolstering market optimism."
+  },
+  "audio_narrative_it": [
+    {
+      "id": "intro",
+      "title": "Apertura",
+      "text": "Buongiorno, benvenuti al Morning Briefing di Price Alert."
+    },
+    {
+      "id": "asia",
+      "title": "Mercati Asiatici",
+      "text": "Il Nikkei ha chiuso in rialzo del 2,3%, Shanghai in rialzo del 1,6%."
+    },
+    {
+      "id": "occidente",
+      "title": "Mercati Occidentali",
+      "text": "S&P 500 in rialzo dell’1,6%, VIX in calo dell’11,2%, DXY in rialzo dello 0,2%, oro in rialzo del 1,3%, Brent in calo del 3,4%, US 10Y Yield in rialzo del 1,8%, BTP 10Y stabile, Euro STOXX 50 in apertura positiva."
+    },
+    {
+      "id": "geopolitica",
+      "title": "Geopolitica",
+      "text": "Outlook Oil indica un rallentamento previsto per il 2027 a causa della discontinuità a Hormuz, potenzialmente spingendo i prezzi al rialzo."
+    },
+    {
+      "id": "macro",
+      "title": "Macro ed Economia",
+      "text": "nessun dato macro rilevante in uscita oggi"
+    },
+    {
+      "id": "crypto",
+      "title": "Criptovalute",
+      "text": "Passiamo ora al comparto degli asset digitali. Bitcoin si muove al 0,98%, con un inflow netto di ETF di tre milioni e ottanta mila dollari. Ethereum cresce del 1,27%, Solana al 1,50% e BNB al 0,74%, tutti sotto la soglia del 2%. Fear & Greed Index è a 19, classificato come Extreme Fear, suggerendo cautela sugli investitori."
+    },
+    {
+      "id": "close",
+      "title": "Chiusura",
+      "text": "Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert"
+    }
+  ],
+  "audio_script_it": "Buongiorno, benvenuti al Morning Briefing di Price Alert.\n\nIl Nikkei ha chiuso in rialzo del 2,3%, Shanghai in rialzo del 1,6%.\n\nS&P 500 in rialzo dell’1,6%, VIX in calo dell’11,2%, DXY in rialzo dello 0,2%, oro in rialzo del 1,3%, Brent in calo del 3,4%, US 10Y Yield in rialzo del 1,8%, BTP 10Y stabile, Euro STOXX 50 in apertura positiva.\n\nOutlook Oil indica un rallentamento previsto per il 2027 a causa della discontinuità a Hormuz, potenzialmente spingendo i prezzi al rialzo.\n\nnessun dato macro rilevante in uscita oggi\n\nPassiamo ora al comparto degli asset digitali. Bitcoin si muove al 0,98%, con un inflow netto di ETF di tre milioni e ottanta mila dollari. Ethereum cresce del 1,27%, Solana al 1,50% e BNB al 0,74%, tutti sotto la soglia del 2%. Fear & Greed Index è a 19, classificato come Extreme Fear, suggerendo cautela sugli investitori.\n\nPer approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert",
+  "audio_narrative_en": [
+    {
+      "id": "intro",
+      "title": "Opening",
+      "text": "Good morning, welcome to the Price Alert Morning Briefing."
+    },
+    {
+      "id": "asia",
+      "title": "Asian Markets",
+      "text": "The Nikkei closed up 2.3%, Shanghai up 1.6%."
+    },
+    {
+      "id": "occidente",
+      "title": "Western Markets",
+      "text": "S&P 500 up 1.6%, VIX down 11.2%, DXY up 0.2%, gold up 1.3%, Brent down 3.4%, US 10Y Yield up 1.8%, BTP 10Y stable, Euro STOXX 50 opened positive."
+    },
+    {
+      "id": "geopolitica",
+      "title": "Geopolitics",
+      "text": "Oil Outlook indicates a slowdown expected in 2027 due to discontinuity at Hormuz, potentially pushing prices higher."
+    },
+    {
+      "id": "macro",
+      "title": "Macroeconomics",
+      "text": "No significant macro data released today."
+    },
+    {
+      "id": "crypto",
+      "title": "Cryptocurrencies",
+      "text": "Let's pivot to the cryptocurrency markets. Bitcoin is up 0.98%, with a net ETF inflow of three million and eighty thousand dollars. Ethereum up 1.27%, Solana up 1.50% and BNB up 0.74%, all below the 2% threshold. Fear & Greed Index is at 19, classified as Extreme Fear, suggesting caution for investors."
+    },
+    {
+      "id": "close",
+      "title": "Closing",
+      "text": "For deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. A greeting from Price Alert."
+    }
+  ],
+  "audio_script_en": "Good morning, welcome to the Price Alert Morning Briefing.\n\nThe Nikkei closed up 2.3%, Shanghai up 1.6%.\n\nS&P 500 up 1.6%, VIX down 11.2%, DXY up 0.2%, gold up 1.3%, Brent down 3.4%, US 10Y Yield up 1.8%, BTP 10Y stable, Euro STOXX 50 opened positive.\n\nOil Outlook indicates a slowdown expected in 2027 due to discontinuity at Hormuz, potentially pushing prices higher.\n\nNo significant macro data released today.\n\nLet's pivot to the cryptocurrency markets. Bitcoin is up 0.98%, with a net ETF inflow of three million and eighty thousand dollars. Ethereum up 1.27%, Solana up 1.50% and BNB up 0.74%, all below the 2% threshold. Fear & Greed Index is at 19, classified as Extreme Fear, suggesting caution for investors.\n\nFor deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. A greeting from Price Alert.",
+  "market_data_raw": {
+    "dxy": {
+      "value": "104.20",
+      "change": "+0.19%"
+    },
+    "eur_usd": {
+      "value": "1.09",
+      "change": "-0.51%"
+    },
+    "sp500": {
+      "value": "7297.49",
+      "change": "+1.60%"
+    },
+    "nasdaq": {
+      "value": "24,130",
+      "change": "+2.31%"
+    },
+    "dow": {
+      "value": "50,775",
+      "change": "+1.18%"
+    },
+    "vix": {
+      "value": "23.81",
+      "change": "-11.16%"
+    },
+    "tlt": {
+      "value": "81.27",
+      "change": "-1.18%"
+    },
+    "us_10y": {
+      "value": "4.93%",
+      "change": "+1.82%"
+    },
+    "gold": {
+      "value": "$3687.10/oz",
+      "change": "+1.31%"
+    },
+    "btcusd": {
+      "value": "$60,059",
+      "change": "+1.24%"
+    },
+    "oil_brent": {
+      "value": "$92.20",
+      "change": "-3.39%"
+    },
+    "stoxx_600": {
+      "value": "63.95",
+      "change": "+1.06%"
+    },
+    "ftse_mib": {
+      "value": "49,276",
+      "change": "+1.89%"
+    },
+    "nikkei": {
+      "value": "60,041",
+      "change": "+2.26%"
+    },
+    "shanghai": {
+      "value": "3663.06",
+      "change": "+1.57%"
+    },
+    "hang_seng": {
+      "value": "22,917",
+      "change": "+0.98%"
+    },
+    "europe_futures": {
+      "status": "available",
+      "instrument": "EURO STOXX 50 Futures Roll Index",
+      "source": "Yahoo Finance",
+      "source_symbol": "03V9.Z",
+      "price": 2076.406,
+      "previous_close": 2035.88,
+      "change_pct": 1.991,
+      "quote_time_utc": "2026-11-30T06:27:14+00:00",
+      "age_minutes": 15.0,
+      "delayed_by_minutes": null,
+      "summary_it": "I futures sull’EURO STOXX 50 indicano un avvio europeo positivo."
+    },
+    "btp_10y": {
+      "value": "4.68%",
+      "change": "N/A"
+    },
+    "btp_bund_spread": {
+      "value": "126 bp",
+      "change": ""
+    },
+    "global_m2": {
+      "value": "$23.5T",
+      "change": "expanding 📈 | US YoY: +5.9% YoY"
+    },
+    "btc_etf_flow": {
+      "value": "$+3.8M",
+      "change": "📈 Reversal Up"
+    },
+    "btc_etf_data": {
+      "last_update": "2026-09-11",
+      "net_flow_usd_m": 3.8,
+      "status": "POSITIVE",
+      "trend_indicator": "📈 Reversal Up",
+      "prev_flow_usd_m": -282.7,
+      "week_sum_m": -445.7,
+      "prev_week_sum_m": 986.7,
+      "week_delta_m": -1432.4,
+      "scraped_at": "2026-09-11T23:53:48.299311Z",
+      "source": "Farside",
+      "message": "🟢 Inflow: +3.8M$",
+      "total_btc": 1268341.0,
+      "total_aum_bn": 97.879407715,
+      "pct_of_21m": 6.04,
+      "btc_dominance": 58.27128197298697,
+      "total_market_cap": 2655030309791.596
+    },
+    "crypto": {
+      "fear_greed": {
+        "value": "19",
+        "class": "Extreme Fear"
+      },
+      "prices": {
+        "BTC": {
+          "value": "$60,071",
+          "change": "+0.98%"
+        },
+        "ETH": {
+          "value": "$1,672",
+          "change": "+1.27%"
+        },
+        "SOL": {
+          "value": "$71.95",
+          "change": "+1.50%"
+        },
+        "BNB": {
+          "value": "$556.19",
+          "change": "+0.74%"
+        }
+      }
+    },
+    "macro_calendar": {
+      "cpi": {
+        "label": "CPI YoY USA",
+        "label_it": "CPI YoY USA",
+        "label_en": "CPI YoY USA",
+        "value": "4.1%",
+        "previous": "4.0%",
+        "release_date": "2026-10-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "core_cpi": {
+        "label": "Core CPI YoY USA",
+        "label_it": "Core CPI YoY USA",
+        "label_en": "Core CPI YoY USA",
+        "value": "2.9%",
+        "previous": "2.8%",
+        "release_date": "2026-10-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "nfp": {
+        "label": "Non-Farm Payrolls",
+        "label_it": "Non-Farm Payrolls",
+        "label_en": "Non-Farm Payrolls",
+        "value": "+165K",
+        "previous": "+60K",
+        "release_date": "2026-10-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "unemployment": {
+        "label": "Tasso Disoccupazione USA",
+        "label_it": "Tasso Disoccupazione USA",
+        "label_en": "Unemployment Rate USA",
+        "value": "4.1%",
+        "previous": "4.2%",
+        "release_date": "2026-10-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "pce_core": {
+        "label": "PCE Core YoY",
+        "label_it": "PCE Core YoY",
+        "label_en": "PCE Core YoY",
+        "value": "3.3%",
+        "previous": "3.1%",
+        "release_date": "2026-10-01",
+        "status": "released",
+        "next_release": "2026-12-23"
+      },
+      "fed_funds": {
+        "label": "Tasso Fed Funds",
+        "label_it": "Tasso Fed Funds",
+        "label_en": "Fed Funds Rate",
+        "value": "3.75% - 4.00%",
+        "release_date": "2026-11-04",
+        "status": "released",
+        "next_release": "2026-12-16",
+        "previous": "3.50% - 3.75%"
+      },
+      "gdp": {
+        "label": "PIL QoQ USA",
+        "label_it": "PIL QoQ USA",
+        "label_en": "GDP QoQ USA",
+        "value": "4.3%",
+        "previous": "2.2%",
+        "status": "upcoming",
+        "next_release": "2026-10-29"
+      }
+    },
+    "macro_calendar_eu": {
+      "gdp_eu": {
+        "label": "PIL QoQ Eurozona",
+        "label_it": "PIL QoQ Eurozona",
+        "label_en": "GDP QoQ Eurozone",
+        "value": "0.4%",
+        "previous": "0.6%",
+        "release_date": "2026-Q3",
+        "status": "released",
+        "next_release": "2026-10-30",
+        "region": "EU"
+      },
+      "ecb_rate": {
+        "label": "Tasso BCE (Depositi)",
+        "label_it": "Tasso BCE (Depositi)",
+        "label_en": "ECB Rate (Deposit)",
+        "value": "2.50%",
+        "release_date": "2026-10-29",
+        "status": "released",
+        "next_release": "2026-12-10",
+        "region": "EU",
+        "previous": "2.25%"
+      },
+      "cpi_eu": {
+        "label": "CPI Eurozona",
+        "label_it": "CPI Eurozona",
+        "label_en": "Eurozone CPI",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "unemployment_eu": {
+        "label": "Disoccupazione EU",
+        "label_it": "Disoccupazione EU",
+        "label_en": "EU Unemployment",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "ecb_refi_rate": {
+        "label": "Tasso BCE (Refi/Mutui)",
+        "label_it": "Tasso BCE (Refi/Mutui)",
+        "label_en": "ECB Rate (Refi)",
+        "value": "2.65%",
+        "status": "released",
+        "region": "EU",
+        "previous": "2.40%"
+      }
+    },
+    "fed_target_range": {
+      "value": "3.75% - 4.00%",
+      "release_date": "2026-11-29",
+      "previous": "3.50% - 3.75%"
+    }
+  },
+  "articles": [
+    {
+      "title": "Europe needs to learn to choose greed over fear",
+      "url": "https://www.ft.com/content/99ba356f-6c2f-4459-bf63-a413af583214?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Both China and the US demonstrate how eminently possible it is to break new ground in industry and technology",
+      "date": "2026-11-29T13:00:00+00:00",
+      "relevance_score": 0.8,
+      "title_it": "L'Europa deve imparare a scegliere l'avidità rispetto alla paura",
+      "title_en": "Europe needs to learn to choose greed over fear",
+      "summary_it": "L'autore sostiene che l'Europa dovrebbe privilegiare l'avidità per stimolare crescita economica.",
+      "summary_en": "The author argues Europe should favor greed to boost economic growth.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Eurozone equities"
+        ]
+      }
+    },
+    {
+      "title": "Wartime central banking in a European democracy",
+      "url": "https://www.piie.com/events/2026/wartime-central-banking-european-democracy",
+      "source": "PIIE",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Ukraine has faced Russian aggression and occupation of part of its territory since 2014 and full-scale war since February 2022. The war has also affected the National Bank of Ukraine (NBU), both as monetary authority and as the country's bank regulator and supervisor. It also interacted with the aftermath of an intense banking sector restructuring in the mid-2010s. What challenges has the war created for banks, other financial institutions, and the monetary authority itself? How has the NBU managed the macroeconomic uncertainty associated with Ukraine's acute dependency on external financial…",
+      "date": "2026-12-09T14:00:00+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Banca centrale di guerra in una democrazia europea",
+      "title_en": "Wartime central banking in a European democracy",
+      "summary_it": "Analisi dell'impatto della guerra in Ucraina sulla politica monetaria della Banca nazionale ucraina.",
+      "summary_en": "Analysis of the war's impact on Ukraine's central bank monetary policy.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Euro",
+          "Ukrainian hryvnia"
+        ]
+      }
+    },
+    {
+      "title": "Will US jobs data ease calls for higher interest rates?",
+      "url": "https://www.ft.com/content/567a3d79-2502-4cd3-8e28-5d57f2841261?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Market Questions is the FT’s guide to the week ahead",
+      "date": "2026-11-29T12:00:00+00:00",
+      "relevance_score": 0.5,
+      "title_it": "I dati sull'occupazione statunitense ridurranno le pressioni sui tassi?",
+      "title_en": "Will US jobs data ease calls for higher interest rates?",
+      "summary_it": "Domanda se i dati occupazionali americani possano ridurre le richieste di aumenti dei tassi.",
+      "summary_en": "Question whether US jobs data could lessen calls for higher interest rates.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500",
+          "US Dollar"
+        ]
+      }
+    },
+    {
+      "title": "Japan's regional banks roiled by rising rates after three-decade lull",
+      "url": "https://asia.nikkei.com/business/markets/trading-asia/japan-s-regional-banks-roiled-by-rising-rates-after-three-decade-lull",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Japan's regional banks roiled by rising rates after three-decade lull",
+      "date": "2026-11-30T06:42:01.247882+00:00",
+      "relevance_score": 0.85,
+      "title_it": "Le banche regionali giapponesi scosse dall'aumento dei tassi dopo tre decenni di calma",
+      "title_en": "Japan's regional banks roiled by rising rates after three-decade lull",
+      "summary_it": "L'aumento dei tassi in Giappone mette sotto pressione le banche regionali, minacciando i loro margini.",
+      "summary_en": "Rising rates in Japan pressure regional banks, threatening their margins.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Japanese equities",
+          "JPY"
+        ]
+      }
+    },
+    {
+      "title": "Banco Bpm, l’avvertimento della Bce sulle nozze con l’Agricole: “Evitare conflitti d’interesse”",
+      "url": "https://www.repubblica.it/economia/2026/11/29/news/bce_lettera_bpm_credit_agricole_cda-425757925/?rss",
+      "source": "Repubblica Economia",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "In una missiva, la Banca centrale europea chiede all’ex Popolare di Milano che gli amministratori incompatibili non partecipino alle decisioni sull'integrazione. Nell'ultimo cda, è uscito solo Foletti",
+      "date": "2026-11-29T00:00:00+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Banco BPM: avvertimento BCE su conflitti di interesse nell'integrazione con Agricole",
+      "title_en": "Banco Bpm, ECB warning on conflicts of interest in merger with Agricole",
+      "summary_it": "Il BCE avverte Banco BPM di evitare conflitti d'interesse nella fusione con Agricole.",
+      "summary_en": "ECB warns Banco BPM to avoid conflicts of interest in merger with Agricole.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Italian banking stocks"
+        ]
+      }
+    },
+    {
+      "title": "High Stakes in Iraq’s Push to Reclaim Jurf al-Sakhar",
+      "url": "https://www.crisisgroup.org/qna/middle-east-north-africa/iraq/high-stakes-iraqs-push-reclaim-jurf-al-sakhar",
+      "source": "International Crisis Group",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "On 20 November, Iraqi government forces entered Jurf al-Sakhar, a stronghold of the Iran-backed group Kata’ib Hizbollah. In this Q&A, Crisis Group expert Lahib Higel explains the circumstances that allowed Prime Minister Ali al-Zaidi to restore state authority in this area.",
+      "date": "2026-11-30T06:41:59.316029+00:00",
+      "relevance_score": 0.4,
+      "title_it": "Alti rischi nella riconquista irachena di Jurf al‑Sakhar",
+      "title_en": "High Stakes in Iraq’s Push to Reclaim Jurf al‑Sakhar",
+      "summary_it": "La riconquista di Jurf al‑Sakhar da parte dell'Iraq comporta rischi geopolitici e di sicurezza.",
+      "summary_en": "Iraq's effort to retake Jurf al‑Sakhar carries geopolitical and security risks.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Oil prices"
+        ]
+      }
+    },
+    {
+      "title": "Algérie-Sahel : questions sur un retour en force",
+      "url": "https://www.crisisgroup.org/fr/pod/africa/sahel/algerie-sahel-questions-sur-un-retour-en-force",
+      "source": "International Crisis Group",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Dans cet épisode d’ Afrique 360° , Enrica Picco et Rinaldo Depagne reçoivent Ibrahim Yahaya Ibrahim, Directeur Adjoint du Projet Sahel, Ibrahim Maïga, Conseiller Spécial pour le Sahel et Michaël Ayari, Analyste Senior pour la Tunisie et l’Algérie à Crisis Group, pour parler du déploiement de troupes algériennes au Niger et des répercussions de cette présence militaire sur les équilibres sécuritaires au Sahel.",
+      "date": "2026-11-30T06:41:59.317244+00:00",
+      "relevance_score": 0.4,
+      "title_it": "Algeria‑Sahel: domande su un ritorno in forza",
+      "title_en": "Algeria‑Sahel: questions on a comeback",
+      "summary_it": "Discussione sul possibile ritorno di influenza dell'Algeria nella regione Sahel.",
+      "summary_en": "Discussion on Algeria's potential resurgence of influence in the Sahel region.",
+      "market_impact": {
+        "direction": "mixed",
+        "magnitude": "low",
+        "assets_affected": [
+          "Regional equities"
+        ]
+      }
+    },
+    {
+      "title": "North Korea's Kim Jong Un to visit China 'soon' at invitation of Xi",
+      "url": "https://asia.nikkei.com/politics/international-relations/north-korea-s-kim-jong-un-to-visit-china-soon-at-invitation-of-xi",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "North Korea's Kim Jong Un to visit China 'soon' at invitation of Xi",
+      "date": "2026-11-30T06:42:01.247434+00:00",
+      "relevance_score": 0.4,
+      "title_it": "Kim Jong Un visiterà presto la Cina su invito di Xi",
+      "title_en": "North Korea's Kim Jong Un to visit China 'soon' at invitation of Xi",
+      "summary_it": "Kim Jong Un dovrebbe recarsi in Cina, segnale di stretta diplomatica tra i due paesi.",
+      "summary_en": "Kim Jong Un is expected to visit China, indicating tighter diplomatic ties.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Asian equities"
+        ]
+      }
+    },
+    {
+      "title": "Azerbaijan’s Oil Decline Is Changing Europe’s Favourite Barrel",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Azerbaijans-Oil-Decline-Is-Changing-Europes-Favourite-Barrel.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "Europe-bound loadings of Azeri BTC from Ceyhan are on course to reach a 16-month high of around 480,000 b/d in November, with Italy expected to take roughly 350,000 b/d, or nearly three-quarters of the total. The rise follows a strong October performance of the grade, when its premium to Dated Brent reached a record of around $20/bbl in the middle of the month. For European buyers, the appeal of the BTC blend lies in its short voyage to key refining markets and the grade’s yield characteristics. The 1,768-kilometer Baku–Tbilisi–Ceyhan…",
+      "date": "2026-11-30T00:00:00+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Il calo del petrolio azero cambia la preferenza europea per il barrel",
+      "title_en": "Azerbaijan’s Oil Decline Is Changing Europe’s Favourite Barrel",
+      "summary_it": "Il calo della produzione azera spinge l'Europa a rivedere le sue fonti di approvvigionamento di petrolio.",
+      "summary_en": "Azerbaijan's oil decline pushes Europe to reassess its oil supply sources.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Brent",
+          "European oil stocks"
+        ]
+      }
+    },
+    {
+      "title": "Airlines Sell Their Own Jets to Survive the Fuel Shock",
+      "url": "https://oilprice.com/Energy/Energy-General/Airlines-Sell-Their-Own-Jets-to-Survive-the-Fuel-Shock.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "Oil prices have pulled back considerably from recent highs, with U.S. restraint from escalating military action in the Middle East after the midterm elections easing fears of wider conflict and helping unwind some geopolitical risk premiums. Brent crude was trading at $95.00 per barrel at 2:50 p.m. ET on Friday, sharply lower from ~$115/bbl just 30 days ago, while WTI crude, at $82.96, has declined by a comparable margin. Not surprisingly, motorists are now enjoying some reprieve at the pump, with gasoline prices averaging $3.54 per gallon across…",
+      "date": "2026-11-29T23:00:00+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Compagnie aeree vendono i propri jet per sopravvivere allo shock carburante",
+      "title_en": "Airlines Sell Their Own Jets to Survive the Fuel Shock",
+      "summary_it": "Le compagnie aeree liquidano jet per mitigare l'impatto dei prezzi del carburante.",
+      "summary_en": "Airlines are selling jets to mitigate the impact of fuel price shocks.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Airline stocks",
+          "Oil"
+        ]
+      }
+    },
+    {
+      "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
+      "url": "https://www.coindesk.com/policy/2026/11/28/russia-s-crypto-pivot-shows-sanctions-work-as-evasion-networks-evolve-latvia-fiu-says",
+      "source": "CoinDesk",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
+      "date": "2026-11-29T22:37:00+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Il pivot crypto della Russia dimostra l'efficacia delle sanzioni, secondo la FIU lettone",
+      "title_en": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
+      "summary_it": "La FIU lettone afferma che la Russia usa le criptovalute per aggirare le sanzioni, confermando la loro efficacia.",
+      "summary_en": "Latvia's FIU says Russia's crypto shift shows sanctions work as evasion networks evolve.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Crypto markets"
+        ]
+      }
+    },
+    {
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "date": "2026-11-30T06:00:00+00:00",
+      "relevance_score": 0.4,
+      "title_it": "Cosa è successo oggi nel mondo crypto",
+      "title_en": "Here’s what happened in crypto today",
+      "summary_it": "Riepilogo quotidiano delle notizie che influenzano Bitcoin, DeFi e regolamentazione.",
+      "summary_en": "Daily roundup of news affecting Bitcoin, DeFi, and regulation.",
+      "market_impact": {
+        "direction": "mixed",
+        "magnitude": "low",
+        "assets_affected": [
+          "Crypto markets"
+        ]
+      }
+    },
+    {
+      "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
+      "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
+      "source": "CoinDesk",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
+      "date": "2026-11-28T19:06:11+00:00",
+      "relevance_score": 0.4,
+      "title_it": "La Banca centrale lettone respinge piani per riserve in bitcoin, cauta sulla tokenizzazione",
+      "title_en": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
+      "summary_it": "La Banca centrale lettone rifiuta l'uso di bitcoin come riserva, mostrando prudenza verso la tokenizzazione.",
+      "summary_en": "Latvia's central bank rejects bitcoin reserves, showing caution on tokenization.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Crypto markets"
+        ]
+      }
+    },
+    {
+      "title": "OutlooksOil Is Estimated to Ease in 2027 as Suppliers Adapt to Hormuz DisruptionNov 18, 2026",
+      "url": "https://www.goldmansachs.com/insights/articles/oil-is-estimated-to-ease-in-2027-as-suppliers-adapt-to-hormuz-disruption",
+      "source": "Goldman Sachs Insights",
+      "tier": 2,
+      "category": "mercati",
+      "snippet": "",
+      "date": "2026-11-30T06:42:06.334245+00:00",
+      "relevance_score": 0.35000000000000003,
+      "title_it": "Le prospettive del petrolio prevedono un allentamento entro il 2027",
+      "title_en": "Outlook: Oil Is Estimated to Ease in 2027 as Suppliers Adapt to Hormuz Disruption",
+      "summary_it": "Analisi prevede un calo dei prezzi del petrolio entro il 2027 grazie all'adattamento dei fornitori.",
+      "summary_en": "Analysis forecasts oil price easing by 2027 as suppliers adapt to Hormuz disruption.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Oil"
+        ]
+      }
+    },
+    {
+      "title": "OutlooksUS Stocks Are Predicted to Extend Their Historic Rally as Gains ModerateNov 19, 2026",
+      "url": "https://www.goldmansachs.com/insights/articles/us-stocks-predicted-to-extend-historic-rally-as-gains-moderate",
+      "source": "Goldman Sachs Insights",
+      "tier": 2,
+      "category": "mercati",
+      "snippet": "",
+      "date": "2026-11-30T06:42:06.334157+00:00",
+      "relevance_score": 0.2,
+      "title_it": "Le azioni statunitiane dovrebbero proseguire il rally storico, ma con guadagni moderati",
+      "title_en": "Outlook: US Stocks Are Predicted to Extend Their Historic Rally as Gains Moderate",
+      "summary_it": "Previsione di un proseguimento del rally azionario USA, sebbene i rendimenti si moderino.",
+      "summary_en": "Forecast of continued US stock rally, though gains are expected to moderate.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "Our approach to sustainability",
+      "url": "https://www.blackrock.com/corporate/insights/thought-leadership/our-approach-to-sustainability",
+      "source": "BlackRock Investment Institute",
+      "tier": 2,
+      "category": "mercati",
+      "snippet": "",
+      "date": "2026-11-30T06:42:06.067961+00:00",
+      "relevance_score": 0.0,
+      "title_it": "Il nostro approccio alla sostenibilità",
+      "title_en": "Our approach to sustainability",
+      "summary_it": "BlackRock descrive la sua strategia di investimento sostenibile.",
+      "summary_en": "BlackRock outlines its sustainable investment strategy.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "ESG funds"
+        ]
+      }
+    },
+    {
+      "title": "Global investment outlook",
+      "url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/outlook",
+      "source": "BlackRock Investment Institute",
+      "tier": 2,
+      "category": "mercati",
+      "snippet": "",
+      "date": "2026-11-30T06:42:06.067998+00:00",
+      "relevance_score": 0.0,
+      "title_it": "Prospettive globali di investimento",
+      "title_en": "Global investment outlook",
+      "summary_it": "BlackRock presenta le sue previsioni di investimento a livello globale.",
+      "summary_en": "BlackRock presents its global investment outlook.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Global equities"
+        ]
+      }
+    },
+    {
+      "title": "There's nothing passive about performance like this.",
+      "url": "https://www.pimco.com/us/en/investment-strategies/core-bonds",
+      "source": "PIMCO Insights",
+      "tier": 3,
+      "category": "finanza",
+      "snippet": "",
+      "date": "2026-11-30T06:42:07.161933+00:00",
+      "relevance_score": 0.0,
+      "title_it": "Niente di passivo nella performance di questo investimento",
+      "title_en": "There's nothing passive about performance like this.",
+      "summary_it": "PIMCO evidenzia risultati di investimento attivi superiori alla media.",
+      "summary_en": "PIMCO highlights active investment performance surpassing averages.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Fixed income"
+        ]
+      }
+    },
+    {
+      "title": "Charting the Year Ahead: Investment Ideas for 2027",
+      "url": "https://www.pimco.com/us/en/insights/charting-the-year-ahead-investment-ideas-for-2027",
+      "source": "PIMCO Insights",
+      "tier": 3,
+      "category": "finanza",
+      "snippet": "",
+      "date": "2026-11-30T06:42:07.162020+00:00",
+      "relevance_score": 0.0,
+      "title_it": "Idee di investimento per il 2027: prospettive annuali",
+      "title_en": "Charting the Year Ahead: Investment Ideas for 2027",
+      "summary_it": "PIMCO propone temi di investimento per il 2027, puntando su crescita e inflazione moderata.",
+      "summary_en": "PIMCO proposes 2027 investment themes focusing on growth and moderate inflation.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Multi‑asset portfolios"
+        ]
+      }
+    }
+  ],
+  "audio_manifest_it": {
+    "schema_version": 1,
+    "date": "2026-11-30",
+    "language": "it",
+    "audio_url": "audio/briefing_20261130.mp3",
+    "duration_ms": 77847,
+    "sha256": "a451828f27351826be9cb6ef0f546e934ed859227ae58202296cb0c5a4fde958",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Apertura",
+        "start_ms": 0,
+        "end_ms": 3746
+      },
+      {
+        "id": "asia",
+        "title": "Mercati Asiatici",
+        "start_ms": 3746,
+        "end_ms": 9629
+      },
+      {
+        "id": "occidente",
+        "title": "Mercati Occidentali",
+        "start_ms": 9629,
+        "end_ms": 32706
+      },
+      {
+        "id": "geopolitica",
+        "title": "Geopolitica",
+        "start_ms": 32706,
+        "end_ms": 41456
+      },
+      {
+        "id": "macro",
+        "title": "Macro ed Economia",
+        "start_ms": 41456,
+        "end_ms": 44447
+      },
+      {
+        "id": "crypto",
+        "title": "Criptovalute",
+        "start_ms": 44447,
+        "end_ms": 70160
+      },
+      {
+        "id": "close",
+        "title": "Chiusura",
+        "start_ms": 70160,
+        "end_ms": 77846
+      }
+    ]
+  },
+  "audio_manifest_en": {
+    "schema_version": 1,
+    "date": "2026-11-30",
+    "language": "en",
+    "audio_url": "audio/briefing_20261130_en.mp3",
+    "duration_ms": 78205,
+    "sha256": "9a8dbe0fb6a0ac39bc622fe61752bd308d2eaaf479398d10514980d6dabfb32c",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Opening",
+        "start_ms": 0,
+        "end_ms": 4547
+      },
+      {
+        "id": "asia",
+        "title": "Asian Markets",
+        "start_ms": 4547,
+        "end_ms": 10314
+      },
+      {
+        "id": "occidente",
+        "title": "Western Markets",
+        "start_ms": 10314,
+        "end_ms": 28317
+      },
+      {
+        "id": "geopolitica",
+        "title": "Geopolitics",
+        "start_ms": 28317,
+        "end_ms": 37102
+      },
+      {
+        "id": "macro",
+        "title": "Macroeconomics",
+        "start_ms": 37102,
+        "end_ms": 41289
+      },
+      {
+        "id": "crypto",
+        "title": "Cryptocurrencies",
+        "start_ms": 41289,
+        "end_ms": 68941
+      },
+      {
+        "id": "close",
+        "title": "Closing",
+        "start_ms": 68941,
+        "end_ms": 78205
+      }
+    ]
+  }
+}
