@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "sentiment": {
-    "label": "risk_off",
-    "score": 5,
-    "reason_it": "Il VIX a 18,38 (in calo del 4,57%) indica un mercato meno difensivo, ma il DXY a 105,04 (+0,20%) resta forte, penalizzando le asset rischiose. L'S&P 500 è a 7.401,26 (-0,04%) e il Brent a $92,12 (-3,37%) segnano pressione su equity e commodity. La guerra in Ucraina e le tensioni energetiche legate all'Iran conferiscono un ulteriore peso bearish, spostando il sentiment verso risk-off.",
-    "reason_en": "The VIX at 18.38 (down 4.57%) suggests a less defensive market, yet the DXY at 105.04 (+0.20%) remains strong, hurting risk assets. The S&P 500 sits at 7,401.26 (-0.04%) and Brent at $92.12 (-3.37%) show pressure on equities and commodities. Ongoing war in Ukraine and Iran-related energy tensions add bearish weight, nudging sentiment toward risk-off."
+    "label": "risk_on",
+    "score": 6,
+    "reason_it": "Il VIX a 18,46 indica un mercato ancora difensivo ma vicino alla soglia di risk‑on; l'S&P 500 è in rialzo dello 0,06% e il DXY è stabile al +0,03%, supportando un leggero slancio positivo. Il Brent è a $89,88 (-3,29%) e il petrolio in calo spinge verso un bias bullish per le azioni, mentre il TLT è in lieve rialzo (+0,09%) segnale di compressione dei tassi. La guerra in Ucraina continua a pesare, ma il suo impatto è già incorporato, aggiungendo solo 1 punto geopolitico.",
+    "reason_en": "The VIX at 18.46 signals a still defensive market but close to risk‑on territory; the S&P 500 is up 0.06% and the DXY is flat at +0.03%, supporting a modest positive bias. Brent sits at $89.88 (-3.29%) and falling oil nudges equities bullish, while the TLT is up +0.09% indicating rate compression. The ongoing war in Ukraine remains a background risk, contributing only a single geopolitical point."
   },
   "market_impact_summary": {
-    "it": "Equity: S&P 500 -0,04% e STOXX 600 +0,81% mostrano divergenza, con il mercato statunitense più debole. Fixed income: TLT -0,10% e US 10Y Yield +0,44% indicano tassi in rialzo, pressione su bond a lungo termine. Valute/commodity: DXY +0,20% (bearish per risk assets), Brent -3,37% (bearish per inflazione), oro a $3.673,90 (-0,15%) resta stabile (mixed). La compressione del TLT e il DXY forte confermano un orientamento risk-off.",
-    "en": "Equities: S&P 500 -0.04% and STOXX 600 +0.81% show divergence, with US equities weaker. Fixed income: TLT -0.10% and US 10Y Yield +0.44% signal rising rates, pressure on long bonds. FX/commodities: DXY +0.20% (bearish for risk assets), Brent -3.37% (bearish for inflation), gold at $3,673.90 (-0.15%) stays flat (mixed). TLT compression and strong DXY reinforce a risk-off tilt."
+    "it": "Equity europee (STOXX 600) guadagnano +1,09% grazie a futures moderatamente positivi; il FTSE MIB scende -0,66% per pressione locale. Il Brent a $89,88 (-3,29%) e il DXY a 105,08 (+0,03%) mantengono un contesto di rischio moderato. Il TLT 20Y sale +0,09% (compressione tassi) e il Gold scende a $3.672 (-2,62%), segnale di debasement limitato. La liquidità M2 globale è in espansione (+5,9% YoY US), ma il trend strutturale resta neutro.",
+    "en": "European equities (STOXX 600) rise +1.09% aided by moderately positive futures; Italy's FTSE MIB falls -0.66% on local pressure. Brent sits at $89.88 (-3.29%) and the DXY at 105.08 (+0.03%) keeping risk moderate. The 20Y TLT climbs +0.09% (rate compression) and Gold drops to $3,672 (-2.62%), indicating limited debasement. Global M2 liquidity expands (+5.9% YoY US), yet the structural trend remains neutral."
   },
   "audio_narrative_it": [
     {
@@ -19,17 +19,12 @@
     {
       "id": "asia",
       "title": "Mercati Asiatici",
-      "text": "Il Nikkei ha chiuso in rialzo dell’1,7%, Shanghai in calo dello 0,3%."
+      "text": "Il Nikkei ha chiuso in calo dell'2,6%, Shanghai in calo dell'1,1%."
     },
     {
       "id": "occidente",
       "title": "Mercati Occidentali",
-      "text": "Il S&P 500 è in calo dello 0,0%, il VIX è in calo del 4,6%, il DXY è in rialzo dello 0,2%, l’oro è in calo dello 0,2%, il Brent è in calo del 3,4%, lo STOXX 600 è in rialzo dell’0,8%, il FTSE MIB è in rialzo dell’1,0%, l’US 10Y Yield è in rialzo del 0,4%, il BTP 10Y è stabile. In apertura europea, i futures sull’EURO STOXX 50 indicano un avvio positivo."
-    },
-    {
-      "id": "geopolitica",
-      "title": "Geopolitica",
-      "text": "L’inflazione in Eurozona è scesa al 3,7% in novembre, segnalando una leggera pressione al ribasso sui rendimenti. La pubblicazione del rapporto sull’euro digitale da parte della BCE rafforza la fiducia nelle politiche monetarie. La discussione sul “Authoritarianomics” in Turchia ed Egitto evidenzia rischi geopolitici che potrebbero influenzare i flussi di capitale."
+      "text": "Lo S&P 500 è in rialzo dell'0,1%. Il VIX è in rialzo del 0,4%. Il DXY è in rialzo dello 0,0%. L'oro è in calo del 2,6%. Il Brent è in calo del 3,3%. Il rendimento US 10Y è in rialzo dello 0,4%."
     },
     {
       "id": "macro",
@@ -39,15 +34,15 @@
     {
       "id": "crypto",
       "title": "Criptovalute",
-      "text": "Passiamo ora al comparto degli asset digitali. Bitcoin si muove in calo, scendendo del 3,99%, con flussi ETF netti positivi di 3,8 milioni di dollari. Il prezzo si mantiene sopra i ottantamila dollari, vicino alla soglia psicologica. Ethereum, Solana e BNB registrano variazioni superiori al 2%. Ethereum scende del 3,32%, Solana del 5,05% e BNB del 3,14%. Il sentiment di mercato è in stato di paura estrema, con un indice Fear & Greed di 13, suggerendo cautela agli investitori."
+      "text": "Passiamo ora al comparto degli asset digitali. Bitcoin si mantiene sopra gli ottantamila dollari, con una variazione di -9,01%. Gli ETF hanno registrato un flusso netto di +3,8 milioni di dollari, indicante interesse istituzionale. Ethereum è sceso di -2,42%, mentre BNB ha perso -6,30%; Solana ha avuto un movimento di -0,84% e non è rilevante. Fear & Greed Index è a 6, classificato come Extreme Fear, suggerendo cautela agli investitori."
     },
     {
       "id": "close",
       "title": "Chiusura",
-      "text": "Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert"
+      "text": "Oggi monitoriamo i dati US Non‑Farm Payrolls e il tasso di disoccupazione. Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Grazie per l’attenzione e a domani."
     }
   ],
-  "audio_script_it": "Buongiorno, benvenuti al Morning Briefing di Price Alert.\n\nIl Nikkei ha chiuso in rialzo dell’1,7%, Shanghai in calo dello 0,3%.\n\nIl S&P 500 è in calo dello 0,0%, il VIX è in calo del 4,6%, il DXY è in rialzo dello 0,2%, l’oro è in calo dello 0,2%, il Brent è in calo del 3,4%, lo STOXX 600 è in rialzo dell’0,8%, il FTSE MIB è in rialzo dell’1,0%, l’US 10Y Yield è in rialzo del 0,4%, il BTP 10Y è stabile. In apertura europea, i futures sull’EURO STOXX 50 indicano un avvio positivo.\n\nL’inflazione in Eurozona è scesa al 3,7% in novembre, segnalando una leggera pressione al ribasso sui rendimenti. La pubblicazione del rapporto sull’euro digitale da parte della BCE rafforza la fiducia nelle politiche monetarie. La discussione sul “Authoritarianomics” in Turchia ed Egitto evidenzia rischi geopolitici che potrebbero influenzare i flussi di capitale.\n\nNessun dato macro rilevante in uscita oggi.\n\nPassiamo ora al comparto degli asset digitali. Bitcoin si muove in calo, scendendo del 3,99%, con flussi ETF netti positivi di 3,8 milioni di dollari. Il prezzo si mantiene sopra i ottantamila dollari, vicino alla soglia psicologica. Ethereum, Solana e BNB registrano variazioni superiori al 2%. Ethereum scende del 3,32%, Solana del 5,05% e BNB del 3,14%. Il sentiment di mercato è in stato di paura estrema, con un indice Fear & Greed di 13, suggerendo cautela agli investitori.\n\nPer approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert",
+  "audio_script_it": "Buongiorno, benvenuti al Morning Briefing di Price Alert.\n\nIl Nikkei ha chiuso in calo dell'2,6%, Shanghai in calo dell'1,1%.\n\nLo S&P 500 è in rialzo dell'0,1%. Il VIX è in rialzo del 0,4%. Il DXY è in rialzo dello 0,0%. L'oro è in calo del 2,6%. Il Brent è in calo del 3,3%. Il rendimento US 10Y è in rialzo dello 0,4%.\n\nNessun dato macro rilevante in uscita oggi.\n\nPassiamo ora al comparto degli asset digitali. Bitcoin si mantiene sopra gli ottantamila dollari, con una variazione di -9,01%. Gli ETF hanno registrato un flusso netto di +3,8 milioni di dollari, indicante interesse istituzionale. Ethereum è sceso di -2,42%, mentre BNB ha perso -6,30%; Solana ha avuto un movimento di -0,84% e non è rilevante. Fear & Greed Index è a 6, classificato come Extreme Fear, suggerendo cautela agli investitori.\n\nOggi monitoriamo i dati US Non‑Farm Payrolls e il tasso di disoccupazione. Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Grazie per l’attenzione e a domani.",
   "audio_narrative_en": [
     {
       "id": "intro",
@@ -57,17 +52,12 @@
     {
       "id": "asia",
       "title": "Asian Markets",
-      "text": "The Nikkei closed up 1.7%, Shanghai down 0.3%."
+      "text": "The Nikkei closed down 2.6%, Shanghai down 1.1%."
     },
     {
       "id": "occidente",
       "title": "Western Markets",
-      "text": "The S&P 500 is down essentially flat, the VIX is down 4.6%, the DXY is up 0.2%, gold is down 0.2%, Brent is down 3.4%, the STOXX 600 is up 0.8%, the FTSE MIB is up 1.0%, the US 10Y Yield is up 0.4%, the BTP 10Y is stable. In the European opening, futures on the EURO STOXX 50 indicate a positive start."
-    },
-    {
-      "id": "geopolitica",
-      "title": "Geopolitics",
-      "text": "Eurozone inflation fell to 3.7% in November, signalling slight downward pressure on yields. The ECB’s release of the digital euro report strengthens confidence in monetary policy. The discussion on “Authoritarianomics” in Turkey and Egypt highlights geopolitical risks that could affect capital flows."
+      "text": "The S&P 500 is up 0.1%. The VIX is up 0.4%. The DXY is essentially flat. Gold is down 2.6%. Brent is down 3.3%. The US 10Y yield is up 0.4%."
     },
     {
       "id": "macro",
@@ -77,92 +67,92 @@
     {
       "id": "crypto",
       "title": "Cryptocurrencies",
-      "text": "Let's pivot to the cryptocurrency markets. Bitcoin is down 3.99%, with net ETF flows of $3.8 million. The price stays above $80,000, near the psychological threshold. Ethereum, Solana, and BNB see changes over 2%. Ethereum down 3.32%, Solana down 5.05%, BNB down 3.14%. Market sentiment is in extreme fear, with a Fear & Greed index of 13, suggesting caution for investors."
+      "text": "Let's pivot to the cryptocurrency markets. Bitcoin stays above $80,000, with a change of -9.01%. ETFs recorded a net inflow of +$3.8 million, indicating institutional interest. Ethereum fell -2.42%, while BNB lost -6.30%; Solana moved -0.84% and is not material. Fear & Greed Index is 6, classified as Extreme Fear, suggesting caution for investors."
     },
     {
       "id": "close",
       "title": "Closing",
-      "text": "For deeper coverage of today’s topics, find the full articles in the Featured Stories section on our platform. A greeting from Price Alert"
+      "text": "Today we monitor US Non‑Farm Payrolls and the unemployment rate. For deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. Thank you for your attention and see you tomorrow."
     }
   ],
-  "audio_script_en": "Good morning, welcome to the Price Alert Morning Briefing.\n\nThe Nikkei closed up 1.7%, Shanghai down 0.3%.\n\nThe S&P 500 is down essentially flat, the VIX is down 4.6%, the DXY is up 0.2%, gold is down 0.2%, Brent is down 3.4%, the STOXX 600 is up 0.8%, the FTSE MIB is up 1.0%, the US 10Y Yield is up 0.4%, the BTP 10Y is stable. In the European opening, futures on the EURO STOXX 50 indicate a positive start.\n\nEurozone inflation fell to 3.7% in November, signalling slight downward pressure on yields. The ECB’s release of the digital euro report strengthens confidence in monetary policy. The discussion on “Authoritarianomics” in Turkey and Egypt highlights geopolitical risks that could affect capital flows.\n\nNo significant macro data released today.\n\nLet's pivot to the cryptocurrency markets. Bitcoin is down 3.99%, with net ETF flows of $3.8 million. The price stays above $80,000, near the psychological threshold. Ethereum, Solana, and BNB see changes over 2%. Ethereum down 3.32%, Solana down 5.05%, BNB down 3.14%. Market sentiment is in extreme fear, with a Fear & Greed index of 13, suggesting caution for investors.\n\nFor deeper coverage of today’s topics, find the full articles in the Featured Stories section on our platform. A greeting from Price Alert",
+  "audio_script_en": "Good morning, welcome to the Price Alert Morning Briefing.\n\nThe Nikkei closed down 2.6%, Shanghai down 1.1%.\n\nThe S&P 500 is up 0.1%. The VIX is up 0.4%. The DXY is essentially flat. Gold is down 2.6%. Brent is down 3.3%. The US 10Y yield is up 0.4%.\n\nNo significant macro data released today.\n\nLet's pivot to the cryptocurrency markets. Bitcoin stays above $80,000, with a change of -9.01%. ETFs recorded a net inflow of +$3.8 million, indicating institutional interest. Ethereum fell -2.42%, while BNB lost -6.30%; Solana moved -0.84% and is not material. Fear & Greed Index is 6, classified as Extreme Fear, suggesting caution for investors.\n\nToday we monitor US Non‑Farm Payrolls and the unemployment rate. For deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. Thank you for your attention and see you tomorrow.",
   "market_data_raw": {
     "dxy": {
-      "value": "105.04",
-      "change": "+0.20%"
+      "value": "105.08",
+      "change": "+0.03%"
     },
     "eur_usd": {
       "value": "1.08",
-      "change": "-0.32%"
+      "change": "-0.27%"
     },
     "sp500": {
-      "value": "7401.26",
-      "change": "-0.04%"
+      "value": "7405.98",
+      "change": "+0.06%"
     },
     "nasdaq": {
-      "value": "24,689",
-      "change": "-0.45%"
+      "value": "24,773",
+      "change": "+0.34%"
     },
     "dow": {
-      "value": "51,257",
-      "change": "+0.63%"
+      "value": "51,157",
+      "change": "-0.20%"
     },
     "vix": {
-      "value": "18.38",
-      "change": "-4.57%"
+      "value": "18.46",
+      "change": "+0.44%"
     },
     "tlt": {
-      "value": "79.80",
-      "change": "-0.10%"
+      "value": "79.87",
+      "change": "+0.09%"
     },
     "us_10y": {
       "value": "5.07%",
       "change": "+0.44%"
     },
     "gold": {
-      "value": "$3673.90/oz",
-      "change": "-0.15%"
+      "value": "$3672.00/oz",
+      "change": "-2.62%"
     },
     "btcusd": {
-      "value": "$57,622",
-      "change": "-3.35%"
+      "value": "$51,846",
+      "change": "-11.93%"
     },
     "oil_brent": {
-      "value": "$92.12",
-      "change": "-3.37%"
+      "value": "$89.88",
+      "change": "-3.29%"
     },
     "stoxx_600": {
-      "value": "64.51",
-      "change": "+0.81%"
+      "value": "65.21",
+      "change": "+1.09%"
     },
     "ftse_mib": {
-      "value": "50,428",
-      "change": "+0.99%"
+      "value": "50,094",
+      "change": "-0.66%"
     },
     "nikkei": {
-      "value": "61,665",
-      "change": "+1.70%"
+      "value": "60,018",
+      "change": "-2.58%"
     },
     "shanghai": {
-      "value": "3654.95",
-      "change": "-0.35%"
+      "value": "3624.76",
+      "change": "-1.07%"
     },
     "hang_seng": {
-      "value": "22,438",
-      "change": "-0.99%"
+      "value": "22,327",
+      "change": "-0.93%"
     },
     "europe_futures": {
       "status": "available",
       "instrument": "EURO STOXX 50 Futures Roll Index",
       "source": "Yahoo Finance",
       "source_symbol": "03V9.Z",
-      "price": 2101.057,
-      "previous_close": 2075.731,
-      "change_pct": 1.22,
-      "quote_time_utc": "2026-12-03T05:23:37+00:00",
+      "price": 2104.096,
+      "previous_close": 2101.057,
+      "change_pct": 0.145,
+      "quote_time_utc": "2026-12-04T06:08:13+00:00",
       "age_minutes": 15.0,
       "delayed_by_minutes": null,
-      "summary_it": "I futures sull’EURO STOXX 50 indicano un avvio europeo positivo."
+      "summary_it": "I futures sull’EURO STOXX 50 indicano un avvio europeo moderatamente positivo."
     },
     "btp_10y": {
       "value": "4.68%",
@@ -201,29 +191,29 @@
     },
     "crypto": {
       "fear_greed": {
-        "value": "13",
+        "value": "6",
         "class": "Extreme Fear",
         "tone": "bad"
       },
       "prices": {
         "BTC": {
-          "value": "$57,596",
-          "change": "-3.99%",
+          "value": "$51,895",
+          "change": "-9.01%",
           "tone": "bad"
         },
         "ETH": {
-          "value": "$1,616",
-          "change": "-3.32%",
+          "value": "$1,556",
+          "change": "-2.42%",
           "tone": "bad"
         },
         "SOL": {
-          "value": "$68.86",
-          "change": "-5.05%",
+          "value": "$67.34",
+          "change": "-0.84%",
           "tone": "bad"
         },
         "BNB": {
-          "value": "$549.58",
-          "change": "-3.14%",
+          "value": "$509.36",
+          "change": "-6.30%",
           "tone": "bad"
         }
       }
@@ -358,57 +348,11 @@
     },
     "fed_target_range": {
       "value": "3.75% - 4.00%",
-      "release_date": "2026-12-02",
+      "release_date": "2026-12-03",
       "previous": "3.50% - 3.75%"
     }
   },
   "articles": [
-    {
-      "title": "Eurozone inflation eases to 3.7% in November",
-      "url": "https://www.ft.com/content/70330e23-e499-40bc-abcd-ab54a93b3128?syn-25a6b1a6=1",
-      "source": "Financial Times (Global Economy)",
-      "tier": 1,
-      "category": "macro_economia",
-      "snippet": "Consumer price growth remains far above the ECB’s 2% target",
-      "date": "2026-12-01T17:42:31+00:00",
-      "relevance_score": 0.8,
-      "title_it": "L'inflazione dell'Eurozona scende al 3,7% a novembre",
-      "title_en": "Eurozone inflation eases to 3.7% in November",
-      "summary_it": "L'inflazione più bassa riduce le pressioni sui tassi, favorendo i mercati.",
-      "summary_en": "Lower inflation eases rate pressure, supporting markets.",
-      "market_impact": {
-        "direction": "bullish",
-        "magnitude": "medium",
-        "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
-        ]
-      }
-    },
-    {
-      "title": "‘Authoritarianomics’ in Turkey and Egypt: Lessons from 2026",
-      "url": "https://www.chathamhouse.org/2026/12/authoritarianomics-turkey-and-egypt-lessons-2026",
-      "source": "Chatham House",
-      "tier": 2,
-      "category": "macro_economia",
-      "snippet": "‘Authoritarianomics’ in Turkey and Egypt: Lessons from 2026 Expert comment jon.wallace 2 December 2026 Egypt allowed its pound to weaken against the dollar and saw foreign investment boom. Turkey’s efforts to keep the lira’s exchange rate stable are threatening the economy’s competitiveness. Egypt and Turkey have a lot in common these days. Both countries have authoritarian leaders. Both have struggled with financial fragility, high inflation and often shaky investor confidence. Both have suffered the consequences of the energy price shock and supply chain disruption related to this year’s Iran war. Each government has responded by backing highly competent technocrats to manage their economies – finance minister Mehmet Şimşek and central bank governor Fatih Karahan in Turkey; minister Ahme",
-      "date": "2026-12-02T16:08:36+00:00",
-      "relevance_score": 1.0,
-      "title_it": "Autoritarismo in Turchia ed Egitto: lezioni per il 2026",
-      "title_en": "‘Authoritarianomics’ in Turkey and Egypt: Lessons from 2026",
-      "summary_it": "Le politiche autoritarie aumentano i rischi geopolitici, pesando sui mercati.",
-      "summary_en": "Authoritarian policies raise geopolitical risks, weighing on markets.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "medium",
-        "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
-        ]
-      }
-    },
     {
       "title": "Wartime central banking in a European democracy",
       "url": "https://www.piie.com/events/2026/wartime-central-banking-european-democracy",
@@ -418,132 +362,206 @@
       "snippet": "Ukraine has faced Russian aggression and occupation of part of its territory since 2014 and full-scale war since February 2022. The war has also affected the National Bank of Ukraine (NBU), both as monetary authority and as the country's bank regulator and supervisor. It also interacted with the aftermath of an intense banking sector restructuring in the mid-2010s. What challenges has the war created for banks, other financial institutions, and the monetary authority itself? How has the NBU managed the macroeconomic uncertainty associated with Ukraine's acute dependency on external financial…",
       "date": "2026-12-09T14:00:00+00:00",
       "relevance_score": 1.0,
-      "title_it": "Banca centrale in tempo di guerra in Europa",
+      "title_it": "Banche centrali in tempo di guerra in una democrazia europea",
       "title_en": "Wartime central banking in a European democracy",
-      "summary_it": "Il conflitto ucraino complica la politica monetaria, generando incertezza.",
-      "summary_en": "The Ukraine war complicates monetary policy, creating uncertainty.",
+      "summary_it": "Analisi dell'impatto della guerra ucraina sulla Banca Nazionale dell'Ucraina.",
+      "summary_en": "Analysis of Ukraine war's impact on the National Bank of Ukraine.",
       "market_impact": {
         "direction": "bearish",
-        "magnitude": "high",
-        "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
-        ]
-      }
-    },
-    {
-      "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
-      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
-      "source": "BCE",
-      "tier": 1,
-      "category": "macro_economia",
-      "snippet": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
-      "date": "2026-12-02T15:00:00+00:00",
-      "relevance_score": 0.6,
-      "title_it": "Curva dei rendimenti euro: confronto 2026‑2019",
-      "title_en": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
-      "summary_it": "Rendimenti più alti indicano pressioni inflazionistiche, sfavorevoli ai titoli.",
-      "summary_en": "Higher yields signal inflationary pressure, unfavourable for equities.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "medium",
-        "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
-        ]
-      }
-    },
-    {
-      "title": "ECB publishes new digital euro progress report",
-      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
-      "source": "BCE",
-      "tier": 1,
-      "category": "macro_economia",
-      "snippet": "ECB publishes new digital euro progress report",
-      "date": "2026-12-02T09:00:00+00:00",
-      "relevance_score": 0.6,
-      "title_it": "La BCE pubblica il rapporto sul progresso dell'euro digitale",
-      "title_en": "ECB publishes new digital euro progress report",
-      "summary_it": "Il progetto digitale della BCE è in fase avanzata, ma l'impatto è limitato.",
-      "summary_en": "The ECB's digital euro project progresses, but impact remains limited.",
-      "market_impact": {
-        "direction": "bullish",
         "magnitude": "low",
         "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
+          "Euro",
+          "S&P 500"
         ]
       }
     },
     {
-      "title": "FirstFT: Arm CEO clinches pay deal worth hundreds of millions of dollars",
-      "url": "https://www.ft.com/content/ce38c7d0-13b6-4dbf-a939-93d15781d07b?syn-25a6b1a6=1",
+      "title": "FirstFT: Banks braced for multibillion-dollar bill to overhaul cyber security",
+      "url": "https://www.ft.com/content/534aa99e-3d52-42d8-87fc-4d8a69a40b9e?syn-25a6b1a6=1",
       "source": "Financial Times (Global Economy)",
       "tier": 1,
       "category": "macro_economia",
-      "snippet": "Also in today’s newsletter: Buffett’s philanthropy and ‘Made in Europe’ subsidies",
-      "date": "2026-12-03T05:31:32+00:00",
+      "snippet": "Also in today’s newsletter: ‘existential’ threat to bitcoin and gold’s weirdness",
+      "date": "2026-12-04T05:31:51+00:00",
       "relevance_score": 0.6,
-      "title_it": "Il CEO di Arm ottiene un pacchetto retributivo da centinaia di milioni",
-      "title_en": "FirstFT: Arm CEO clinches pay deal worth hundreds of millions of dollars",
-      "summary_it": "Elevati compensi aziendali aumentano i costi operativi, pressione sui profitti.",
-      "summary_en": "High executive pay raises operating costs, pressuring profits.",
+      "title_it": "Le banche si preparano a una spesa multimiliardaria per la sicurezza informatica",
+      "title_en": "Banks braced for multibillion-dollar bill to overhaul cyber security",
+      "summary_it": "Le banche dovranno affrontare costi elevati per aggiornare la sicurezza digitale.",
+      "summary_en": "Banks will face high costs to upgrade digital security.",
       "market_impact": {
         "direction": "bearish",
         "magnitude": "low",
         "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
+          "S&P 500"
         ]
       }
     },
     {
-      "title": "Eurocoin indicator: November 2026 [pdf, 289.8 KB]",
-      "url": "https://www.bancaditalia.it/media/comunicati/documenti/2026-02/cs-EuroCOIN-November-2026.pdf?language_id=1",
-      "source": "Banca d Italia",
+      "title": "Extreme weather to cost European regions €300bn in 2030, study shows",
+      "url": "https://www.ft.com/content/c1003542-ebfb-47f9-a304-e72ff5a1dae0?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
       "tier": 1,
       "category": "macro_economia",
-      "snippet": "Eurocoin indicator: November 2026 [pdf, 289.8 KB]",
-      "date": "2026-12-02T08:30:00+00:00",
-      "relevance_score": 0.4,
-      "title_it": "Indicatore Eurocoin di novembre 2026",
-      "title_en": "Eurocoin indicator: November 2026 [pdf, 289.8 KB]",
-      "summary_it": "L'indicatore mostra segnali moderatamente positivi per l'euro.",
-      "summary_en": "The indicator shows moderately positive signals for the euro.",
-      "market_impact": {
-        "direction": "bullish",
-        "magnitude": "low",
-        "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
-        ]
-      }
-    },
-    {
-      "title": "The Cyber Conflict We See and the One We Miss",
-      "url": "https://warontherocks.com/the-cyber-conflict-we-see-and-the-one-we-miss/",
-      "source": "War on the Rocks",
-      "tier": 2,
-      "category": "geopolitica",
-      "snippet": "On Aug. 26, 2026, freezers at a U.S. Army base in Arizona suddenly switched into defrost mode for no apparent reason. The same day, a naval station in Newport, Rhode Island, reported unusual problems with its refrigerator systems. This was just the beginning. In October, a cyber attack hit refrigeration systems in more than 400 French supermarkets. Then, on Nov. 2, 2026, supermarkets across Belgium, Estonia, Finland, Ireland, Luxembourg, the Netherlands, and Sweden reported unexpected rises in refrigerator temperatures.Whether the European and American incidents are connected remains unclear, despite a joint investigation. But they raise an obvious question: Who is The post The Cyber Conflict We See and the One We Miss appeared first on War on the Rocks .",
-      "date": "2026-12-02T08:30:17+00:00",
+      "snippet": "First comprehensive research on long-term effects reveals the cost of a single intense weather season mounts for years afterwards",
+      "date": "2026-12-03T16:38:55+00:00",
       "relevance_score": 0.6,
-      "title_it": "Il conflitto cibernetico che vediamo e quello che trascuriamo",
-      "title_en": "The Cyber Conflict We See and the One We Miss",
-      "summary_it": "Le vulnerabilità informatiche aumentano i rischi per le infrastrutture critiche.",
-      "summary_en": "Cyber vulnerabilities raise risks to critical infrastructure.",
+      "title_it": "Estremi climatici costeranno 300 miliardi di euro all'Europa entro il 2030",
+      "title_en": "Extreme weather to cost European regions €300bn in 2030, study shows",
+      "summary_it": "Studio prevede costi enormi per le regioni europee a causa di eventi climatici estremi.",
+      "summary_en": "Study forecasts huge costs for European regions from extreme weather events.",
       "market_impact": {
         "direction": "bearish",
         "magnitude": "medium",
         "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
+          "Euro",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Most of You Are Wrong: Bureaucracy Will Win Us the Next Drone War. Seriously.",
+      "url": "https://warontherocks.com/cogs-of-war/most-of-you-are-wrong-bureaucracy-will-win-us-the-next-drone-war-seriously/",
+      "source": "War on the Rocks",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "When people think about the state of U.S. military drones, they tend to zero-in on closing the manufacturing gap. And when people think about the obstacle to closing that gap, it’s not uncommon to point to regulations, bureaucracy, and the supply chain.At its heart, bureaucracy is a set of rules and processes which allow organizations to scale. The problem, of course, is that the Pentagon’s bureaucracy cannot adapt at the same pace as the technologies, threats, and manufacturing systems it oversees. As the pace of drone manufacturing (especially rapid reaction manufacturing) accelerates, establishing trust in drone components and suppliers becomes an The post Most of You Are Wrong: Bureaucracy Will Win Us the Next Drone War. Seriously. appeared first on War on the Rocks .",
+      "date": "2026-12-03T09:00:29+00:00",
+      "relevance_score": 0.8,
+      "title_it": "La burocrazia vincerà la prossima guerra dei droni, secondo gli esperti",
+      "title_en": "Most of You Are Wrong: Bureaucracy Will Win Us the Next Drone War. Seriously.",
+      "summary_it": "Gli autori sostengono che la burocrazia sarà il fattore decisivo nella prossima guerra dei droni.",
+      "summary_en": "Authors argue bureaucracy will be decisive in the next drone war.",
+      "market_impact": {
+        "direction": "mixed",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "China's Neolix becomes first to test robovan in Europe",
+      "url": "https://asia.nikkei.com/business/automobiles/electric-vehicles/china-s-neolix-becomes-first-to-test-robovan-in-europe",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "China's Neolix becomes first to test robovan in Europe",
+      "date": "2026-12-04T06:23:04.534026+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Neolix della Cina testa il primo robovan in Europa",
+      "title_en": "China's Neolix becomes first to test robovan in Europe",
+      "summary_it": "La startup cinese Neolix avvia prove di veicoli autonomi per la consegna in Europa.",
+      "summary_en": "Chinese startup Neolix begins autonomous delivery van trials in Europe.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
+        ]
+      }
+    },
+    {
+      "title": "China's warm welcome of Kim Jong Un masks power plays over Russia",
+      "url": "https://asia.nikkei.com/spotlight/comment/china-s-warm-welcome-of-kim-jong-un-masks-power-plays-over-russia",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "China's warm welcome of Kim Jong Un masks power plays over Russia",
+      "date": "2026-12-04T06:23:04.534232+00:00",
+      "relevance_score": 0.8,
+      "title_it": "L'accoglienza di Kim Jong Un da parte della Cina nasconde giochi di potere su Russia",
+      "title_en": "China's warm welcome of Kim Jong Un masks power plays over Russia",
+      "summary_it": "La visita di Kim in Cina suggerisce tensioni geopolitiche legate alla Russia.",
+      "summary_en": "Kim's visit to China hints at geopolitical tensions involving Russia.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
+        ]
+      }
+    },
+    {
+      "title": "Chatham House appoints new Director for Asia-Pacific Programme",
+      "url": "https://www.chathamhouse.org/2026/12/chatham-house-appoints-new-director-asia-pacific-programme",
+      "source": "Chatham House",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Chatham House appoints new Director for Asia-Pacific Programme News release thilton.drupal 3 December 2026 James Kynge will begin the role in January 2027. James Kynge has been announced as the new director of the Asia-Pacific Programme at Chatham House. James joined Chatham House in 2025 as a Senior Research Fellow for China and the World. His research has focused on topics including China’s AI governance and the China–US tech race. He recently published a research paper titled ‘China shock 2.0’ and Europe’s industrial future. James will begin his new role in January 2027 following the departure of the outgoing director, Ben Bland, in December 2026. Before joining Chatham House, James spent nearly three decades working for the Financial Times, including as Global China editor and Beijing ",
+      "date": "2026-12-03T16:23:32+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Chatham House nomina nuovo direttore per il programma Asia‑Pacifico",
+      "title_en": "Chatham House appoints new Director for Asia-Pacific Programme",
+      "summary_it": "James Kynge guiderà il nuovo programma Asia‑Pacifico a partire dal 2027.",
+      "summary_en": "James Kynge will lead the new Asia‑Pacific programme from 2027.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "Europe Elects: What next for a post-Macron France?",
+      "url": "https://www.chathamhouse.org/events/all/standard-event/europe-elects-what-next-post-macron-france",
+      "source": "Chatham House",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Europe Elects: What next for a post-Macron France? 1 April 2027 — 17:00 TO 18:00 BST Anonymous (not verified) 3 December 2026 Chatham House and Online As French voters prepare for a change-setting presidential election, join us at Chatham House for this Europe Elects session examining what comes next for France, and its role in both Europe and the world. As French voters prepare for a change-setting presidential election, join us at Chatham House for this Europe Elects session examining what comes next for France and its role in both Europe and the world. France’s presidential election comes at a pivotal moment for the country and for Europe, after Emmanuel Macron’s ten years in office. Against a backdrop of domestic political uncertainty, economic pressures and geopolitical challenges, th",
+      "date": "2026-12-03T08:42:14+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Europe Elects: il futuro della Francia post‑Macron",
+      "title_en": "Europe Elects: What next for a post-Macron France?",
+      "summary_it": "Analisi delle possibili direzioni politiche della Francia dopo Macron.",
+      "summary_en": "Analysis of possible political directions for France after Macron.",
+      "market_impact": {
+        "direction": "mixed",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
+        ]
+      }
+    },
+    {
+      "title": "Manovra, mini misure del governo: dai foulard per il semestre europeo ai precari cari a FdI",
+      "url": "https://www.repubblica.it/economia/2026/12/04/news/manovra_emendamenti_governo_semestre_europeo-425770766/?rss",
+      "source": "Repubblica Economia",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Nel pacchetto di 20 modifiche depositato in commissione Bilancio, alla Camera, c'è anche la proroga della società guidata da Tagliaferri, fedelissimo di Arianna Meloni",
+      "date": "2026-12-04T06:18:54+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Manovra: mini misure governative su semestre europeo e precari",
+      "title_en": "Government mini measures: from European semester to costly temporary workers",
+      "summary_it": "Il governo propone modifiche fiscali e proroghe per i precari, con impatti limitati.",
+      "summary_en": "Government proposes fiscal tweaks and extensions for temporary workers, limited impact.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
+        ]
+      }
+    },
+    {
+      "title": "Pubblica amministrazione, si cambia: aumenti da 545 euro al mese per i dirigenti e premi al merito",
+      "url": "https://www.repubblica.it/economia/2026/12/04/news/pubblica_amministrazione_aumenti_stipendio_contratto_dirigenti_premi-425769906/?rss",
+      "source": "Repubblica Economia",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Il ministro della Pa Zangrillo ha firmato l'atto di indirizzo per il triennio 2025-2027. L’accordo riguarda oltre 6.500 dirigenti di ministeri, agenzie fiscali ed enti pubblici non economici. Ma sul tavolo ci sono anche valutazione, formazione e premi legati ai risultati. Ecco...",
+      "date": "2026-12-04T02:00:00+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Pubblica amministrazione: aumenti salariali per dirigenti e premi al merito",
+      "title_en": "Public administration reforms: salary hikes for managers and merit bonuses",
+      "summary_it": "Il ministro annuncia aumenti di stipendio e premi per oltre 6.500 dirigenti pubblici.",
+      "summary_en": "Minister announces salary raises and bonuses for over 6,500 public managers.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
         ]
       }
     },
@@ -554,308 +572,258 @@
       "tier": 2,
       "category": "geopolitica",
       "snippet": "On 20 November, Iraqi government forces entered Jurf al-Sakhar, a stronghold of the Iran-backed group Kata’ib Hizbollah. In this Q&A, Crisis Group expert Lahib Higel explains the circumstances that allowed Prime Minister Ali al-Zaidi to restore state authority in this area.",
-      "date": "2026-12-03T05:38:12.760511+00:00",
+      "date": "2026-12-04T06:23:02.396244+00:00",
       "relevance_score": 0.4,
-      "title_it": "Alti rischi per l'Iraq nella riconquista di Jurf al‑Sakhar",
-      "title_en": "High Stakes in Iraq’s Push to Reclaim Jurf al-Sakhar",
-      "summary_it": "Il conflitto intensifica l'instabilità regionale, penalizzando i mercati.",
-      "summary_en": "The conflict heightens regional instability, hurting markets.",
+      "title_it": "Iraq tenta di riconquistare Jurf al‑Sakhar, zona strategica",
+      "title_en": "High Stakes in Iraq’s Push to Reclaim Jurf al‑Sakhar",
+      "summary_it": "Le forze irachene avanzano verso Jurf al‑Sakhar, aumentando le tensioni regionali.",
+      "summary_en": "Iraqi forces move toward Jurf al‑Sakhar, raising regional tensions.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Oil"
+        ]
+      }
+    },
+    {
+      "title": "Czech Refiner Takes Its Tax Battle to Brussels",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Czech-Refiner-Takes-Its-Tax-Battle-to-Brussels.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "The Czech Republic’s only oil refiner has taken its windfall tax fight to Brussels, arguing that a proposed levy would leave it paying millions while foreign competitors selling fuel in the same market get off without paying a crown. Orlen Unipetrol, owned by Poland’s Orlen, said Thursday it has asked the European Commission to examine whether the tax violates EU competition and state-aid rules. Orlen operates both Czech refineries, at Litvínov and Kralupy nad Vltavou. Competitors including MOL, OMV, Shell and state-owned Cepro…",
+      "date": "2026-12-03T18:30:00+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Raffineria ceca porta la battaglia della tassa sul petrolio a Bruxelles",
+      "title_en": "Czech Refiner Takes Its Tax Battle to Brussels",
+      "summary_it": "La sola raffineria ceca contesta una tassa sul petrolio, potenzialmente influenzando i prezzi energetici.",
+      "summary_en": "Czech's sole refinery challenges a windfall oil tax, potentially affecting energy prices.",
       "market_impact": {
         "direction": "bearish",
         "magnitude": "medium",
         "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
+          "Brent"
         ]
       }
     },
     {
-      "title": "Algérie-Sahel : questions sur un retour en force",
-      "url": "https://www.crisisgroup.org/fr/pod/africa/sahel/algerie-sahel-questions-sur-un-retour-en-force",
-      "source": "International Crisis Group",
-      "tier": 2,
-      "category": "geopolitica",
-      "snippet": "Dans cet épisode d’ Afrique 360° , Enrica Picco et Rinaldo Depagne reçoivent Ibrahim Yahaya Ibrahim, Directeur Adjoint du Projet Sahel, Ibrahim Maïga, Conseiller Spécial pour le Sahel et Michaël Ayari, Analyste Senior pour la Tunisie et l’Algérie à Crisis Group, pour parler du déploiement de troupes algériennes au Niger et des répercussions de cette présence militaire sur les équilibres sécuritaires au Sahel.",
-      "date": "2026-12-03T05:38:12.761327+00:00",
-      "relevance_score": 0.4,
-      "title_it": "Algeria‑Sahèl: domande su un ritorno in forza",
-      "title_en": "Algérie-Sahel : questions sur un retour en force",
-      "summary_it": "Le tensioni nel Sahel aumentano l'incertezza geopolitica, impatto negativo.",
-      "summary_en": "Sahel tensions raise geopolitical uncertainty, negative impact.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "low",
-        "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
-        ]
-      }
-    },
-    {
-      "title": "What Are the Real Risks of a Dirty Bomb Attack?",
-      "url": "https://warontherocks.com/what-are-the-real-risks-of-a-dirty-bomb-attack/",
-      "source": "War on the Rocks",
-      "tier": 2,
-      "category": "geopolitica",
-      "snippet": "In November, reports emerged that Iran was planning a potential radiological bomb attack in Washington. While the reliability of the reports is unclear, they highlighted the risk that state or nonstate actors might lace a conventional explosive with radiological material — sometimes called a dirty bomb or a radiological dispersal device (RDD). Such fears are not new — a dirty bomb attack was a major concern in the years after the 9/11 attacks, for example. But, to date, no one has used a radiological bomb in a major attack. We asked four experts why state or nonstate actors haven’t employed The post What Are the Real Risks of a Dirty Bomb Attack? appeared first on War on the Rocks .",
-      "date": "2026-12-02T18:30:22+00:00",
-      "relevance_score": 0.4,
-      "title_it": "Rischi reali di un attacco con bomba sporca",
-      "title_en": "What Are the Real Risks of a Dirty Bomb Attack?",
-      "summary_it": "Possibili attacchi radiologici aumentano la percezione di rischio, mercato nervoso.",
-      "summary_en": "Potential radiological attacks raise risk perception, jittery markets.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "low",
-        "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
-        ]
-      }
-    },
-    {
-      "title": "Iran War Energy Shock Threatens to Force Another UK Rate Hike",
-      "url": "https://oilprice.com/Energy/Energy-General/Iran-War-Energy-Shock-Threatens-to-Force-Another-UK-Rate-Hike.html",
+      "title": "Why Europe's New Energy Security Plan May Not Survive the Next Crisis",
+      "url": "https://oilprice.com/Energy/Energy-General/Why-Europes-New-Energy-Security-Plan-May-Not-Survive-the-Next-Crisis.html",
       "source": "OilPrice",
       "tier": 4,
       "category": "energia",
-      "snippet": "The Bank of England’s deputy governor has warned that the central bank may have to raise interest rates for a second time later this month, despite the inflationary impact of the Iran war being “weaker than expected”. Sarah Breeden told a conference in London that a further move to tighten monetary policy “was in play but not assured” amid a barrage of conflicting economic data from the Middle East conflict. “The longer the energy shock lasts, the greater the inflationary pressure in the pipeline,” she…",
-      "date": "2026-12-02T17:00:00+00:00",
-      "relevance_score": 1.0,
-      "title_it": "Shock energetico dalla guerra in Iran potrebbe spingere la BoE a un nuovo rialzo dei tassi",
-      "title_en": "Iran War Energy Shock Threatens to Force Another UK Rate Hike",
-      "summary_it": "Il conflitto iraniano aumenta i prezzi energetici, spingendo verso tassi più alti.",
-      "summary_en": "Iran conflict lifts energy prices, prompting another UK rate hike.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "high",
-        "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
-        ]
-      }
-    },
-    {
-      "title": "FBI Warns Fake European Investors Are Draining Startups’ Crypto",
-      "url": "https://bitcoinmagazine.com/news/fbi-fake-european-investors-startups",
-      "source": "Bitcoin Magazine",
-      "tier": 4,
-      "category": "crypto",
-      "snippet": "Bitcoin Magazine FBI Warns Fake European Investors Are Draining Startups’ Crypto The FBI said scammers posing as European venture capitalists are courting U.S. tech startups for months, then demanding proof of crypto collateral worth at least 10% of the deal and stealing the funds. This post FBI Warns Fake European Investors Are Draining Startups’ Crypto first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "date": "2026-12-02T21:50:00+00:00",
-      "relevance_score": 1.0,
-      "title_it": "FBI avverte su truffe crypto da investitori europei falsi",
-      "title_en": "FBI Warns Fake European Investors Are Draining Startups’ Crypto",
-      "summary_it": "Le frodi crypto minano la fiducia nel settore, pressione al ribasso.",
-      "summary_en": "Crypto scams erode sector confidence, downward pressure.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "low",
-        "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
-        ]
-      }
-    },
-    {
-      "title": "The 2027 Oil Glut Exists on Paper, Not in the Tanks",
-      "url": "https://oilprice.com/Energy/Crude-Oil/The-2027-Oil-Glut-Exists-on-Paper-Not-in-the-Tanks.html",
-      "source": "OilPrice",
-      "tier": 4,
-      "category": "energia",
-      "snippet": "The oil market is once again being told to brace for a historic supply glut. Rystad Energy came out this week, warning that global oil supply could exceed demand by as much as 5 million barrels per day (bpd) in 2027, while simultaneously forecasting Brent crude to average around $80 per barrel. The International Energy Agency’s November Oil Market Report implies a surplus of 3.8 million bpd next year, with global supply averaging 108.1 million bpd against demand of 104.3 million bpd. Goldman Sachs, meanwhile, anticipates a 2-million-bpd surplus.…",
-      "date": "2026-12-03T01:00:00+00:00",
+      "snippet": "On Wednesday the European Commission proposed a revision of the European Union’s energy security framework to better contend with the mounting pressures that have caused cascading energy crises in the continent in recent years. The proposal features a greater focus on the continent’s gas supplies for risk preparedness and a revision to the rules around security of liquid fuel supplies in an effort to avoid the worst impacts for when – not if – the next global oil and gas crisis hits. “The current energy security framework…",
+      "date": "2026-12-03T22:00:00+00:00",
       "relevance_score": 0.8,
-      "title_it": "Il presunto eccesso di offerta petrolifera del 2027 è solo sulla carta",
-      "title_en": "The 2027 Oil Glut Exists on Paper, Not in the Tanks",
-      "summary_it": "L'assenza di un vero surplus di petrolio sostiene i prezzi, segnale positivo.",
-      "summary_en": "Lack of real oil surplus supports prices, a positive signal.",
+      "title_it": "Il nuovo piano europeo per la sicurezza energetica a rischio di crisi",
+      "title_en": "Why Europe's New Energy Security Plan May Not Survive the Next Crisis",
+      "summary_it": "Critiche al piano UE suggeriscono possibili vulnerabilità in caso di nuova crisi energetica.",
+      "summary_en": "EU energy security plan faces criticism, indicating vulnerabilities in future crises.",
       "market_impact": {
-        "direction": "bullish",
+        "direction": "bearish",
         "magnitude": "medium",
         "assets_affected": [
-          "S&P 500",
           "Brent",
-          "Crypto"
+          "Euro"
         ]
       }
     },
     {
-      "title": "Metaplanet expands into US as Bitcoin treasury firms face growing pressure",
-      "url": "https://cointelegraph.com/news/metaplanet-expands-us-bitcoin-treasury-market-superplanet?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Satoshi-era Bitcoin awakenings hit 2.9K BTC amid ‘cryptographic war mode’",
+      "url": "https://cointelegraph.com/news/satoshi-era-bitcoin-awakenings-hit-23k-btc-cryptographic-war-mode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "tier": 4,
       "category": "crypto",
-      "snippet": "Metaplanet’s US subsidiary, Superplanet, will trade on Nasdaq under the ticker SUPA from Thursday, with approximately $130 million in Bitcoin holdings.",
-      "date": "2026-12-02T19:54:42+00:00",
+      "snippet": "Chainalysis says the transfers represent the largest movement of pre-2011 Bitcoin in at least two years.",
+      "date": "2026-12-04T04:52:59+00:00",
       "relevance_score": 0.6,
-      "title_it": "Metaplanet si espande negli USA mentre le società di tesoreria Bitcoin subiscono pressioni",
-      "title_en": "Metaplanet expands into US as Bitcoin treasury firms face growing pressure",
-      "summary_it": "L'espansione americana indica crescita del settore crypto, effetto rialzista.",
-      "summary_en": "US expansion signals crypto sector growth, bullish effect.",
+      "title_it": "Movimenti di Bitcoin dell'era Satoshi raggiungono 2,9k BTC in modalità ‘war cryptografica’",
+      "title_en": "Satoshi-era Bitcoin awakenings hit 2.9K BTC amid ‘cryptographic war mode’",
+      "summary_it": "Grandi trasferimenti di Bitcoin pre‑2011 avvengono in un contesto di tensione crittografica.",
+      "summary_en": "Large pre‑2011 Bitcoin transfers occur amid cryptographic tension.",
       "market_impact": {
-        "direction": "bullish",
+        "direction": "mixed",
         "magnitude": "low",
         "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
+          "Bitcoin"
         ]
       }
     },
     {
-      "title": "Dutch cop jailed for stealing crypto using police records",
-      "url": "https://cointelegraph.com/news/dutch-police-sentenced-six-months-stealing-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
+      "url": "https://cointelegraph.com/magazine/metaplanet-expands-to-us-and-plunges-15-nvidias-chinese-chips-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "tier": 4,
       "category": "crypto",
-      "snippet": "The former military police officer used recovery phrases found in police records to steal more than 6,000 euros from a traveler’s wallets.",
-      "date": "2026-12-02T12:13:07+00:00",
+      "snippet": "Japan’s Metaplanet launched a subsidiary in the US just as Bitcoin crashed to new lows. Nvidia boss tells Senators he believes its chips are being smuggled into China.",
+      "date": "2026-12-03T22:27:13+00:00",
       "relevance_score": 0.6,
-      "title_it": "Poliziotto olandese condannato per furto di criptovalute usando dati di polizia",
-      "title_en": "Dutch cop jailed for stealing crypto using police records",
-      "summary_it": "Il caso evidenzia vulnerabilità nella sicurezza delle crypto, impatto negativo.",
-      "summary_en": "Case highlights crypto security vulnerabilities, negative impact.",
+      "title_it": "Metaplanet si espande negli USA, ma il titolo crolla del 15 %",
+      "title_en": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
+      "summary_it": "L'espansione americana di Metaplanet coincide con un forte ribasso del titolo.",
+      "summary_en": "Metaplanet's US expansion coincides with a sharp stock drop.",
       "market_impact": {
         "direction": "bearish",
         "magnitude": "low",
         "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
+          "NASDAQ"
         ]
       }
     },
     {
-      "title": "Live updates: Bitcoin holding near $60,000 with interest rates back on the rise",
-      "url": "https://www.coindesk.com/tech/2026/12/02/live-updates-bitcoin-holding-near-usd60-000-with-interest-rates-back-on-the-rise",
+      "title": "Bitcoin slid on a cryptography warning that never said which systems were at risk",
+      "url": "https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk",
       "source": "CoinDesk",
       "tier": 4,
       "category": "crypto",
-      "snippet": "Live updates: Bitcoin holding near $60,000 with interest rates back on the rise",
-      "date": "2026-12-02T13:09:40+00:00",
+      "snippet": "Bitcoin slid on a cryptography warning that never said which systems were at risk",
+      "date": "2026-12-03T17:03:38+00:00",
       "relevance_score": 0.6,
-      "title_it": "Bitcoin vicino a 60.000 dollari con i tassi d'interesse in rialzo",
-      "title_en": "Live updates: Bitcoin holding near $60,000 with interest rates back on the rise",
-      "summary_it": "L'aumento dei tassi pesa sul Bitcoin, spingendo verso una possibile correzione.",
-      "summary_en": "Rising rates weigh on Bitcoin, pushing toward a potential correction.",
+      "title_it": "Bitcoin scende a causa di un avviso crittografico non specificato",
+      "title_en": "Bitcoin slid on a cryptography warning that never said which systems were at risk",
+      "summary_it": "Un avviso generico sulla crittografia fa calare il prezzo di Bitcoin.",
+      "summary_en": "A vague cryptography warning pushes Bitcoin price lower.",
       "market_impact": {
         "direction": "bearish",
-        "magnitude": "medium",
+        "magnitude": "low",
         "assets_affected": [
-          "S&P 500",
-          "Brent",
-          "Crypto"
+          "Bitcoin"
+        ]
+      }
+    },
+    {
+      "title": "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears",
+      "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears",
+      "source": "CoinDesk",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears",
+      "date": "2026-12-03T11:48:26+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Bitcoin tocca il minimo dal 2024 dopo avvertimenti di NSA e Cloudflare",
+      "title_en": "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears",
+      "summary_it": "Avvertimenti di NSA e Cloudflare spingono Bitcoin al livello più basso dal 2024.",
+      "summary_en": "NSA and Cloudflare warnings push Bitcoin to its lowest since 2024.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Bitcoin"
+        ]
+      }
+    },
+    {
+      "title": "FSB Regional Consultative Group for the Middle East and North Africa meets in Cairo",
+      "url": "https://www.fsb.org/2026/12/fsb-regional-consultative-group-for-the-middle-east-and-north-africa-meets-in-cairo/",
+      "source": "Financial Stability Board",
+      "tier": 4,
+      "category": "mercati",
+      "snippet": "Central Bank of Egypt hosts the FSB MENA group in Cairo.",
+      "date": "2026-12-03T08:00:00+00:00",
+      "relevance_score": 0.4,
+      "title_it": "Il gruppo consultivo regionale FSB MENA si riunisce al Cairo",
+      "title_en": "FSB Regional Consultative Group for the Middle East and North Africa meets in Cairo",
+      "summary_it": "Il FSB MENA discute la stabilità finanziaria nella regione, con impatti limitati sui mercati.",
+      "summary_en": "FSB MENA discusses regional financial stability, limited market impact.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
         ]
       }
     }
   ],
   "audio_manifest_it": {
     "schema_version": 1,
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "language": "it",
-    "audio_url": "audio/briefing_20261203.mp3",
-    "duration_ms": 111538,
-    "sha256": "6e1e77e3e372a589724bd61ff1e4fd3833ff03ad17b11373eef79672e0b11d75",
+    "audio_url": "audio/briefing_20261204.mp3",
+    "duration_ms": 77664,
+    "sha256": "ee382be782d02b99c8979793486956f1f779ce118802f1ff6dc5bf7b794eed9b",
     "chapters": [
       {
         "id": "intro",
         "title": "Apertura",
         "start_ms": 0,
-        "end_ms": 3711
+        "end_ms": 3688
       },
       {
         "id": "asia",
         "title": "Mercati Asiatici",
-        "start_ms": 3711,
-        "end_ms": 9803
+        "start_ms": 3688,
+        "end_ms": 9408
       },
       {
         "id": "occidente",
         "title": "Mercati Occidentali",
-        "start_ms": 9803,
-        "end_ms": 43967
-      },
-      {
-        "id": "geopolitica",
-        "title": "Geopolitica",
-        "start_ms": 43967,
-        "end_ms": 66533
+        "start_ms": 9408,
+        "end_ms": 30627
       },
       {
         "id": "macro",
         "title": "Macro ed Economia",
-        "start_ms": 66533,
-        "end_ms": 69560
+        "start_ms": 30627,
+        "end_ms": 33677
       },
       {
         "id": "crypto",
         "title": "Criptovalute",
-        "start_ms": 69560,
-        "end_ms": 103805
+        "start_ms": 33677,
+        "end_ms": 65403
       },
       {
         "id": "close",
         "title": "Chiusura",
-        "start_ms": 103805,
-        "end_ms": 111538
+        "start_ms": 65403,
+        "end_ms": 77664
       }
     ]
   },
   "audio_manifest_en": {
     "schema_version": 1,
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "language": "en",
-    "audio_url": "audio/briefing_20261203_en.mp3",
-    "duration_ms": 109808,
-    "sha256": "f89b4d02339f5fcaa720622052f8d29ced0fcc85f5aa205380f5500f4d03d177",
+    "audio_url": "audio/briefing_20261204_en.mp3",
+    "duration_ms": 84095,
+    "sha256": "83aeeaea5ad1c58d61061dddabbeb6d7b1fa4661e1eeeaaa8809a442e07e1859",
     "chapters": [
       {
         "id": "intro",
         "title": "Opening",
         "start_ms": 0,
-        "end_ms": 4629
+        "end_ms": 4559
       },
       {
         "id": "asia",
         "title": "Asian Markets",
-        "start_ms": 4629,
-        "end_ms": 10685
+        "start_ms": 4559,
+        "end_ms": 10500
       },
       {
         "id": "occidente",
         "title": "Western Markets",
-        "start_ms": 10685,
-        "end_ms": 39381
-      },
-      {
-        "id": "geopolitica",
-        "title": "Geopolitics",
-        "start_ms": 39381,
-        "end_ms": 60078
+        "start_ms": 10500,
+        "end_ms": 31254
       },
       {
         "id": "macro",
         "title": "Macroeconomics",
-        "start_ms": 60078,
-        "end_ms": 64300
+        "start_ms": 31254,
+        "end_ms": 35395
       },
       {
         "id": "crypto",
         "title": "Cryptocurrencies",
-        "start_ms": 64300,
-        "end_ms": 100822
+        "start_ms": 35395,
+        "end_ms": 69374
       },
       {
         "id": "close",
         "title": "Closing",
-        "start_ms": 100822,
-        "end_ms": 109808
+        "start_ms": 69374,
+        "end_ms": 84095
       }
     ]
   }
