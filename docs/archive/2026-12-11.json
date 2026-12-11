@@ -1,0 +1,829 @@
+{
+  "date": "2026-12-11",
+  "sentiment": {
+    "label": "risk_off",
+    "score": 8,
+    "reason_it": "Il VIX a 26,23 (+26,53%) indica un mercato difensivo, spingendo lo score verso 6. L'S&P 500 è sceso del 2,91% e il DXY è leggermente più debole (105,60, -0,07%), confermando la pressione ribassista. Il Brent a $87,45 (-3,03%) e l'oro a $3.672,30 (-1,96%) riflettono un contesto di inflazione persistente e rischio geopolitico (guerra Iran-USA), aggiungendo 2 punti di bias bearish. Il risultato è un sentiment risk_off con score 8.",
+    "reason_en": "The VIX at 26.23 (+26.53%) signals a defensive market, giving a base score of 6. The S&P 500 fell 2.91% and the DXY is marginally weaker (105.60, -0.07%), reinforcing downside pressure. Brent at $87.45 (-3.03%) and gold at $3,672.30 (-1.96%) reflect lingering inflation concerns and geopolitical risk (Iran‑USA war), adding 2 bearish points. The overall sentiment is risk_off with a score of 8."
+  },
+  "market_impact_summary": {
+    "it": "Equity: S&P 500 -2,91% e STOXX 600 +0,39% mostrano divergenza, con la pressione sui titoli USA dominante. Fixed income: TLT 20Y +0,59% e US 10Y Yield 4,92% (-0,16%) indicano un leggero rialzo dei tassi reali, pressando i bond a lungo termine. Valute e commodity: DXY -0,07% (debole) sostiene il Brent -3,03% e l'oro -1,96%, mentre il BTC Fear & Greed a 5 (Extreme Fear) evidenzia avversione al rischio. Il quadro è di risk‑off, spinto da inflazione sopra le attese e conflitto in corso.",
+    "en": "Equities: S&P 500 -2.91% versus STOXX 600 +0.39% show a US equity drag while Europe remains modestly positive. Fixed income: 20Y TLT +0.59% and US 10Y Yield 4.92% (-0.16%) point to slightly higher real rates, pressuring long bonds. FX & commodities: DXY -0.07% (weak) underpins Brent -3.03% and gold -1.96%, while the BTC Fear & Greed index at 5 (Extreme Fear) signals risk aversion. Overall, a risk-off environment driven by above‑target inflation and ongoing war."
+  },
+  "audio_narrative_it": [
+    {
+      "id": "intro",
+      "title": "Apertura",
+      "text": "Buongiorno, benvenuti al Morning Briefing di Price Alert."
+    },
+    {
+      "id": "asia",
+      "title": "Mercati Asiatici",
+      "text": "Il Nikkei ha chiuso in calo dell’3,7%, Shanghai in calo dello 0,8%."
+    },
+    {
+      "id": "occidente",
+      "title": "Mercati Occidentali",
+      "text": "S&P 500 è in calo del 2,9%, VIX in rialzo del 26,5%, DXY in calo dello 0,1%, oro in calo del 2,0%, Brent in calo del 3,0%, US 10Y Yield in calo dello 0,2%."
+    },
+    {
+      "id": "geopolitica",
+      "title": "Geopolitica",
+      "text": "La guerra in Libia ha aumentato l’incertezza geopolitica, spingendo i mercati verso un risk‑off."
+    },
+    {
+      "id": "macro",
+      "title": "Macro ed Economia",
+      "text": "nessun dato macro rilevante in uscita oggi"
+    },
+    {
+      "id": "crypto",
+      "title": "Criptovalute",
+      "text": "Passiamo ora al comparto degli asset digitali. Bitcoin si muove in calo, con una variazione di -3,69%. Il flusso ETF netto giornaliero è positivo, con +3,8 milioni di dollari. Bitcoin si mantiene sopra gli ottantamila dollari, senza raggiungere nuove soglie psicologiche. Ethereum scende di -2,27%, Solana di -4,82% e BNB di -2,27%, tutti movimenti rilevanti. Il sentiment del mercato è in stato di paura estrema, con un indice Fear & Greed di 5. Questo livello suggerisce cautela agli investitori, poiché la paura dominante può frenare l’entrata di nuovi capitali."
+    },
+    {
+      "id": "close",
+      "title": "Chiusura",
+      "text": "Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Tutti gli approfondimenti sono disponibili sul sito di Price Alert nella sezione notizie. Grazie per l'attenzione e a domani. Un saluto da Price Alert."
+    }
+  ],
+  "audio_script_it": "Buongiorno, benvenuti al Morning Briefing di Price Alert.\n\nIl Nikkei ha chiuso in calo dell’3,7%, Shanghai in calo dello 0,8%.\n\nS&P 500 è in calo del 2,9%, VIX in rialzo del 26,5%, DXY in calo dello 0,1%, oro in calo del 2,0%, Brent in calo del 3,0%, US 10Y Yield in calo dello 0,2%.\n\nLa guerra in Libia ha aumentato l’incertezza geopolitica, spingendo i mercati verso un risk‑off.\n\nnessun dato macro rilevante in uscita oggi\n\nPassiamo ora al comparto degli asset digitali. Bitcoin si muove in calo, con una variazione di -3,69%. Il flusso ETF netto giornaliero è positivo, con +3,8 milioni di dollari. Bitcoin si mantiene sopra gli ottantamila dollari, senza raggiungere nuove soglie psicologiche. Ethereum scende di -2,27%, Solana di -4,82% e BNB di -2,27%, tutti movimenti rilevanti. Il sentiment del mercato è in stato di paura estrema, con un indice Fear & Greed di 5. Questo livello suggerisce cautela agli investitori, poiché la paura dominante può frenare l’entrata di nuovi capitali.\n\nPer approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Tutti gli approfondimenti sono disponibili sul sito di Price Alert nella sezione notizie. Grazie per l'attenzione e a domani. Un saluto da Price Alert.",
+  "audio_narrative_en": [
+    {
+      "id": "intro",
+      "title": "Opening",
+      "text": "Good morning, welcome to the Price Alert Morning Briefing."
+    },
+    {
+      "id": "asia",
+      "title": "Asian Markets",
+      "text": "The Nikkei closed down 3.7%, Shanghai down 0.8%."
+    },
+    {
+      "id": "occidente",
+      "title": "Western Markets",
+      "text": "The S&P 500 is down 2.9%, VIX up 26.5%, DXY down 0.1%, gold down 2.0%, Brent down 3.0%, US 10Y Yield down 0.2%."
+    },
+    {
+      "id": "geopolitica",
+      "title": "Geopolitics",
+      "text": "The war in Libya has increased geopolitical uncertainty, pushing markets into a risk‑off."
+    },
+    {
+      "id": "macro",
+      "title": "Macroeconomics",
+      "text": "No significant macro data released today."
+    },
+    {
+      "id": "crypto",
+      "title": "Cryptocurrencies",
+      "text": "Let's pivot to the cryptocurrency markets. Bitcoin is moving lower, with a change of -3.69%. The daily net ETF flow is positive, at +$3.8 million. Bitcoin remains above $80,000, without hitting new psychological levels. Ethereum falls -2.27%, Solana -4.82% and BNB -2.27%, all significant moves. Market sentiment is in extreme fear, with a Fear & Greed index of 5. This level suggests caution for investors, as dominant fear can curb new capital inflows."
+    },
+    {
+      "id": "close",
+      "title": "Closing",
+      "text": "For deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. All in‑depth pieces are available on the Price Alert website under news. Thank you for your attention and see you tomorrow. A greeting from Price Alert."
+    }
+  ],
+  "audio_script_en": "Good morning, welcome to the Price Alert Morning Briefing.\n\nThe Nikkei closed down 3.7%, Shanghai down 0.8%.\n\nThe S&P 500 is down 2.9%, VIX up 26.5%, DXY down 0.1%, gold down 2.0%, Brent down 3.0%, US 10Y Yield down 0.2%.\n\nThe war in Libya has increased geopolitical uncertainty, pushing markets into a risk‑off.\n\nNo significant macro data released today.\n\nLet's pivot to the cryptocurrency markets. Bitcoin is moving lower, with a change of -3.69%. The daily net ETF flow is positive, at +$3.8 million. Bitcoin remains above $80,000, without hitting new psychological levels. Ethereum falls -2.27%, Solana -4.82% and BNB -2.27%, all significant moves. Market sentiment is in extreme fear, with a Fear & Greed index of 5. This level suggests caution for investors, as dominant fear can curb new capital inflows.\n\nFor deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. All in‑depth pieces are available on the Price Alert website under news. Thank you for your attention and see you tomorrow. A greeting from Price Alert.",
+  "market_data_raw": {
+    "dxy": {
+      "value": "105.60",
+      "change": "-0.07%"
+    },
+    "eur_usd": {
+      "value": "1.07",
+      "change": "-1.03%"
+    },
+    "sp500": {
+      "value": "7046.57",
+      "change": "-2.91%"
+    },
+    "nasdaq": {
+      "value": "23,334",
+      "change": "-3.03%"
+    },
+    "dow": {
+      "value": "49,149",
+      "change": "-3.13%"
+    },
+    "vix": {
+      "value": "26.23",
+      "change": "+26.53%"
+    },
+    "tlt": {
+      "value": "81.55",
+      "change": "+0.59%"
+    },
+    "us_10y": {
+      "value": "4.92%",
+      "change": "-0.16%"
+    },
+    "gold": {
+      "value": "$3672.30/oz",
+      "change": "-1.96%"
+    },
+    "btcusd": {
+      "value": "$46,766",
+      "change": "-7.25%"
+    },
+    "oil_brent": {
+      "value": "$87.45",
+      "change": "-3.03%"
+    },
+    "stoxx_600": {
+      "value": "65.15",
+      "change": "+0.39%"
+    },
+    "ftse_mib": {
+      "value": "49,788",
+      "change": "-1.32%"
+    },
+    "nikkei": {
+      "value": "57,596",
+      "change": "-3.71%"
+    },
+    "shanghai": {
+      "value": "3624.72",
+      "change": "-0.77%"
+    },
+    "hang_seng": {
+      "value": "22,239",
+      "change": "-0.83%"
+    },
+    "europe_futures": {
+      "status": "available",
+      "instrument": "EURO STOXX 50 Futures Roll Index",
+      "source": "Yahoo Finance",
+      "source_symbol": "03V9.Z",
+      "price": 2067.626,
+      "previous_close": 2100.381,
+      "change_pct": -1.559,
+      "quote_time_utc": "2026-12-11T06:26:32+00:00",
+      "age_minutes": 15.0,
+      "delayed_by_minutes": null,
+      "summary_it": "I futures sull’EURO STOXX 50 indicano un avvio europeo negativo."
+    },
+    "btp_10y": {
+      "value": "4.68%",
+      "change": "N/A"
+    },
+    "btp_bund_spread": {
+      "value": "126 bp",
+      "change": ""
+    },
+    "global_m2": {
+      "value": "$23.5T",
+      "change": "expanding 📈 | US YoY: +5.9% YoY"
+    },
+    "btc_etf_flow": {
+      "value": "$+3.8M",
+      "change": "📈 Reversal Up"
+    },
+    "btc_etf_data": {
+      "last_update": "2026-09-11",
+      "net_flow_usd_m": 3.8,
+      "status": "POSITIVE",
+      "trend_indicator": "📈 Reversal Up",
+      "prev_flow_usd_m": -282.7,
+      "week_sum_m": -445.7,
+      "prev_week_sum_m": 986.7,
+      "week_delta_m": -1432.4,
+      "scraped_at": "2026-09-11T23:53:48.299311Z",
+      "source": "Farside",
+      "message": "🟢 Inflow: +3.8M$",
+      "total_btc": 1268341.0,
+      "total_aum_bn": 97.879407715,
+      "pct_of_21m": 6.04,
+      "btc_dominance": 58.27128197298697,
+      "total_market_cap": 2655030309791.596
+    },
+    "crypto": {
+      "fear_greed": {
+        "value": "5",
+        "class": "Extreme Fear"
+      },
+      "prices": {
+        "BTC": {
+          "value": "$46,783",
+          "change": "-3.69%"
+        },
+        "ETH": {
+          "value": "$1,448",
+          "change": "-2.27%"
+        },
+        "SOL": {
+          "value": "$57.76",
+          "change": "-4.82%"
+        },
+        "BNB": {
+          "value": "$439.33",
+          "change": "-2.27%"
+        }
+      }
+    },
+    "macro_calendar": {
+      "cpi": {
+        "label": "CPI YoY USA",
+        "label_it": "CPI YoY USA",
+        "label_en": "CPI YoY USA",
+        "value": "3.7%",
+        "previous": "4.1%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "core_cpi": {
+        "label": "Core CPI YoY USA",
+        "label_it": "Core CPI YoY USA",
+        "label_en": "Core CPI YoY USA",
+        "value": "2.9%",
+        "previous": "2.9%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "nfp": {
+        "label": "Non-Farm Payrolls",
+        "label_it": "Non-Farm Payrolls",
+        "label_en": "Non-Farm Payrolls",
+        "value": "-6K",
+        "previous": "+144K",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "unemployment": {
+        "label": "Tasso Disoccupazione USA",
+        "label_it": "Tasso Disoccupazione USA",
+        "label_en": "Unemployment Rate USA",
+        "value": "4.0%",
+        "previous": "4.1%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "pce_core": {
+        "label": "PCE Core YoY",
+        "label_it": "PCE Core YoY",
+        "label_en": "PCE Core YoY",
+        "value": "3.3%",
+        "previous": "3.1%",
+        "release_date": "2026-10-01",
+        "status": "released",
+        "next_release": "2026-12-23"
+      },
+      "fed_funds": {
+        "label": "Tasso Fed Funds",
+        "label_it": "Tasso Fed Funds",
+        "label_en": "Fed Funds Rate",
+        "value": "3.75% - 4.00%",
+        "release_date": "2026-11-04",
+        "status": "released",
+        "next_release": "2026-12-16",
+        "previous": "3.50% - 3.75%"
+      },
+      "gdp": {
+        "label": "PIL QoQ USA",
+        "label_it": "PIL QoQ USA",
+        "label_en": "GDP QoQ USA",
+        "value": "4.3%",
+        "previous": "2.2%",
+        "status": "upcoming",
+        "next_release": "2026-10-29"
+      }
+    },
+    "macro_calendar_eu": {
+      "gdp_eu": {
+        "label": "PIL QoQ Eurozona",
+        "label_it": "PIL QoQ Eurozona",
+        "label_en": "GDP QoQ Eurozone",
+        "value": "0.4%",
+        "previous": "0.7%",
+        "release_date": "2026-Q3",
+        "status": "released",
+        "next_release": "2026-10-30",
+        "region": "EU"
+      },
+      "ecb_rate": {
+        "label": "Tasso BCE (Depositi)",
+        "label_it": "Tasso BCE (Depositi)",
+        "label_en": "ECB Rate (Deposit)",
+        "value": "2.50%",
+        "release_date": "2026-12-10",
+        "status": "released",
+        "next_release": "2026-12-10",
+        "region": "EU",
+        "previous": "2.25%"
+      },
+      "cpi_eu": {
+        "label": "CPI Eurozona",
+        "label_it": "CPI Eurozona",
+        "label_en": "Eurozone CPI",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "unemployment_eu": {
+        "label": "Disoccupazione EU",
+        "label_it": "Disoccupazione EU",
+        "label_en": "EU Unemployment",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "ecb_refi_rate": {
+        "label": "Tasso BCE (Refi/Mutui)",
+        "label_it": "Tasso BCE (Refi/Mutui)",
+        "label_en": "ECB Rate (Refi)",
+        "value": "2.65%",
+        "status": "released",
+        "region": "EU",
+        "previous": "2.40%"
+      }
+    },
+    "fed_target_range": {
+      "value": "3.75% - 4.00%",
+      "release_date": "2026-12-09",
+      "previous": "3.50% - 3.75%"
+    }
+  },
+  "articles": [
+    {
+      "title": "Stocks slide and dollar surges after Fed signals further rate rises",
+      "url": "https://www.ft.com/content/aa6cae06-63a0-41bf-80c7-0b677ab731a3?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Wall Street indices fall after central bank lifts borrowing costs and data confirms stubbornly high US inflation",
+      "date": "2026-12-11T01:23:09+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Azioni in calo e dollaro in rialzo dopo segnale della Fed su ulteriori aumenti dei tassi",
+      "title_en": "Stocks slide and dollar surges after Fed signals further rate rises",
+      "summary_it": "La Fed prevede nuovi rialzi dei tassi, spingendo le azioni al ribasso e rafforzando il dollaro.",
+      "summary_en": "Fed signals more rate hikes, pushing stocks lower and strengthening the dollar.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "high",
+        "assets_affected": [
+          "S&P 500",
+          "USD"
+        ]
+      }
+    },
+    {
+      "title": "Fed ignores Trump’s demands for deep rate cuts",
+      "url": "https://www.ft.com/content/1c184e65-c6b5-41b0-a15f-faab9e49046f?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Also in today’s newsletter, US budget watchdog chief warns of reckoning over ballooning debt",
+      "date": "2026-12-10T14:00:09+00:00",
+      "relevance_score": 1.0,
+      "title_it": "La Fed ignora le richieste di Trump per tagli drastici dei tassi",
+      "title_en": "Fed ignores Trump’s demands for deep rate cuts",
+      "summary_it": "La Fed respinge le richieste di tagli dei tassi, mantenendo una politica restrittiva.",
+      "summary_en": "Fed rejects calls for deep rate cuts, keeping a restrictive stance.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "USD",
+          "Treasury yields"
+        ]
+      }
+    },
+    {
+      "title": "What Surprised Us in 2026",
+      "url": "https://warontherocks.com/what-surprised-us-in-2026/",
+      "source": "War on the Rocks",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "The past year brought some major developments in international affairs, including the U.S. capture and removal of Venezuelan President Nicolás Maduro, war with Iran and its many consequences, the Houthis capturing more territory in Yemen, ongoing warfare between Russia and Ukraine, escalating fighting between Pakistan and Afghanistan, warming relations between China and North Korea, intensifying tensions in the Horn of Africa, the 25th anniversary of the 9/11 attacks, a historic U.S.-Chinese-Russian trilateral summit, rapid advancements in AI, the Jensen Huang scandal, and so much more.At War on the Rocks, we provided in-depth, expert analysis on all of these issues. So The post What Surprised Us in 2026 appeared first on War on the Rocks .",
+      "date": "2026-12-09T19:30:35+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Cosa ci ha sorpreso nel 2026",
+      "title_en": "What Surprised Us in 2026",
+      "summary_it": "Riepilogo di eventi geopolitici chiave, tra cui la cattura di Maduro e la guerra con l’Iran.",
+      "summary_en": "Recap of key geopolitical events, including Maduro’s capture and war with Iran.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Geopolitical risk index"
+        ]
+      }
+    },
+    {
+      "title": "Congress Must Take Back Anti-Inflation Policy",
+      "url": "https://www.project-syndicate.org/commentary/us-congress-should-address-inflation-directly-by-james-k-galbraith-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+      "source": "Project Syndicate",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Judging by the latest remarks from members of the US Federal Reserve Board, it would be folly to expect the central bank to rein in inflation and alleviate voters’ cost-of-living concerns. The Fed wants higher interest rates, which will only make cars, houses, tuition, and credit-card debt less affordable.",
+      "date": "2026-12-10T12:44:48+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Il Congresso deve ripristinare la politica anti‑inflazione",
+      "title_en": "Congress Must Take Back Anti-Inflation Policy",
+      "summary_it": "Avvertimenti che la Fed non riuscirà a contenere l’inflazione senza interventi legislativi.",
+      "summary_en": "Warnings that the Fed will struggle to curb inflation without legislative action.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500",
+          "USD"
+        ]
+      }
+    },
+    {
+      "title": "Are the Fed and the ECB drifting apart?",
+      "url": "https://www.piie.com/blogs/realtime-economics/2026/are-fed-and-ecb-drifting-apart",
+      "source": "PIIE",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Shifting political pressures and new leadership at both the Federal Reserve and the European Central Bank (ECB) prompt the question: Might central banking practices on the two sides of the Atlantic be drifting apart in a way that could damage international economic performance? There are many differences in their assigned tasks, powers, and mandates, in how these have changed since the global financial crisis (GFC) and in how they have been interpreted and fulfilled by decision-makers appointed in very different ways by strikingly dissimilar political actors. Although on present evidence it…",
+      "date": "2026-12-10T14:00:00+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Fed ed ECB si stanno allontanando?",
+      "title_en": "Are the Fed and the ECB drifting apart?",
+      "summary_it": "Le divergenze di politica monetaria tra Fed ed ECB potrebbero creare pressioni sui mercati.",
+      "summary_en": "Monetary policy divergences between the Fed and ECB could pressure markets.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "EUR/USD",
+          "Global equities"
+        ]
+      }
+    },
+    {
+      "title": "The 2026 War on the Rocks Holiday Reading List",
+      "url": "https://warontherocks.com/the-2026-war-on-the-rocks-holiday-reading-list/",
+      "source": "War on the Rocks",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "The holidays are here, and so is our annual reading list. Members of the War on the Rocks team share the books they couldn’t put down this year. Stock up on gifts, build out your winter reading stack, or find your next obsession. Happy reading!Kerry AndersonWorldmaking in the Long Great War: How Local and Colonial Struggles Shaped the Modern Middle East, Jonathan Wyrtzen (2022). We so often create mental boundaries around time periods — such as World War I lasting from 1914 to 1918 — and geographies — such as Europe, North Africa, and the Middle East. Wyrtzen breaks through The post The 2026 War on the Rocks Holiday Reading List appeared first on War on the Rocks .",
+      "date": "2026-12-10T08:30:23+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Lista di lettura per le vacanze 2026 di War on the Rocks",
+      "title_en": "The 2026 War on the Rocks Holiday Reading List",
+      "summary_it": "Raccolta di libri consigliati sul panorama geopolitico e di sicurezza internazionale.",
+      "summary_en": "Curated book list covering geopolitical and security topics for 2026.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Geopolitical risk index"
+        ]
+      }
+    },
+    {
+      "title": "China's Li Auto goes to Europe to take on Audi, BMW and Mercedes-Benz",
+      "url": "https://asia.nikkei.com/spotlight/electric-cars-in-china/china-s-li-auto-goes-to-europe-to-take-on-audi-bmw-and-mercedes-benz",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "China's Li Auto goes to Europe to take on Audi, BMW and Mercedes-Benz",
+      "date": "2026-12-11T06:41:26.751266+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Li Auto di Cina punta all’Europa contro Audi, BMW e Mercedes‑Benz",
+      "title_en": "China's Li Auto goes to Europe to take on Audi, BMW and Mercedes-Benz",
+      "summary_it": "Li Auto entra nel mercato europeo, aumentando la concorrenza nel segmento premium.",
+      "summary_en": "Li Auto enters Europe, intensifying competition in the premium segment.",
+      "market_impact": {
+        "direction": "mixed",
+        "magnitude": "low",
+        "assets_affected": [
+          "Automotive stocks",
+          "Euro"
+        ]
+      }
+    },
+    {
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "source": "Federal Reserve",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Federal Reserve issues FOMC statement",
+      "date": "2026-12-09T19:00:00+00:00",
+      "relevance_score": 0.4,
+      "title_it": "La Federal Reserve pubblica la dichiarazione del FOMC",
+      "title_en": "Federal Reserve issues FOMC statement",
+      "summary_it": "Il comunicato del FOMC fornisce indicazioni sulla politica monetaria futura.",
+      "summary_en": "The FOMC statement provides guidance on future monetary policy.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "USD",
+          "Treasury yields"
+        ]
+      }
+    },
+    {
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "source": "Federal Reserve",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "date": "2026-12-09T19:00:00+00:00",
+      "relevance_score": 0.4,
+      "title_it": "Proiezioni economiche della Fed dal meeting del 8‑9 dicembre",
+      "title_en": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "summary_it": "Le proiezioni mostrano inflazione persistente e possibili ulteriori rialzi dei tassi.",
+      "summary_en": "Projections show persistent inflation and possible further rate hikes.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "USD",
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "Ukraine’s Attack in Libya Stirs the Waters",
+      "url": "https://www.crisisgroup.org/qna/middle-east-north-africa/libya/ukraines-attack-libya-stirs-waters",
+      "source": "International Crisis Group",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "On 22 November, Ukraine fired naval drones at Russian vessels docked in eastern Libya, sinking one and striking another suspected of transporting arms for Moscow. In this Q&A, Crisis Group expert Claudia Gazzini explains how the incident unfolded and what it might mean for Libya.",
+      "date": "2026-12-11T06:41:25.441716+00:00",
+      "relevance_score": 0.6,
+      "title_it": "L’attacco ucraino in Libia agita le acque geopolitiche",
+      "title_en": "Ukraine’s Attack in Libya Stirs the Waters",
+      "summary_it": "Droni ucraini colpiscono navi russe in Libia, aumentando le tensioni nel Mediterraneo.",
+      "summary_en": "Ukrainian drones hit Russian vessels in Libya, raising Mediterranean tensions.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Geopolitical risk index",
+          "Oil"
+        ]
+      }
+    },
+    {
+      "title": "Game Theory for a Better World",
+      "url": "https://www.project-syndicate.org/commentary/what-game-theory-tells-us-about-trump-self-defeating-policies-by-kaushik-basu-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+      "source": "Project Syndicate",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Game theory has taught us that when designing policy, we must never assume that others will simply play the part we have assigned to them. For a daily reminder of what happens when governments ignore this lesson, one need look no further than US President Donald Trump’s disastrous tariffs and war against Iran.",
+      "date": "2026-12-10T11:43:16+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Teoria dei giochi per un mondo migliore",
+      "title_en": "Game Theory for a Better World",
+      "summary_it": "L’articolo spiega come la teoria dei giochi possa migliorare le politiche pubbliche.",
+      "summary_en": "The piece explains how game theory can improve public policy design.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Policy outlook"
+        ]
+      }
+    },
+    {
+      "title": "Fed’s Warsh holds hawkish line as inflation outlook shows signs of relief",
+      "url": "https://cointelegraph.com/news/feds-warsh-signals-changes-to-interest-rate-forecasts-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "The Fed chair pointed to falling commodity prices and a stronger US dollar as encouraging inflation signals, while Bitcoin recovered some of its losses.",
+      "date": "2026-12-09T22:23:37+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Warsh della Fed mantiene linea hawkish nonostante segnali di sollievo inflazionistico",
+      "title_en": "Fed’s Warsh holds hawkish line as inflation outlook shows signs of relief",
+      "summary_it": "Il presidente Warsh resta prudente, ma nota prezzi delle materie prime in calo e dollaro più forte.",
+      "summary_en": "Chair Warsh stays cautious, noting falling commodity prices and a stronger dollar.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "USD",
+          "Commodities"
+        ]
+      }
+    },
+    {
+      "title": "Fed raises rates by 25 basis points, projects further hikes in 2027",
+      "url": "https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "The Federal Reserve raised interest rates as inflation remains above its 2% target, with crypto investors focused on the outlook for 2027.",
+      "date": "2026-12-09T19:05:45+00:00",
+      "relevance_score": 1.0,
+      "title_it": "La Fed alza i tassi di 25 punti base e prevede ulteriori aumenti nel 2027",
+      "title_en": "Fed raises rates by 25 basis points, projects further hikes in 2027",
+      "summary_it": "Aumento dei tassi a causa di inflazione sopra il target, con prospettive di nuovi rialzi.",
+      "summary_en": "Rate hike due to inflation above target, with outlook for further increases.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "high",
+        "assets_affected": [
+          "USD",
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "Five Oil Stocks to Watch as the 2027 Glut Forecasts Pile Up",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Five-Oil-Stocks-to-Watch-as-the-2027-Glut-Forecasts-Pile-Up.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "Brent fell from $136 a barrel on Oct. 8 to about $93 by the time the International Energy Agency published its November oil market report, and the forecasts for 2027 have kept leaning on it since. The agency expects world supply to grow by 6.6 million barrels per day next year, well ahead of demand, and it already sees a surplus in the fourth quarter of this year, the first since the Iran war began. Rystad Energy’s Lin Ye warned of a “big, big surplus,”, and the U.S. Energy Information Administration’s December outlook has…",
+      "date": "2026-12-10T23:00:00+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Cinque azioni petrolifere da osservare di fronte al surplus previsto per il 2027",
+      "title_en": "Five Oil Stocks to Watch as the 2027 Glut Forecasts Pile Up",
+      "summary_it": "Il calo del prezzo del Brent e le previsioni di eccesso di offerta mettono pressione sui titoli energetici.",
+      "summary_en": "Brent price drop and supply glut forecasts pressure oil stocks.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Brent",
+          "Energy stocks"
+        ]
+      }
+    },
+    {
+      "title": "Azerbaijan Looks Beyond Oil in Its Bid to Become a Eurasian Middle Power",
+      "url": "https://oilprice.com/Geopolitics/Asia/Azerbaijan-Looks-Beyond-Oil-in-Its-Bid-to-Become-a-Eurasian-Middle-Power.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "On December 1, Ilham Aliyev visited the White House, where he and Donald Trump signed a Comprehensive Strategic Partnership Charter. Trump also used the occasion to permanently lift the Section 907 restrictions on US assistance to Azerbaijan. The same day, the two governments agreed to build the Alat Strategic Materials and Supply Chain Hub, a center on Azerbaijan's Caspian coast for storing and processing critical minerals from Central Asia. Later this month, Aliyev will take his seat at the G20 summit in Miami as more than the leader of…",
+      "date": "2026-12-10T19:00:00+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Azerbaigian guarda oltre il petrolio per diventare una potenza mediorientale",
+      "title_en": "Azerbaijan Looks Beyond Oil in Its Bid to Become a Eurasian Middle Power",
+      "summary_it": "Strategia di diversificazione economica che riduce la dipendenza dal petrolio.",
+      "summary_en": "Economic diversification strategy reducing oil dependence.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Azerbaijan equities",
+          "Energy"
+        ]
+      }
+    },
+    {
+      "title": "Doomberg Says Bitcoin Could Harden Itself Against Quantum Before Banks Do",
+      "url": "https://bitcoinmagazine.com/news/doomberg-says-bitcoin-could-harden",
+      "source": "Bitcoin Magazine",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Bitcoin Magazine Doomberg Says Bitcoin Could Harden Itself Against Quantum Before Banks Do Doomberg said Thursday that bitcoin could harden against quantum threats before banks do, and called the Fed’s rate hike “theater to provoke the crisis that’s needed to print.” This post Doomberg Says Bitcoin Could Harden Itself Against Quantum Before Banks Do first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "date": "2026-12-10T21:03:11+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Doomberg: Bitcoin potrebbe proteggersi dal quantum prima delle banche",
+      "title_en": "Doomberg Says Bitcoin Could Harden Itself Against Quantum Before Banks Do",
+      "summary_it": "Previsione che Bitcoin svilupperà difese quantistiche, potenzialmente rafforzando la sua posizione.",
+      "summary_en": "Prediction that Bitcoin will develop quantum defenses, potentially strengthening its position.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Bitcoin"
+        ]
+      }
+    },
+    {
+      "title": "Doomberg: The Fed Hike Is “Theater” to Unleash the Money Printer",
+      "url": "https://bitcoinmagazine.com/videos/doomberg-the-fed-hike-is-theater-to-unleash-the-money-printer",
+      "source": "Bitcoin Magazine",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "▶ Bitcoin Magazine Doomberg: The Fed Hike Is “Theater” to Unleash the Money Printer Doomberg says the Fed's latest rate hike is a policy error, and possibly \"theater to provoke the crisis that's needed to print. This post Doomberg: The Fed Hike Is “Theater” to Unleash the Money Printer first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "date": "2026-12-10T18:51:25+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Doomberg: l’aumento dei tassi della Fed è “teatro” per liberare la stampa di moneta",
+      "title_en": "Doomberg: The Fed Hike Is “Theater” to Unleash the Money Printer",
+      "summary_it": "Critica che l’ultimo rialzo dei tassi è una messa in scena per giustificare ulteriori stimoli monetari.",
+      "summary_en": "Critique that the latest rate hike is a theater to justify further monetary stimulus.",
+      "market_impact": {
+        "direction": "mixed",
+        "magnitude": "low",
+        "assets_affected": [
+          "USD",
+          "Cryptocurrencies"
+        ]
+      }
+    }
+  ],
+  "audio_manifest_it": {
+    "schema_version": 1,
+    "date": "2026-12-11",
+    "language": "it",
+    "audio_url": "audio/briefing_20261211.mp3",
+    "duration_ms": 92021,
+    "sha256": "9ddbb7fbfa2900b4c9a388d8c7920a54870a1de31a3a1758f8c37222005ae7c5",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Apertura",
+        "start_ms": 0,
+        "end_ms": 3769
+      },
+      {
+        "id": "asia",
+        "title": "Mercati Asiatici",
+        "start_ms": 3769,
+        "end_ms": 9756
+      },
+      {
+        "id": "occidente",
+        "title": "Mercati Occidentali",
+        "start_ms": 9756,
+        "end_ms": 29246
+      },
+      {
+        "id": "geopolitica",
+        "title": "Geopolitica",
+        "start_ms": 29246,
+        "end_ms": 34873
+      },
+      {
+        "id": "macro",
+        "title": "Macro ed Economia",
+        "start_ms": 34873,
+        "end_ms": 37876
+      },
+      {
+        "id": "crypto",
+        "title": "Criptovalute",
+        "start_ms": 37876,
+        "end_ms": 77346
+      },
+      {
+        "id": "close",
+        "title": "Chiusura",
+        "start_ms": 77346,
+        "end_ms": 92021
+      }
+    ]
+  },
+  "audio_manifest_en": {
+    "schema_version": 1,
+    "date": "2026-12-11",
+    "language": "en",
+    "audio_url": "audio/briefing_20261211_en.mp3",
+    "duration_ms": 97025,
+    "sha256": "9d4b2cc37ba5e1d515ce64f3165ff9c6cc4bf5685a4d930855e656222848260f",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Opening",
+        "start_ms": 0,
+        "end_ms": 4629
+      },
+      {
+        "id": "asia",
+        "title": "Asian Markets",
+        "start_ms": 4629,
+        "end_ms": 10906
+      },
+      {
+        "id": "occidente",
+        "title": "Western Markets",
+        "start_ms": 10906,
+        "end_ms": 27086
+      },
+      {
+        "id": "geopolitica",
+        "title": "Geopolitics",
+        "start_ms": 27086,
+        "end_ms": 33782
+      },
+      {
+        "id": "macro",
+        "title": "Macroeconomics",
+        "start_ms": 33782,
+        "end_ms": 38015
+      },
+      {
+        "id": "crypto",
+        "title": "Cryptocurrencies",
+        "start_ms": 38015,
+        "end_ms": 79529
+      },
+      {
+        "id": "close",
+        "title": "Closing",
+        "start_ms": 79529,
+        "end_ms": 97025
+      }
+    ]
+  }
+}
