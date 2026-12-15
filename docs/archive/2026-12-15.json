@@ -1,0 +1,817 @@
+{
+  "date": "2026-12-15",
+  "sentiment": {
+    "label": "risk_off",
+    "score": 5,
+    "reason_it": "Il VIX a 24,61 (+5,85%) indica un mercato difensivo; il S&P 500 è sceso del 1,15% a 6.984,58, mentre il DXY è in rialzo a 106,01 (+0,08%). Il Brent è stabile a $84,89 (+0,13%) e il gold sale a $3.717,20 (+0,75%). La combinazione di VIX medio‑alto, equity in ribasso e DXY forte spinge verso un sentiment risk‑off.",
+    "reason_en": "The VIX at 24.61 (+5.85%) signals a defensive market; the S&P 500 fell 1.15% to 6,984.58, while the DXY is up at 106.01 (+0.08%). Brent is flat at $84.89 (+0.13%) and gold is higher at $3,717.20 (+0.75%). The mix of a mid‑high VIX, equity decline and a strong DXY drives a risk‑off sentiment."
+  },
+  "market_impact_summary": {
+    "it": "Equity: S&P 500 -1,15% e STOXX 600 -0,62% mostrano pressione ribassista. Fixed income: TLT +0,68% e US 10Y Yield -0,49% (4,85%) indicano compressione dei tassi. Valute: DXY +0,08% rafforza il dollaro, EUR/USD -0,48% a 1,07. Commodities: Brent +0,13% e oro +0,75% mantengono un profilo misto, ma il VIX in aumento (24,61) conferma il bias bearish.",
+    "en": "Equities: S&P 500 -1.15% and STOXX 600 -0.62% signal bearish pressure. Fixed income: TLT +0.68% and US 10Y Yield -0.49% (4.85%) show rate compression. FX: DXY +0.08% strengthens the dollar, EUR/USD -0.48% at 1.07. Commodities: Brent +0.13% and gold +0.75% present a mixed picture, while the rising VIX (24.61) confirms a bearish bias."
+  },
+  "audio_narrative_it": [
+    {
+      "id": "intro",
+      "title": "Apertura",
+      "text": "Buongiorno, benvenuti al Morning Briefing di Price Alert."
+    },
+    {
+      "id": "asia",
+      "title": "Mercati Asiatici",
+      "text": "Il Nikkei ha chiuso in calo dell'0,83%, Shanghai in rialzo dello 0,02%."
+    },
+    {
+      "id": "occidente",
+      "title": "Mercati Occidentali",
+      "text": "Lo S&P 500 è in calo dell'1,15%, VIX in rialzo del 5,85%, DXY in rialzo dello 0,08%. L'oro è in rialzo dello 0,75%, Brent in rialzo dello 0,13%. Il rendimento US 10Y è in calo del 0,49%, riflettendo aspettative di inflazione più basse. Il BTP 10Y è stabile al 4,68%."
+    },
+    {
+      "id": "geopolitica",
+      "title": "Geopolitica",
+      "text": "Le tensioni in Ucraina, con le elezioni europee in arrivo, hanno alimentato la volatilità, spingendo i mercati verso un risk‑off. La continuazione del turbolento clima politico negli Stati Uniti, con la figura di Trump ancora in discussione, ha mantenuto la cautela degli investitori. In Asia, la situazione del G‑2 ha limitato la crescita, facendo rimanere i mercati asiatici in equilibrio."
+    },
+    {
+      "id": "macro",
+      "title": "Macro ed Economia",
+      "text": "nessun dato macro rilevante in uscita oggi."
+    },
+    {
+      "id": "crypto",
+      "title": "Criptovalute",
+      "text": "Passiamo ora al comparto degli asset digitali. Bitcoin si muove al -7,85%, con flussi ETF netti di +3,8 milioni di dollari, mantenendo il prezzo sopra gli ottantamila dollari. Ethereum scende del -8,68%, Solana -5,62% e BNB -6,08%. Nessun altro altcoin supera la soglia del due per cento. Il Fear & Greed Index è a cinque, classificato come Extreme Fear, suggerendo cautela agli investitori."
+    },
+    {
+      "id": "close",
+      "title": "Chiusura",
+      "text": "Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert"
+    }
+  ],
+  "audio_script_it": "Buongiorno, benvenuti al Morning Briefing di Price Alert.\n\nIl Nikkei ha chiuso in calo dell'0,83%, Shanghai in rialzo dello 0,02%.\n\nLo S&P 500 è in calo dell'1,15%, VIX in rialzo del 5,85%, DXY in rialzo dello 0,08%. L'oro è in rialzo dello 0,75%, Brent in rialzo dello 0,13%. Il rendimento US 10Y è in calo del 0,49%, riflettendo aspettative di inflazione più basse. Il BTP 10Y è stabile al 4,68%.\n\nLe tensioni in Ucraina, con le elezioni europee in arrivo, hanno alimentato la volatilità, spingendo i mercati verso un risk‑off. La continuazione del turbolento clima politico negli Stati Uniti, con la figura di Trump ancora in discussione, ha mantenuto la cautela degli investitori. In Asia, la situazione del G‑2 ha limitato la crescita, facendo rimanere i mercati asiatici in equilibrio.\n\nnessun dato macro rilevante in uscita oggi.\n\nPassiamo ora al comparto degli asset digitali. Bitcoin si muove al -7,85%, con flussi ETF netti di +3,8 milioni di dollari, mantenendo il prezzo sopra gli ottantamila dollari. Ethereum scende del -8,68%, Solana -5,62% e BNB -6,08%. Nessun altro altcoin supera la soglia del due per cento. Il Fear & Greed Index è a cinque, classificato come Extreme Fear, suggerendo cautela agli investitori.\n\nPer approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert",
+  "audio_narrative_en": [
+    {
+      "id": "intro",
+      "title": "Opening",
+      "text": "Good morning, welcome to the Price Alert Morning Briefing."
+    },
+    {
+      "id": "asia",
+      "title": "Asian Markets",
+      "text": "The Nikkei closed down 0.83%, Shanghai up 0.02%."
+    },
+    {
+      "id": "occidente",
+      "title": "Western Markets",
+      "text": "The S&P 500 is down 1.15%, VIX up 5.85%, DXY up 0.08%. Gold is up 0.75%, Brent up 0.13%. The US 10Y yield is down 0.49%, reflecting lower inflation expectations. The 10Y BTP is stable at 4.68%."
+    },
+    {
+      "id": "geopolitica",
+      "title": "Geopolitics",
+      "text": "Tensions in Ukraine, with European elections looming, have fueled volatility, pushing markets into a risk‑off. The continued turbulent political climate in the United States, with Trump still in question, has kept investors cautious. In Asia, the G‑2 situation has limited growth, keeping Asian markets flat."
+    },
+    {
+      "id": "macro",
+      "title": "Macroeconomics",
+      "text": "No significant macro data released today."
+    },
+    {
+      "id": "crypto",
+      "title": "Cryptocurrencies",
+      "text": "Let's pivot to the cryptocurrency markets. Bitcoin is down 7.85%, with net ETF flows of +$3.8 million, keeping the price above $80,000. Ethereum falls 8.68%, Solana 5.62% and BNB 6.08%. No other altcoin exceeds the 2% threshold. The Fear & Greed Index is at five, classified as Extreme Fear, suggesting caution for investors."
+    },
+    {
+      "id": "close",
+      "title": "Closing",
+      "text": "For deeper coverage of today’s topics, find the full articles in the Featured Stories section on our platform. A greeting from Price Alert"
+    }
+  ],
+  "audio_script_en": "Good morning, welcome to the Price Alert Morning Briefing.\n\nThe Nikkei closed down 0.83%, Shanghai up 0.02%.\n\nThe S&P 500 is down 1.15%, VIX up 5.85%, DXY up 0.08%. Gold is up 0.75%, Brent up 0.13%. The US 10Y yield is down 0.49%, reflecting lower inflation expectations. The 10Y BTP is stable at 4.68%.\n\nTensions in Ukraine, with European elections looming, have fueled volatility, pushing markets into a risk‑off. The continued turbulent political climate in the United States, with Trump still in question, has kept investors cautious. In Asia, the G‑2 situation has limited growth, keeping Asian markets flat.\n\nNo significant macro data released today.\n\nLet's pivot to the cryptocurrency markets. Bitcoin is down 7.85%, with net ETF flows of +$3.8 million, keeping the price above $80,000. Ethereum falls 8.68%, Solana 5.62% and BNB 6.08%. No other altcoin exceeds the 2% threshold. The Fear & Greed Index is at five, classified as Extreme Fear, suggesting caution for investors.\n\nFor deeper coverage of today’s topics, find the full articles in the Featured Stories section on our platform. A greeting from Price Alert",
+  "market_data_raw": {
+    "dxy": {
+      "value": "106.01",
+      "change": "+0.08%"
+    },
+    "eur_usd": {
+      "value": "1.07",
+      "change": "-0.48%"
+    },
+    "sp500": {
+      "value": "6984.58",
+      "change": "-1.15%"
+    },
+    "nasdaq": {
+      "value": "23,309",
+      "change": "-1.18%"
+    },
+    "dow": {
+      "value": "48,500",
+      "change": "-1.01%"
+    },
+    "vix": {
+      "value": "24.61",
+      "change": "+5.85%"
+    },
+    "tlt": {
+      "value": "82.34",
+      "change": "+0.68%"
+    },
+    "us_10y": {
+      "value": "4.85%",
+      "change": "-0.49%"
+    },
+    "gold": {
+      "value": "$3717.20/oz",
+      "change": "+0.75%"
+    },
+    "btcusd": {
+      "value": "$43,835",
+      "change": "-7.88%"
+    },
+    "oil_brent": {
+      "value": "$84.89",
+      "change": "+0.13%"
+    },
+    "stoxx_600": {
+      "value": "63.96",
+      "change": "-0.62%"
+    },
+    "ftse_mib": {
+      "value": "49,258",
+      "change": "+0.04%"
+    },
+    "nikkei": {
+      "value": "58,198",
+      "change": "-0.83%"
+    },
+    "shanghai": {
+      "value": "3633.18",
+      "change": "+0.02%"
+    },
+    "hang_seng": {
+      "value": "22,110",
+      "change": "-0.99%"
+    },
+    "europe_futures": {
+      "status": "available",
+      "instrument": "EURO STOXX 50 Futures Roll Index",
+      "source": "Yahoo Finance",
+      "source_symbol": "03V9.Z",
+      "price": 2056.82,
+      "previous_close": 2049.391,
+      "change_pct": 0.362,
+      "quote_time_utc": "2026-12-15T06:30:15+00:00",
+      "age_minutes": 15.0,
+      "delayed_by_minutes": null,
+      "summary_it": "I futures sull’EURO STOXX 50 indicano un avvio europeo positivo."
+    },
+    "btp_10y": {
+      "value": "4.68%",
+      "change": "N/A"
+    },
+    "btp_bund_spread": {
+      "value": "126 bp",
+      "change": ""
+    },
+    "global_m2": {
+      "value": "$23.5T",
+      "change": "expanding 📈 | US YoY: +5.9% YoY"
+    },
+    "btc_etf_flow": {
+      "value": "$+3.8M",
+      "change": "📈 Reversal Up"
+    },
+    "btc_etf_data": {
+      "last_update": "2026-09-11",
+      "net_flow_usd_m": 3.8,
+      "status": "POSITIVE",
+      "trend_indicator": "📈 Reversal Up",
+      "prev_flow_usd_m": -282.7,
+      "week_sum_m": -445.7,
+      "prev_week_sum_m": 986.7,
+      "week_delta_m": -1432.4,
+      "scraped_at": "2026-09-11T23:53:48.299311Z",
+      "source": "Farside",
+      "message": "🟢 Inflow: +3.8M$",
+      "total_btc": 1268341.0,
+      "total_aum_bn": 97.879407715,
+      "pct_of_21m": 6.04,
+      "btc_dominance": 58.27128197298697,
+      "total_market_cap": 2655030309791.596
+    },
+    "crypto": {
+      "fear_greed": {
+        "value": "5",
+        "class": "Extreme Fear"
+      },
+      "prices": {
+        "BTC": {
+          "value": "$43,780",
+          "change": "-7.85%"
+        },
+        "ETH": {
+          "value": "$1,356",
+          "change": "-8.68%"
+        },
+        "SOL": {
+          "value": "$54.81",
+          "change": "-5.62%"
+        },
+        "BNB": {
+          "value": "$420.29",
+          "change": "-6.08%"
+        }
+      }
+    },
+    "macro_calendar": {
+      "cpi": {
+        "label": "CPI YoY USA",
+        "label_it": "CPI YoY USA",
+        "label_en": "CPI YoY USA",
+        "value": "3.7%",
+        "previous": "4.1%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "core_cpi": {
+        "label": "Core CPI YoY USA",
+        "label_it": "Core CPI YoY USA",
+        "label_en": "Core CPI YoY USA",
+        "value": "2.9%",
+        "previous": "2.9%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "nfp": {
+        "label": "Non-Farm Payrolls",
+        "label_it": "Non-Farm Payrolls",
+        "label_en": "Non-Farm Payrolls",
+        "value": "-6K",
+        "previous": "+144K",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "unemployment": {
+        "label": "Tasso Disoccupazione USA",
+        "label_it": "Tasso Disoccupazione USA",
+        "label_en": "Unemployment Rate USA",
+        "value": "4.0%",
+        "previous": "4.1%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "pce_core": {
+        "label": "PCE Core YoY",
+        "label_it": "PCE Core YoY",
+        "label_en": "PCE Core YoY",
+        "value": "3.3%",
+        "previous": "3.1%",
+        "release_date": "2026-10-01",
+        "status": "released",
+        "next_release": "2026-12-23"
+      },
+      "fed_funds": {
+        "label": "Tasso Fed Funds",
+        "label_it": "Tasso Fed Funds",
+        "label_en": "Fed Funds Rate",
+        "value": "4.00% - 4.25%",
+        "release_date": "2026-11-04",
+        "status": "released",
+        "next_release": "2026-12-16",
+        "previous": "3.75% - 4.00%"
+      },
+      "gdp": {
+        "label": "PIL QoQ USA",
+        "label_it": "PIL QoQ USA",
+        "label_en": "GDP QoQ USA",
+        "value": "4.3%",
+        "previous": "2.2%",
+        "status": "upcoming",
+        "next_release": "2026-10-29"
+      }
+    },
+    "macro_calendar_eu": {
+      "gdp_eu": {
+        "label": "PIL QoQ Eurozona",
+        "label_it": "PIL QoQ Eurozona",
+        "label_en": "GDP QoQ Eurozone",
+        "value": "0.4%",
+        "previous": "0.7%",
+        "release_date": "2026-Q3",
+        "status": "released",
+        "next_release": "2026-10-30",
+        "region": "EU"
+      },
+      "ecb_rate": {
+        "label": "Tasso BCE (Depositi)",
+        "label_it": "Tasso BCE (Depositi)",
+        "label_en": "ECB Rate (Deposit)",
+        "value": "2.50%",
+        "release_date": "2026-12-10",
+        "status": "released",
+        "next_release": "2026-12-10",
+        "region": "EU",
+        "previous": "2.25%"
+      },
+      "cpi_eu": {
+        "label": "CPI Eurozona",
+        "label_it": "CPI Eurozona",
+        "label_en": "Eurozone CPI",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "unemployment_eu": {
+        "label": "Disoccupazione EU",
+        "label_it": "Disoccupazione EU",
+        "label_en": "EU Unemployment",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "ecb_refi_rate": {
+        "label": "Tasso BCE (Refi/Mutui)",
+        "label_it": "Tasso BCE (Refi/Mutui)",
+        "label_en": "ECB Rate (Refi)",
+        "value": "2.65%",
+        "status": "released",
+        "region": "EU",
+        "previous": "2.40%"
+      }
+    },
+    "fed_target_range": {
+      "value": "4.00% - 4.25%",
+      "release_date": "2026-12-14",
+      "previous": "3.75% - 4.00%"
+    }
+  },
+  "articles": [
+    {
+      "title": "Weaker oil prices and pay outlook reduce prospect of BoE rate rise",
+      "url": "https://www.ft.com/content/13aea75a-e02a-41df-8ecd-f671c65c34e2?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Easing inflationary pressures leave policymakers divided over need for further tightening",
+      "date": "2026-12-14T05:00:19+00:00",
+      "relevance_score": 0.75,
+      "title_it": "Prezzi del petrolio più deboli e prospettive salariali riducono la probabilità di un rialzo dei tassi della BoE",
+      "title_en": "Weaker oil prices and pay outlook reduce prospect of BoE rate rise",
+      "summary_it": "Pressioni inflazionistiche in calo dividono i policy maker sulla necessità di ulteriori inasprimenti.",
+      "summary_en": "Easing inflationary pressures split policymakers on the need for further tightening.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "ECB selects design for new euro banknotes",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+      "source": "BCE",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "ECB selects design for new euro banknotes",
+      "date": "2026-12-14T16:40:00+00:00",
+      "relevance_score": 0.7,
+      "title_it": "BCE sceglie il design delle nuove banconote euro",
+      "title_en": "ECB selects design for new euro banknotes",
+      "summary_it": "La BCE ha approvato il nuovo disegno, segnale di continuità senza impatto immediato sui mercati.",
+      "summary_en": "The ECB approved the new design, a continuity signal with no immediate market impact.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
+        ]
+      }
+    },
+    {
+      "title": "The Information Front: Ukraine Looks to Europe as Elections Near",
+      "url": "https://warontherocks.com/the-information-front-ukraine-looks-to-europe-as-elections-near/",
+      "source": "War on the Rocks",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Welcome to The Ukraine Compass, a weekly digest of Ukrainian commentary and analysis from across the political spectrum, only for War on the Rocks members. Each week, we bring you a curated selection of articles from Ukrainian media offering insight into how Ukrainians themselves debate the issues shaping their country.Western coverage often narrows the view to the battlefield — these pieces widen it, revealing the texture of daily life, politics, and public argument in a nation at war. The perspectives gathered here are varied, candid, and often surprising, together forming a more complete picture of Ukraine as it really is.Frontline The post The Information Front: Ukraine Looks to Europe as Elections Near appeared first on War on the Rocks .",
+      "date": "2026-12-14T20:30:34+00:00",
+      "relevance_score": 1.0,
+      "title_it": "La frontiera dell'informazione: l'Ucraina guarda all'Europa in vista delle elezioni",
+      "title_en": "The Information Front: Ukraine Looks to Europe as Elections Near",
+      "summary_it": "L'Ucraina cerca sostegno europeo prima delle elezioni, aumentando le tensioni geopolitiche nella regione.",
+      "summary_en": "Ukraine seeks European support ahead of elections, heightening regional geopolitical tensions.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "FirstFT: Borrowing against AI chips tops $200bn",
+      "url": "https://www.ft.com/content/85ef0a94-6027-475b-a020-6115421e675e?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Also in today’s newsletter: Xi’s warning to Europe and US equities outlook",
+      "date": "2026-12-14T11:02:05+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Finanziamenti contro chip AI superano i 200 miliardi di dollari",
+      "title_en": "FirstFT: Borrowing against AI chips tops $200bn",
+      "summary_it": "Il credito legato ai chip AI supera i 200 miliardi, segnale di forte fiducia nel settore tecnologico.",
+      "summary_en": "Credit tied to AI chips exceeds $200 bn, indicating strong confidence in the tech sector.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "The Fed’s Risky Retreat From Transparency",
+      "url": "https://www.project-syndicate.org/magazine/warsh-fed-communications-dangerous-retreat-from-transparency-by-lael-brainard-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+      "source": "Project Syndicate",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Kevin Warsh, the new chair of the US Federal Reserve, is not wrong to abandon the practice of forward guidance. But if he continues to withhold information about how the central bank intends to assess the economic outlook and determine the appropriate stance of monetary policy, he is in for a rude awakening.",
+      "date": "2026-12-14T02:05:00+00:00",
+      "relevance_score": 0.9,
+      "title_it": "Il rischioso ritiro della Fed dalla trasparenza",
+      "title_en": "The Fed’s Risky Retreat From Transparency",
+      "summary_it": "La Fed riduce la forward guidance, aumentando l'incertezza sui futuri movimenti dei tassi.",
+      "summary_en": "The Fed cuts forward guidance, raising uncertainty about future rate moves.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+      "source": "BCE",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+      "date": "2026-12-14T15:00:00+00:00",
+      "relevance_score": 0.30000000000000004,
+      "title_it": "La BCE esprime opinioni sulla nomina del futuro presidente e di due membri del consiglio esecutivo",
+      "title_en": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+      "summary_it": "Le opinioni della BCE sulla leadership futura indicano continuità, ma senza impatto immediato sui mercati.",
+      "summary_en": "ECB's views on future leadership suggest continuity, with no immediate market impact.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
+        ]
+      }
+    },
+    {
+      "title": "Euro, nuove banconote dal 2030: uccelli, fiumi e istituzioni europee protagonisti",
+      "url": "https://www.ilsole24ore.com/art/euro-nuove-banconote-2030-uccelli-fiumi-e-istituzioni-europee-protagonisti-AJded3lC",
+      "source": "Il Sole 24 Ore (Mondo)",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "La Bce presenta il design vincente con simboli di natura e unità europea, scelto da milioni di cittadini, e annuncia innovazioni tecnologiche e sostenibilità per la nuova serie",
+      "date": "2026-12-14T18:04:00+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Euro: nuove banconote dal 2030 con uccelli, fiumi e istituzioni europee",
+      "title_en": "Euro, new banknotes from 2030: birds, rivers and European institutions featured",
+      "summary_it": "La BCE presenta il design vincente, enfatizzando natura e unità europea, senza effetti di mercato rilevanti.",
+      "summary_en": "The ECB unveils the winning design, highlighting nature and European unity, with no notable market effect.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
+        ]
+      }
+    },
+    {
+      "title": "Bce, ecco come saranno le nuove banconote dell’euro: vince il tema Fiumi e uccelli",
+      "url": "https://www.repubblica.it/economia/2026/12/14/news/banconote_euro_bce_fiumi_uccelli_lagarde-425794971/?rss",
+      "source": "Repubblica Economia",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "La decisione dopo un sondaggio avviato nel luglio scorso, che ha coinvolto quasi 10 milioni di persone residenti nell’Eurozona, secondo le stime dell’istituto",
+      "date": "2026-12-14T18:10:30+00:00",
+      "relevance_score": 0.6,
+      "title_it": "BCE: le nuove banconote dell'euro vincono il tema fiumi e uccelli",
+      "title_en": "ECB, here's how the new euro banknotes will look: rivers and birds theme wins",
+      "summary_it": "Il tema scelto riflette sostenibilità e identità europea, ma non influisce direttamente sui mercati finanziari.",
+      "summary_en": "The chosen theme reflects sustainability and European identity, but does not directly affect financial markets.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Euro"
+        ]
+      }
+    },
+    {
+      "title": "Trumpian Turmoil Will Continue",
+      "url": "https://www.project-syndicate.org/magazine/trump-turmoil-for-two-more-years-by-joseph-e-stiglitz-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+      "source": "Project Syndicate",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "In 2026, the US and global economies showed remarkable strength in the face of Donald Trump's disastrous wars and erratic behavior. But 2027 may well show that this resilience was just a façade being propped up by unsustainable deficits and an AI bubble that will burst sooner or later.",
+      "date": "2026-12-14T02:05:00+00:00",
+      "relevance_score": 0.55,
+      "title_it": "Il caos trumpiano continuerà",
+      "title_en": "Trumpian Turmoil Will Continue",
+      "summary_it": "Scenari futuri mostrano instabilità politica americana, potenzialmente dannosa per la fiducia degli investitori.",
+      "summary_en": "Future scenarios show American political instability, potentially harmful to investor confidence.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "Southeast Asia Is Stuck in the G-2",
+      "url": "https://www.crisisgroup.org/opd/asia-pacific/south-east-asia/southeast-asia-stuck-g-2",
+      "source": "International Crisis Group",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "The Region Needs a New Strategy for the U.S.-China Détente",
+      "date": "2026-12-15T06:45:06.692403+00:00",
+      "relevance_score": 0.4,
+      "title_it": "L'Asia sudorientale bloccata nella rivalità G-2",
+      "title_en": "Southeast Asia Is Stuck in the G-2",
+      "summary_it": "La regione richiede una nuova strategia per la distensione tra USA e Cina, creando incertezza geopolitica.",
+      "summary_en": "The region needs a new strategy for US‑China détente, creating geopolitical uncertainty.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "A Perfect Storm of Risk: The Rise of the Neo-Primes and the Retreat of Independent Testing",
+      "url": "https://warontherocks.com/cogs-of-war/a-perfect-storm-of-risk-the-rise-of-the-neo-primes-and-the-retreat-of-independent-testing/",
+      "source": "War on the Rocks",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Two phenomena are colliding in the defense technology market: a massive infusion of venture capital and cuts to the Pentagon’s independent test and evaluation enterprise. Taken together, they portend a perfect storm of risk, in which the best-capitalized early-movers — not necessarily the best companies and the best products — capture the market, while the Pentagon faces runaway sustainment costs due to problems caught too late, during fielding and combat. Those first movers that achieve rapid capture on the back of less testing and use their up-rounds to vertically integrate their offerings (the neo-prime model) may, in so doing, displace The post A Perfect Storm of Risk: The Rise of the Neo-Primes and the Retreat of Independent Testing appeared first on War on the Rocks .",
+      "date": "2026-12-14T09:00:20+00:00",
+      "relevance_score": 0.4,
+      "title_it": "Tempesta perfetta di rischio: neo‑prime e riduzione dei test indipendenti",
+      "title_en": "A Perfect Storm of Risk: The Rise of the Neo-Primes and the Retreat of Independent Testing",
+      "summary_it": "L'afflusso di capitali verso neo‑prime e il taglio ai test militari aumentano i rischi di difesa.",
+      "summary_en": "Capital inflows to neo‑primes and cuts to independent defense testing raise risk levels.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "China’s Oil Demand Has Peaked, but Its Crude Imports Haven’t",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Chinas-Oil-Demand-Has-Peaked-but-Its-Crude-Imports-Havent.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "China's oil demand peaked in 2025, the biggest Chinese and Asian refiner said last week, confirming that this year's Middle East crisis accelerated the shift toward electric vehicles. The supply disruption and the resulting spike in oil prices pushed consumers in the world's top crude oil importer toward EVs, reducing gasoline and diesel consumption. Demand for these transportation fuels is unlikely to return to 2025 levels, according to Sinopec, the biggest Chinese and Asian refiner by capacity. \"Last year, we still thought China's oil consumption…",
+      "date": "2026-12-15T01:00:00+00:00",
+      "relevance_score": 1.0,
+      "title_it": "La domanda di petrolio della Cina ha raggiunto il picco, ma le importazioni rimangono elevate",
+      "title_en": "China’s Oil Demand Has Peaked, but Its Crude Imports Haven’t",
+      "summary_it": "Il picco della domanda cinese non ha ridotto le importazioni, segnale di pressione persistente sul mercato petrolifero.",
+      "summary_en": "China's demand peak hasn't cut imports, signaling persistent pressure on the oil market.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Oil Prices Slide as Traders Bet on a Supply Glut Despite Middle East Attacks",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slide-as-Traders-Bet-on-a-Supply-Glut-Despite-Middle-East-Attacks.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "Crude oil prices moved lower on Monday, extending a weakness caused by predictions of oversupply from investment banks and other forecasting outlets, including the International Energy Agency. Houthi attacks on Saudi Arabia, which saw its production drop by 10% in November, appear to have no effect on trader sentiment, and neither do Iranian attacks on tankers in the Strait of Hormuz. At the time of writing, Brent crude was trading at $85.11 per barrel, and West Texas Intermediate was trading at $77.93 per barrel, both slightly up from Monday’s…",
+      "date": "2026-12-15T05:45:00+00:00",
+      "relevance_score": 0.8,
+      "title_it": "I prezzi del petrolio scendono per ipotesi di eccesso di offerta nonostante gli attacchi in Medio Oriente",
+      "title_en": "Oil Prices Slide as Traders Bet on a Supply Glut Despite Middle East Attacks",
+      "summary_it": "Gli operatori puntano su un surplus di offerta, spingendo i prezzi del petrolio verso il basso.",
+      "summary_en": "Traders bet on a supply glut, pushing oil prices lower despite Middle East attacks.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "high",
+        "assets_affected": [
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Worst December in 13 years? Three things to know in Bitcoin this week",
+      "url": "https://cointelegraph.com/markets/worst-december-13-years-three-things-know-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Bitcoin enters the final full trading week before Christmas with December losses exceeding 20% and three major central banks expected to raise rates.",
+      "date": "2026-12-14T08:13:59+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Il peggior dicembre in 13 anni? Tre cose da sapere su Bitcoin questa settimana",
+      "title_en": "Worst December in 13 years? Three things to know in Bitcoin this week",
+      "summary_it": "Bitcoin registra perdite superiori al 20% a dicembre, con tre banche centrali pronte a rialzare i tassi.",
+      "summary_en": "Bitcoin sees over 20% losses in December, with three central banks poised to raise rates.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "high",
+        "assets_affected": [
+          "Bitcoin"
+        ]
+      }
+    },
+    {
+      "title": "Bitcoin ETFs draw $571M in first weekly inflows in seven weeks",
+      "url": "https://cointelegraph.com/markets/bitcoin-etfs-first-weekly-inflows-seven-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "US spot Bitcoin ETFs ended a six-week outflow streak, though investors resumed withdrawals following the Federal Reserve’s interest rate hike.",
+      "date": "2026-12-14T07:36:02+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Gli ETF Bitcoin attirano 571 milioni di dollari nei primi flussi settimanali in sette settimane",
+      "title_en": "Bitcoin ETFs draw $571M in first weekly inflows in seven weeks",
+      "summary_it": "Gli ETF Bitcoin registrano afflussi settimanali, segnale di interesse rinnovato degli investitori.",
+      "summary_en": "Bitcoin ETFs record weekly inflows, indicating renewed investor interest.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Bitcoin"
+        ]
+      }
+    },
+    {
+      "title": "Dr. Komal Sri-Kumar: Fed “Pretending” Inflation is Fixed, Sees Large Correction for AI Stocks",
+      "url": "https://bitcoinmagazine.com/videos/dr-komal-sri-kumar-fed-pretending-inflation-is-fixed-sees-large-correction-for-ai-stocks",
+      "source": "Bitcoin Magazine",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "▶ Bitcoin Magazine Dr. Komal Sri-Kumar: Fed “Pretending” Inflation is Fixed, Sees Large Correction for AI Stocks Economist Dr. This post Dr. Komal Sri-Kumar: Fed “Pretending” Inflation is Fixed, Sees Large Correction for AI Stocks first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "date": "2026-12-14T23:00:12+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Komal Sri‑Kumar: la Fed finge che l'inflazione sia sotto controllo, prevede correzione per le azioni AI",
+      "title_en": "Dr. Komal Sri‑Kumar: Fed “Pretending” Inflation is Fixed, Sees Large Correction for AI Stocks",
+      "summary_it": "Secondo l'analista, la Fed nasconde l'inflazione reale, prevedendo una forte correzione per le azioni AI.",
+      "summary_en": "Analyst says the Fed hides real inflation, forecasting a sharp correction for AI stocks.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    },
+    {
+      "title": "Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market is Next",
+      "url": "https://bitcoinmagazine.com/videos/bloomberg-analyst-who-called-bitcoins-50-crash-the-stock-market-is-next",
+      "source": "Bitcoin Magazine",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "▶ Bitcoin Magazine Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market is Next Bloomberg Intelligence strategist Mike McGlone turned bearish on Bitcoin near the top, and he still sees the price heading toward $10,000. This post Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market is Next first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "date": "2026-12-14T22:30:01+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Analista Bloomberg: dopo il crollo del 50% di Bitcoin, il mercato azionario è il prossimo",
+      "title_en": "Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market is Next",
+      "summary_it": "L'analista prevede che il prossimo crollo colpirà il mercato azionario, suggerendo un clima di pessimismo generale.",
+      "summary_en": "Analyst predicts the next crash will hit the stock market, indicating a generally pessimistic outlook.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "high",
+        "assets_affected": [
+          "S&P 500"
+        ]
+      }
+    }
+  ],
+  "audio_manifest_it": {
+    "schema_version": 1,
+    "date": "2026-12-15",
+    "language": "it",
+    "audio_url": "audio/briefing_20261215.mp3",
+    "duration_ms": 102507,
+    "sha256": "61005962b3204d3b0cb096e8279d934ea939f339770863611ec009331b99c5ac",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Apertura",
+        "start_ms": 0,
+        "end_ms": 3746
+      },
+      {
+        "id": "asia",
+        "title": "Mercati Asiatici",
+        "start_ms": 3746,
+        "end_ms": 10465
+      },
+      {
+        "id": "occidente",
+        "title": "Mercati Occidentali",
+        "start_ms": 10465,
+        "end_ms": 40380
+      },
+      {
+        "id": "geopolitica",
+        "title": "Geopolitica",
+        "start_ms": 40380,
+        "end_ms": 62017
+      },
+      {
+        "id": "macro",
+        "title": "Macro ed Economia",
+        "start_ms": 62017,
+        "end_ms": 65090
+      },
+      {
+        "id": "crypto",
+        "title": "Criptovalute",
+        "start_ms": 65090,
+        "end_ms": 94738
+      },
+      {
+        "id": "close",
+        "title": "Chiusura",
+        "start_ms": 94738,
+        "end_ms": 102505
+      }
+    ]
+  },
+  "audio_manifest_en": {
+    "schema_version": 1,
+    "date": "2026-12-15",
+    "language": "en",
+    "audio_url": "audio/briefing_20261215_en.mp3",
+    "duration_ms": 103271,
+    "sha256": "de774a44a305f41f2d40e948dea7a07c4fed939ba47b8a9749d5fd79a30317da",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Opening",
+        "start_ms": 0,
+        "end_ms": 4524
+      },
+      {
+        "id": "asia",
+        "title": "Asian Markets",
+        "start_ms": 4524,
+        "end_ms": 11463
+      },
+      {
+        "id": "occidente",
+        "title": "Western Markets",
+        "start_ms": 11463,
+        "end_ms": 38406
+      },
+      {
+        "id": "geopolitica",
+        "title": "Geopolitics",
+        "start_ms": 38406,
+        "end_ms": 59509
+      },
+      {
+        "id": "macro",
+        "title": "Macroeconomics",
+        "start_ms": 59509,
+        "end_ms": 63708
+      },
+      {
+        "id": "crypto",
+        "title": "Cryptocurrencies",
+        "start_ms": 63708,
+        "end_ms": 94181
+      },
+      {
+        "id": "close",
+        "title": "Closing",
+        "start_ms": 94181,
+        "end_ms": 103271
+      }
+    ]
+  }
+}
