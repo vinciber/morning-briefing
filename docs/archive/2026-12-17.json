@@ -1,0 +1,833 @@
+{
+  "date": "2026-12-17",
+  "sentiment": {
+    "label": "risk_on",
+    "score": 7,
+    "reason_it": "Il VIX è a 23.77, in calo del 6.42% (VIX 18‑25 → score massimo 6) e l'S&P 500 registra +1.17% alla chiusura passata, segnale di risk‑on. Il DXY è a 106.49, in lieve ribasso del 0.13%, favorendo le commodity e gli EM. Il Brent è a $86.37 (+0.22%) e l'oro a $3,699.30 (+1.66%), mentre il TLT scende dell'0.84% (TLT in calo → impatto bearish). La guerra in Sudan aggiunge un punto di pressione geopolitica (max +2). L'insieme porta a un punteggio 7 su 10 e a un sentiment risk_on.",
+    "reason_en": "The VIX sits at 23.77, down 6.42% (VIX 18‑25 → max score 6) and the S&P 500 is up +1.17% in the last session, indicating risk‑on. The DXY is at 106.49, down 0.13%, which supports commodities and EM. Brent trades at $86.37 (+0.22%) and gold at $3,699.30 (+1.66%), while the TLT fell 0.84% (TLT down → bearish impact). Ongoing war in Sudan adds one point of geopolitical pressure (max +2). Combined, this yields a score of 7/10 and a risk_on sentiment."
+  },
+  "market_impact_summary": {
+    "it": "Alla chiusura passata l'S&P 500 è +1.17% (risk‑on), il VIX -6.42% (bullish) e il DXY -0.13% (bullish per risk assets). Il Brent è +0.22% e l'oro +1.66%, sostenuti dal DXY debole; il TLT -0.84% (bearish) riflette la pressione dei tassi US al 4.89% (+1.16%). La guerra in Sudan pesa sul sentiment, ma l'insieme resta orientato al risk‑on.",
+    "en": "In the last session the S&P 500 rose +1.17% (risk‑on), the VIX fell 6.42% (bullish) and the DXY slipped 0.13% (bullish for risk assets). Brent is up +0.22% and gold +1.66%, buoyed by the weaker DXY; the TLT dropped 0.84% (bearish) reflecting US rates at 4.89% (+1.16%). Ongoing war in Sudan drags sentiment, yet the overall tilt remains risk‑on."
+  },
+  "audio_narrative_it": [
+    {
+      "id": "intro",
+      "title": "Apertura",
+      "text": "Buongiorno, benvenuti al Morning Briefing di Price Alert."
+    },
+    {
+      "id": "asia",
+      "title": "Mercati Asiatici",
+      "text": "Il Nikkei ha chiuso in rialzo del 2,8%, Shanghai in calo dello 0,2%."
+    },
+    {
+      "id": "occidente",
+      "title": "Mercati Occidentali",
+      "text": "Lo S&P 500 è in rialzo dell’1,2%, il VIX in calo del 6,4%, l’oro in rialzo del 1,7%, il Brent in rialzo dello 0,2%. Il DXY è in calo dello 0,1%, l’US 10Y Yield è in rialzo del 1,2%, il BTP 10Y è stabile. Il futures sull’EURO STOXX 50 indica un avvio europeo negativo. Il TLT Bond USA 20Y è in calo dello 0,8%."
+    },
+    {
+      "id": "geopolitica",
+      "title": "Geopolitica",
+      "text": "Taiwan e Giappone hanno firmato un accordo strategico economico, intensificando le tensioni con la Cina. L’accordo potrebbe spingere i mercati verso un maggior rischio di volatilità."
+    },
+    {
+      "id": "macro",
+      "title": "Macro ed Economia",
+      "text": "Nessun dato macro rilevante in uscita oggi."
+    },
+    {
+      "id": "crypto",
+      "title": "Criptovalute",
+      "text": "Passiamo ora al comparto degli asset digitali. Bitcoin si mantiene sopra i ottantamila dollari, registrando un incremento del 1,77%. I flussi ETF mostrano un ingresso netto di tre milioni ottocento mila dollari. Ethereum, Solana e BNB non hanno movimenti rilevanti oltre il 2%, quindi non vengono menzionati. Il Fear & Greed Index è a 8, classificato come Extreme Fear, suggerendo cautela agli investitori."
+    },
+    {
+      "id": "close",
+      "title": "Chiusura",
+      "text": "Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert"
+    }
+  ],
+  "audio_script_it": "Buongiorno, benvenuti al Morning Briefing di Price Alert.\n\nIl Nikkei ha chiuso in rialzo del 2,8%, Shanghai in calo dello 0,2%.\n\nLo S&P 500 è in rialzo dell’1,2%, il VIX in calo del 6,4%, l’oro in rialzo del 1,7%, il Brent in rialzo dello 0,2%. Il DXY è in calo dello 0,1%, l’US 10Y Yield è in rialzo del 1,2%, il BTP 10Y è stabile. Il futures sull’EURO STOXX 50 indica un avvio europeo negativo. Il TLT Bond USA 20Y è in calo dello 0,8%.\n\nTaiwan e Giappone hanno firmato un accordo strategico economico, intensificando le tensioni con la Cina. L’accordo potrebbe spingere i mercati verso un maggior rischio di volatilità.\n\nNessun dato macro rilevante in uscita oggi.\n\nPassiamo ora al comparto degli asset digitali. Bitcoin si mantiene sopra i ottantamila dollari, registrando un incremento del 1,77%. I flussi ETF mostrano un ingresso netto di tre milioni ottocento mila dollari. Ethereum, Solana e BNB non hanno movimenti rilevanti oltre il 2%, quindi non vengono menzionati. Il Fear & Greed Index è a 8, classificato come Extreme Fear, suggerendo cautela agli investitori.\n\nPer approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert",
+  "audio_narrative_en": [
+    {
+      "id": "intro",
+      "title": "Opening",
+      "text": "Good morning, welcome to the Price Alert Morning Briefing."
+    },
+    {
+      "id": "asia",
+      "title": "Asian Markets",
+      "text": "The Nikkei closed up 2.8%, Shanghai fell 0.2%."
+    },
+    {
+      "id": "occidente",
+      "title": "Western Markets",
+      "text": "The S&P 500 is up 1.2%, the VIX down 6.4%, gold up 1.7%, Brent up 0.2%. The DXY fell 0.1%, the US 10Y Yield rose 1.2%, the BTP 10Y is flat. The EURO STOXX 50 futures indicate a negative European start. The TLT US 20Y Bond is down 0.8%."
+    },
+    {
+      "id": "geopolitica",
+      "title": "Geopolitics",
+      "text": "Taiwan and Japan signed a strategic economic agreement, heightening tensions with China. The deal could push markets toward greater volatility risk."
+    },
+    {
+      "id": "macro",
+      "title": "Macroeconomics",
+      "text": "No significant macro data released today."
+    },
+    {
+      "id": "crypto",
+      "title": "Cryptocurrencies",
+      "text": "Let's pivot to the cryptocurrency markets. Bitcoin stays above $80,000, up 1.77%. ETF flows show a net inflow of $3,800,000. Ethereum, Solana, and BNB have no significant moves beyond 2%, so they are not mentioned. The Fear & Greed Index is at 8, classified as Extreme Fear, suggesting caution for investors."
+    },
+    {
+      "id": "close",
+      "title": "Closing",
+      "text": "For deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. A greeting from Price Alert"
+    }
+  ],
+  "audio_script_en": "Good morning, welcome to the Price Alert Morning Briefing.\n\nThe Nikkei closed up 2.8%, Shanghai fell 0.2%.\n\nThe S&P 500 is up 1.2%, the VIX down 6.4%, gold up 1.7%, Brent up 0.2%. The DXY fell 0.1%, the US 10Y Yield rose 1.2%, the BTP 10Y is flat. The EURO STOXX 50 futures indicate a negative European start. The TLT US 20Y Bond is down 0.8%.\n\nTaiwan and Japan signed a strategic economic agreement, heightening tensions with China. The deal could push markets toward greater volatility risk.\n\nNo significant macro data released today.\n\nLet's pivot to the cryptocurrency markets. Bitcoin stays above $80,000, up 1.77%. ETF flows show a net inflow of $3,800,000. Ethereum, Solana, and BNB have no significant moves beyond 2%, so they are not mentioned. The Fear & Greed Index is at 8, classified as Extreme Fear, suggesting caution for investors.\n\nFor deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. A greeting from Price Alert",
+  "market_data_raw": {
+    "dxy": {
+      "value": "106.49",
+      "change": "-0.13%"
+    },
+    "eur_usd": {
+      "value": "1.06",
+      "change": "-0.72%"
+    },
+    "sp500": {
+      "value": "6974.08",
+      "change": "+1.17%"
+    },
+    "nasdaq": {
+      "value": "23,448",
+      "change": "+1.48%"
+    },
+    "dow": {
+      "value": "47,916",
+      "change": "+0.43%"
+    },
+    "vix": {
+      "value": "23.77",
+      "change": "-6.42%"
+    },
+    "tlt": {
+      "value": "81.64",
+      "change": "-0.84%"
+    },
+    "us_10y": {
+      "value": "4.89%",
+      "change": "+1.16%"
+    },
+    "gold": {
+      "value": "$3699.30/oz",
+      "change": "+1.66%"
+    },
+    "btcusd": {
+      "value": "$45,125",
+      "change": "+2.01%"
+    },
+    "oil_brent": {
+      "value": "$86.37",
+      "change": "+0.22%"
+    },
+    "stoxx_600": {
+      "value": "62.84",
+      "change": "-1.41%"
+    },
+    "ftse_mib": {
+      "value": "48,261",
+      "change": "-0.87%"
+    },
+    "nikkei": {
+      "value": "59,689",
+      "change": "+2.85%"
+    },
+    "shanghai": {
+      "value": "3616.32",
+      "change": "-0.16%"
+    },
+    "hang_seng": {
+      "value": "21,908",
+      "change": "-0.22%"
+    },
+    "europe_futures": {
+      "status": "available",
+      "instrument": "EURO STOXX 50 Futures Roll Index",
+      "source": "Yahoo Finance",
+      "source_symbol": "03V9.Z",
+      "price": 2006.866,
+      "previous_close": 2033.469,
+      "change_pct": -1.308,
+      "quote_time_utc": "2026-12-17T06:26:28+00:00",
+      "age_minutes": 15.0,
+      "delayed_by_minutes": null,
+      "summary_it": "I futures sull’EURO STOXX 50 indicano un avvio europeo negativo."
+    },
+    "btp_10y": {
+      "value": "4.68%",
+      "change": "N/A"
+    },
+    "btp_bund_spread": {
+      "value": "138 bp",
+      "change": ""
+    },
+    "global_m2": {
+      "value": "$23.5T",
+      "change": "expanding 📈 | US YoY: +5.9% YoY"
+    },
+    "btc_etf_flow": {
+      "value": "$+3.8M",
+      "change": "📈 Reversal Up"
+    },
+    "btc_etf_data": {
+      "last_update": "2026-09-11",
+      "net_flow_usd_m": 3.8,
+      "status": "POSITIVE",
+      "trend_indicator": "📈 Reversal Up",
+      "prev_flow_usd_m": -282.7,
+      "week_sum_m": -445.7,
+      "prev_week_sum_m": 986.7,
+      "week_delta_m": -1432.4,
+      "scraped_at": "2026-09-11T23:53:48.299311Z",
+      "source": "Farside",
+      "message": "🟢 Inflow: +3.8M$",
+      "total_btc": 1268341.0,
+      "total_aum_bn": 97.879407715,
+      "pct_of_21m": 6.04,
+      "btc_dominance": 58.27128197298697,
+      "total_market_cap": 2655030309791.596
+    },
+    "crypto": {
+      "fear_greed": {
+        "value": "8",
+        "class": "Extreme Fear"
+      },
+      "prices": {
+        "BTC": {
+          "value": "$45,108",
+          "change": "+1.77%"
+        },
+        "ETH": {
+          "value": "$1,404",
+          "change": "+0.85%"
+        },
+        "SOL": {
+          "value": "$55.77",
+          "change": "+0.87%"
+        },
+        "BNB": {
+          "value": "$434.42",
+          "change": "+0.86%"
+        }
+      }
+    },
+    "macro_calendar": {
+      "cpi": {
+        "label": "CPI YoY USA",
+        "label_it": "CPI YoY USA",
+        "label_en": "CPI YoY USA",
+        "value": "3.7%",
+        "previous": "4.1%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "core_cpi": {
+        "label": "Core CPI YoY USA",
+        "label_it": "Core CPI YoY USA",
+        "label_en": "Core CPI YoY USA",
+        "value": "2.9%",
+        "previous": "2.9%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "nfp": {
+        "label": "Non-Farm Payrolls",
+        "label_it": "Non-Farm Payrolls",
+        "label_en": "Non-Farm Payrolls",
+        "value": "-6K",
+        "previous": "+144K",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "unemployment": {
+        "label": "Tasso Disoccupazione USA",
+        "label_it": "Tasso Disoccupazione USA",
+        "label_en": "Unemployment Rate USA",
+        "value": "4.0%",
+        "previous": "4.1%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "pce_core": {
+        "label": "PCE Core YoY",
+        "label_it": "PCE Core YoY",
+        "label_en": "PCE Core YoY",
+        "value": "3.3%",
+        "previous": "3.1%",
+        "release_date": "2026-10-01",
+        "status": "released",
+        "next_release": "2026-12-23"
+      },
+      "fed_funds": {
+        "label": "Tasso Fed Funds",
+        "label_it": "Tasso Fed Funds",
+        "label_en": "Fed Funds Rate",
+        "value": "4.00% - 4.25%",
+        "release_date": "2026-12-16",
+        "status": "released",
+        "next_release": "2026-12-16",
+        "previous": "3.75% - 4.00%"
+      },
+      "gdp": {
+        "label": "PIL QoQ USA",
+        "label_it": "PIL QoQ USA",
+        "label_en": "GDP QoQ USA",
+        "value": "4.3%",
+        "previous": "2.2%",
+        "status": "upcoming",
+        "next_release": "2026-10-29"
+      }
+    },
+    "macro_calendar_eu": {
+      "gdp_eu": {
+        "label": "PIL QoQ Eurozona",
+        "label_it": "PIL QoQ Eurozona",
+        "label_en": "GDP QoQ Eurozone",
+        "value": "0.4%",
+        "previous": "0.7%",
+        "release_date": "2026-Q3",
+        "status": "released",
+        "next_release": "2026-10-30",
+        "region": "EU"
+      },
+      "ecb_rate": {
+        "label": "Tasso BCE (Depositi)",
+        "label_it": "Tasso BCE (Depositi)",
+        "label_en": "ECB Rate (Deposit)",
+        "value": "2.50%",
+        "release_date": "2026-12-10",
+        "status": "released",
+        "next_release": "2026-12-10",
+        "region": "EU",
+        "previous": "2.25%"
+      },
+      "cpi_eu": {
+        "label": "CPI Eurozona",
+        "label_it": "CPI Eurozona",
+        "label_en": "Eurozone CPI",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "unemployment_eu": {
+        "label": "Disoccupazione EU",
+        "label_it": "Disoccupazione EU",
+        "label_en": "EU Unemployment",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "ecb_refi_rate": {
+        "label": "Tasso BCE (Refi/Mutui)",
+        "label_it": "Tasso BCE (Refi/Mutui)",
+        "label_en": "ECB Rate (Refi)",
+        "value": "2.65%",
+        "status": "released",
+        "region": "EU",
+        "previous": "2.40%"
+      }
+    },
+    "fed_target_range": {
+      "value": "4.00% - 4.25%",
+      "release_date": "2026-12-16",
+      "previous": "3.75% - 4.00%"
+    }
+  },
+  "articles": [
+    {
+      "title": "Global inflation and interest rates tracker",
+      "url": "https://www.ft.com/content/088d3368-bb8b-4ff3-9df7-a7680d4d81b2?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Explore the latest data on consumer price inflation (CPI) and central bank policy rates across major economies",
+      "date": "2026-12-16T07:21:57+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Monitoraggio dell'inflazione globale e dei tassi di interesse",
+      "title_en": "Global inflation and interest rates tracker",
+      "summary_it": "Dati recenti mostrano inflazione elevata e tassi in aumento in molte economie.",
+      "summary_en": "Recent data show high inflation and rising rates across major economies.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "high",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "What should Europe do about China?",
+      "url": "https://www.ft.com/content/03583f89-f8b2-4b82-8fc3-ee14fea4a323?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "The EU response to the flexing of Chinese economic muscle cannot be purely defensive",
+      "date": "2026-12-16T05:00:25+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Cosa dovrebbe fare l'Europa riguardo alla Cina?",
+      "title_en": "What should Europe do about China?",
+      "summary_it": "L'articolo suggerisce una risposta più proattiva dell'UE alla crescente influenza cinese.",
+      "summary_en": "The piece urges a more proactive EU response to China's growing influence.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "China’s social safety net has expanded coverage and benefits since 2010, but large gaps remain",
+      "url": "https://www.piie.com/research/piie-charts/2026/chinas-social-safety-net-has-expanded-coverage-and-benefits-2010-large",
+      "source": "PIIE",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "China's social safety net has strengthened over time. These charts show the coverage of China's social insurance programs relative to each program's reference population and the average value of benefits in renminbi (RMB) (adjusted for inflation, shown in 2010 prices) under each program from 2010 to 2025. Coverage has expanded and benefits have increased. These improvements have helped lower China's household saving rate and raise household consumption as a share of GDP since 2010. Public pension coverage rose from about one third of the eligible population in 2010 to nearly universal…",
+      "date": "2026-12-16T12:00:00+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Il sistema di protezione sociale cinese si è ampliato, ma rimangono grandi lacune",
+      "title_en": "China’s social safety net has expanded coverage and benefits since 2010, but large gaps remain",
+      "summary_it": "Miglioramenti nella copertura, ma persistono importanti carenze che limitano la domanda interna.",
+      "summary_en": "Coverage has improved, yet significant gaps remain, limiting domestic demand.",
+      "market_impact": {
+        "direction": "mixed",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "How Sudan’s Conflict Explains the World",
+      "url": "https://warontherocks.com/how-sudans-conflict-explains-the-world/",
+      "source": "War on the Rocks",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "A casual observer may be taken aback by the geopolitical contradictions at play in Sudan. A world that many in the global north see organized into somewhat blurred yet still visible geopolitical blocs of power is turned on its head when it comes to the deadliest conflict in the world today. For example, in three and a half years of conflict, Moscow, Tehran, Riyadh and Kyiv have somehow found themselves providing support to a common side in Sudan’s war. And while Egypt relies on the United Arab Emirates for massive investment at home to keep its economy afloat, it simultaneously fights The post How Sudan’s Conflict Explains the World appeared first on War on the Rocks .",
+      "date": "2026-12-16T08:30:46+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Come il conflitto in Sudan spiega le dinamiche globali",
+      "title_en": "How Sudan’s Conflict Explains the World",
+      "summary_it": "Il conflitto sudanese evidenzia tensioni geopolitiche che possono destabilizzare i mercati emergenti.",
+      "summary_en": "The Sudan conflict highlights geopolitical tensions that could destabilize emerging markets.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "The Global South Cannot Afford a Russian Victory",
+      "url": "https://www.project-syndicate.org/commentary/russian-victory-in-ukraine-would-harm-global-south-by-tatyana-deryugina-et-al-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+      "source": "Project Syndicate",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "The best outcome for these countries is one in which Russia’s war of aggression against Ukraine fails. It is in their own interest to break up the Russian military recruitment networks operating on their soil; deny flags, ports, and insurance to Russia’s shadow fleet; and reject “security partnerships” with the Kremlin.",
+      "date": "2026-12-16T14:06:40+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Il Sud globale non può permettersi una vittoria russa",
+      "title_en": "The Global South Cannot Afford a Russian Victory",
+      "summary_it": "Una vittoria russa peggiorerebbe le condizioni economiche dei paesi del Sud globale.",
+      "summary_en": "A Russian victory would worsen economic conditions for Global South nations.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "high",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Japan beyond deflation? A new economic policy agenda",
+      "url": "https://www.piie.com/events/2026/japan-beyond-deflation-new-economic-policy-agenda",
+      "source": "PIIE",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "After decades of deflation and low growth, Japan appears to be entering a new economic era. Wages, prices, and interest rates are moving again, and the Takaichi administration is pursuing a new growth strategy and a fundamental shift in fiscal policy. But escaping deflation is only part of the challenge. Can Japan translate this economic transition into stronger productivity growth, higher living standards, and sustained private investment? How should Japan rethink its economic and fiscal policies in a world of higher interest rates and shifting geopolitical and economic realities? Masazumi…",
+      "date": "2027-01-06T14:00:00+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Il Giappone oltre la deflazione? Nuova agenda economica",
+      "title_en": "Japan beyond deflation? A new economic policy agenda",
+      "summary_it": "Il Giappone mostra segnali di ripresa con salari in crescita e politica monetaria più flessibile.",
+      "summary_en": "Japan shows recovery signs with rising wages and a more flexible monetary policy.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "I leader Ue nominano de Cos prossimo presidente della Bce a partire dall’8 febbraio 2027",
+      "url": "https://www.ilsole24ore.com/art/consiglio-ue-notturno-ucraina-slitta-discussione-bilancio-congelato-prestito-45-miliardi-kiev-AJgfUQoC",
+      "source": "Il Sole 24 Ore (Mondo)",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Il summit europeo ha nominato Pablo Hernandes de Cos prossimo presidente della Bce. Succederà alla presidente uscente, Christine Lagarde, a partire dall’8 febbraio 2027. Il Consiglio europeo ha poi nominato...",
+      "date": "2026-12-16T20:29:00+00:00",
+      "relevance_score": 0.8,
+      "title_it": "I leader UE nominano de Cos prossimo presidente della BCE dal 2027",
+      "title_en": "EU leaders appoint de Cos as next ECB president from 2027",
+      "summary_it": "La nomina di de Cos suggerisce continuità politica monetaria, ma con possibili aggiustamenti restrittivi.",
+      "summary_en": "De Cos' appointment suggests policy continuity with possible tighter adjustments.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Taiwan and Japan sign strategic economic deal amid China tensions",
+      "url": "https://asia.nikkei.com/economy/trade/taiwan-and-japan-sign-strategic-economic-deal-amid-china-tensions",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Taiwan and Japan sign strategic economic deal amid China tensions",
+      "date": "2026-12-17T06:41:20.951363+00:00",
+      "relevance_score": 0.6000000000000001,
+      "title_it": "Taiwan e Giappone firmano accordo economico strategico amid tensioni con la Cina",
+      "title_en": "Taiwan and Japan sign strategic economic deal amid China tensions",
+      "summary_it": "L'accordo rafforza legami commerciali, segnalando una risposta coordinata alle pressioni cinesi.",
+      "summary_en": "The deal strengthens trade ties, signaling a coordinated response to Chinese pressure.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Ford: nessun ritiro dall’Europa, «alleanze la chiave strategica»",
+      "url": "https://www.ilsole24ore.com/art/ford-nessun-ritiro-dall-europa-alleanze-chiave-strategica-AJO9JEnC",
+      "source": "Il Sole 24 Ore (Finanza)",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Davino: «La chiusura dell’impianto a Colonia uno step necessario per il futuro - La quota di mercato del 2,6% è «una quota di transizione è un nuovo punto di partenza»",
+      "date": "2026-12-16T07:25:00+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Ford: nessun ritiro dall’Europa, le alleanze sono la chiave strategica",
+      "title_en": "Ford: no withdrawal from Europe, alliances are the strategic key",
+      "summary_it": "Ford conferma la sua presenza in Europa, puntando su partnership per sostenere la crescita.",
+      "summary_en": "Ford confirms its European presence, relying on partnerships to sustain growth.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Bonus anziani da 300 euro per gli over 75, ecco come funzionerà",
+      "url": "https://www.repubblica.it/economia/2026/12/16/news/bonus_300_euro_over_75_come_richiederlo-425800248/?rss",
+      "source": "Repubblica Economia",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Il contributo per le spese mediche destinato ai redditi fino a 28 mila euro. Le domande da presentare all’Inps entro il 31 maggio",
+      "date": "2026-12-16T14:14:04+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Bonus di 300 € per gli over 75: come funziona",
+      "title_en": "300‑Euro bonus for seniors over 75, how it works",
+      "summary_it": "Il bonus mira a sostenere le spese mediche degli anziani a basso reddito.",
+      "summary_en": "The bonus aims to support medical expenses of low‑income seniors.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Indonesia raises rates for fifth time this year as rupiah slumps",
+      "url": "https://asia.nikkei.com/business/markets/currencies/indonesia-raises-rates-for-fifth-time-this-year-as-rupiah-slumps",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Indonesia raises rates for fifth time this year as rupiah slumps",
+      "date": "2026-12-17T06:41:20.951483+00:00",
+      "relevance_score": 0.55,
+      "title_it": "Indonesia alza i tassi per la quinta volta quest'anno, il rupiah crolla",
+      "title_en": "Indonesia raises rates for fifth time this year as rupiah slumps",
+      "summary_it": "L'ulteriore aumento dei tassi indica inflazione persistente e indebolisce la moneta indonesiana.",
+      "summary_en": "Further rate hikes signal persistent inflation and weaken the Indonesian rupiah.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Why China’s $4bn Push Into the World’s Largest Gas Field Isn’t Paying Off",
+      "url": "https://oilprice.com/Energy/Natural-Gas/Why-Chinas-4bn-Push-Into-the-Worlds-Largest-Gas-Field-Isnt-Paying-Off.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "Given Qatar’s status as a ‘Major Non-NATO Ally’, news last week that China’s Offshore Oil Engineering Company (COOEC) has started construction of two offshore compression platforms for the emirate’s flagship liquefied natural gas (LNG) North Field Production Sustainability (NFPS) programme, as part of a USD4 billion package, may raise some eyebrows in the West. Even more so, perhaps, considering Doha’s deal-making history with Beijing over the 12 months leading up to Russia’s invasion of Ukraine on 24 February…",
+      "date": "2026-12-17T00:00:00+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Perché l'investimento cinese di 4 miliardi nel più grande giacimento di gas del mondo non rende",
+      "title_en": "Why China’s $4bn Push Into the World’s Largest Gas Field Isn’t Paying Off",
+      "summary_it": "Il progetto cinese soffre di costi elevati e problemi logistici, riducendo i ritorni attesi.",
+      "summary_en": "The Chinese project faces high costs and logistical issues, cutting expected returns.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "G20 Summit Exposes Deep Divisions Between Trump and Europe Over Russia",
+      "url": "https://oilprice.com/Geopolitics/Europe/G20-Summit-Exposes-Deep-Divisions-Between-Trump-and-Europe-Over-Russia.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "World leaders directly challenged Russian President Vladimir Putin over the war in Ukraine, rejecting Moscow's justification for the invasion and pressing him to bring the fighting to an end. Putin addressed the G20 summit on December 14 by video link from Moscow, disputed the fact that Russia invaded its neighbor -- calling it instead an effort to protect the \"legitimate rights\" of people seeking self-determination -- and argued Ukraine must hold elections before a peace deal can be reached. His remarks drew immediate and sharp responses from…",
+      "date": "2026-12-16T17:00:00+00:00",
+      "relevance_score": 1.0,
+      "title_it": "Il vertice G20 rivela profonde divisioni tra Trump e l'Europa sulla Russia",
+      "title_en": "G20 Summit Exposes Deep Divisions Between Trump and Europe Over Russia",
+      "summary_it": "Le tensioni tra USA ed Europa sul conflitto ucraino aumentano l'incertezza geopolitica.",
+      "summary_en": "US‑Europe tensions over the Ukraine war raise geopolitical uncertainty.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "high",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Commodity markets split on 24/7 trading as crypto platforms gain ground",
+      "url": "https://cointelegraph.com/news/commodity-markets-split-24-trading-crypto-platforms-gain-ground?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Industry participants warned of risks from round-the-clock oil futures trading, while crude oil contracts on Hyperliquid drew $4.15 billion in monthly volume.",
+      "date": "2026-12-16T21:19:53+00:00",
+      "relevance_score": 0.6,
+      "title_it": "I mercati delle materie prime si dividono sul trading 24/7 con l'ascesa delle piattaforme crypto",
+      "title_en": "Commodity markets split on 24/7 trading as crypto platforms gain ground",
+      "summary_it": "Le opinioni contrastanti sul trading continuo riflettono incertezza sulla volatilità dei prezzi.",
+      "summary_en": "Contrasting views on continuous trading reflect uncertainty over price volatility.",
+      "market_impact": {
+        "direction": "mixed",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
+      "url": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "The proposed unsecured notes would fund margin lending and general corporate purposes as Gemini’s shares have fallen nearly 90% this year.",
+      "date": "2026-12-16T18:54:11+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Gemini cerca 50 milioni di dollari di debito, segnala possibili vendite di Bitcoin",
+      "title_en": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
+      "summary_it": "La raccolta di debito indica difficoltà di liquidità e possibile pressione al ribasso su Bitcoin.",
+      "summary_en": "Debt raise signals liquidity strain and potential downward pressure on Bitcoin.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Senate Democrats Elect Crypto Critic Sherrod Brown to Chair Agriculture Committee, Which Oversees the CFTC",
+      "url": "https://bitcoinmagazine.com/news/senate-democrats-elect-sherrod-brown",
+      "source": "Bitcoin Magazine",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Bitcoin Magazine Senate Democrats Elect Crypto Critic Sherrod Brown to Chair Agriculture Committee, Which Oversees the CFTC Senate Democrats chose Sherrod Brown to lead the Agriculture Committee on Wednesday, handing the gavel over the CFTC to a former Banking chair whom crypto PACs spent about $64 million against in 2026. This post Senate Democrats Elect Crypto Critic Sherrod Brown to Chair Agriculture Committee, Which Oversees the CFTC first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "date": "2026-12-16T20:15:35+00:00",
+      "relevance_score": 0.4,
+      "title_it": "I Democratici al Senato eleggono Sherrod Brown, critico delle crypto, a capo della Commissione Agricoltura",
+      "title_en": "Senate Democrats Elect Crypto Critic Sherrod Brown to Chair Agriculture Committee, Which Oversees the CFTC",
+      "summary_it": "La nomina di Brown preannuncia una possibile stretta regolamentare sul mercato delle criptovalute.",
+      "summary_en": "Brown's appointment hints at tighter regulation of the cryptocurrency market.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    },
+    {
+      "title": "Why Bitcoin is The Cybersecurity Highground",
+      "url": "https://bitcoinmagazine.com/videos/why-bitcoin-is-the-cybersecurity-highground",
+      "source": "Bitcoin Magazine",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "▶ Bitcoin Magazine Why Bitcoin is The Cybersecurity Highground AI hacking is heating up, from nuclear labs and NASA to federal courts, the Patent Office and local governments in 24 states. This post Why Bitcoin is The Cybersecurity Highground first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "date": "2026-12-16T17:30:18+00:00",
+      "relevance_score": 0.4,
+      "title_it": "Perché Bitcoin è il punto più alto della sicurezza informatica",
+      "title_en": "Why Bitcoin is The Cybersecurity Highground",
+      "summary_it": "L'articolo sostiene che Bitcoin offre protezione superiore contro gli attacchi informatici.",
+      "summary_en": "The piece argues Bitcoin provides superior protection against cyber attacks.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "S&P 500",
+          "Brent"
+        ]
+      }
+    }
+  ],
+  "audio_manifest_it": {
+    "schema_version": 1,
+    "date": "2026-12-17",
+    "language": "it",
+    "audio_url": "audio/briefing_20261217.mp3",
+    "duration_ms": 86576,
+    "sha256": "cdbd5fd34b623901ed3c8969c2bbbfc4e325ed338ff893888f3fef628191604d",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Apertura",
+        "start_ms": 0,
+        "end_ms": 3584
+      },
+      {
+        "id": "asia",
+        "title": "Mercati Asiatici",
+        "start_ms": 3584,
+        "end_ms": 9849
+      },
+      {
+        "id": "occidente",
+        "title": "Mercati Occidentali",
+        "start_ms": 9849,
+        "end_ms": 41216
+      },
+      {
+        "id": "geopolitica",
+        "title": "Geopolitica",
+        "start_ms": 41216,
+        "end_ms": 50906
+      },
+      {
+        "id": "macro",
+        "title": "Macro ed Economia",
+        "start_ms": 50906,
+        "end_ms": 54002
+      },
+      {
+        "id": "crypto",
+        "title": "Criptovalute",
+        "start_ms": 54002,
+        "end_ms": 78856
+      },
+      {
+        "id": "close",
+        "title": "Chiusura",
+        "start_ms": 78856,
+        "end_ms": 86576
+      }
+    ]
+  },
+  "audio_manifest_en": {
+    "schema_version": 1,
+    "date": "2026-12-17",
+    "language": "en",
+    "audio_url": "audio/briefing_20261217_en.mp3",
+    "duration_ms": 89119,
+    "sha256": "23655d24d4719a2e950d3690282cd823f9bb01d17e0e8e219610eed921a570d8",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Opening",
+        "start_ms": 0,
+        "end_ms": 4571
+      },
+      {
+        "id": "asia",
+        "title": "Asian Markets",
+        "start_ms": 4571,
+        "end_ms": 10500
+      },
+      {
+        "id": "occidente",
+        "title": "Western Markets",
+        "start_ms": 10500,
+        "end_ms": 38720
+      },
+      {
+        "id": "geopolitica",
+        "title": "Geopolitics",
+        "start_ms": 38720,
+        "end_ms": 49374
+      },
+      {
+        "id": "macro",
+        "title": "Macroeconomics",
+        "start_ms": 49374,
+        "end_ms": 53573
+      },
+      {
+        "id": "crypto",
+        "title": "Cryptocurrencies",
+        "start_ms": 53573,
+        "end_ms": 79947
+      },
+      {
+        "id": "close",
+        "title": "Closing",
+        "start_ms": 79947,
+        "end_ms": 89119
+      }
+    ]
+  }
+}
