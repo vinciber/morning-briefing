@@ -1,0 +1,799 @@
+{
+  "date": "2026-12-20",
+  "sentiment": {
+    "label": "risk_on",
+    "score": 3,
+    "reason_it": "Il VIX è sceso a 17,39 (-25,20% settimanale) indicando un mercato difensivo ma in fase di rilascio della tensione; l'S&P 500 ha guadagnato +3,33% nella settimana, segno di risk‑on. Il DXY è leggermente più forte (+0,23%) ma non è sufficiente a invertire il bias positivo. Il Brent è in rialzo (+3,57%) e l'oro è in calo (-1,76%), confermando la preferenza per asset di crescita rispetto a quelli rifugio. Nonostante le notizie geopolitiche bearish, la pressione inflazionistica è contenuta (CPI USA 3,7% < 4,1%) e i tassi della BCE (DFR 2,50%) rimangono moderati, sostenendo l'ottimismo.",
+    "reason_en": "The VIX fell to 17.39 (-25.20% weekly), signalling a defensive market that is easing; the S&P 500 rose +3.33% over the week, indicating risk-on sentiment. The DXY is marginally stronger (+0.23%) but does not outweigh the positive bias. Brent oil is up (+3.57%) and gold is down (-1.76%), confirming a tilt toward growth assets over safe havens. Despite bearish geopolitical headlines, inflation pressure is contained (US CPI 3.7% < 4.1%) and ECB rates (DFR 2.50%) stay moderate, supporting optimism."
+  },
+  "market_impact_summary": {
+    "it": "Equity: S&P 500 +3,33% e Nasdaq +5,51% spingono il risk‑on; al contempo STOXX 600 -2,04% riflette la debolezza europea. Fixed Income: il rendimento US 10Y è salito a 4,97% (+1,97%) e il TLT è in calo (-0,30%), segnale di compressione dei tassi. Commodities: Brent +3,57% (spinta da ipotesi di eccesso di offerta) mentre l'oro scende -1,76%, indicando minor appetito per asset rifugio. Valute: EUR/USD -0,58% e DXY +0,23% mostrano un dollaro leggermente più forte, ma non sufficiente a invertire il trend positivo delle azioni.",
+    "en": "Equities: S&P 500 +3.33% and Nasdaq +5.51% drive risk-on, while STOXX 600 -2.04% shows European weakness. Fixed Income: US 10Y yield up to 4.97% (+1.97%) and TLT down (-0.30%) indicate rate compression. Commodities: Brent +3.57% (driven by supply‑side expectations) and gold -1.76% reflect reduced safe‑haven demand. Currencies: EUR/USD -0.58% and DXY +0.23% show a slightly stronger dollar, yet insufficient to reverse the equity rally."
+  },
+  "audio_narrative_it": [
+    {
+      "id": "intro",
+      "title": "Apertura",
+      "text": "Buongiorno, benvenuti al Morning Briefing di Price Alert. Oggi ripercorriamo la settimana appena conclusa sui mercati."
+    },
+    {
+      "id": "wall_street",
+      "title": "Wall Street",
+      "text": "S&P 500 in rialzo del 3,3% nella settimana, Nasdaq in crescita del 5,5%, Dow Jones in aumento del 1,2%. VIX è sceso del 25,2%, indicante una riduzione della volatilità. Oro è in calo del 1,8% nella settimana, Brent in rialzo del 3,6%. US 10Y Yield è salito del 1,97% nella settimana, riflettendo pressioni inflazionistiche."
+    },
+    {
+      "id": "europa",
+      "title": "Europa",
+      "text": "STOXX 600 è in calo del 2,0% nella settimana, FTSE MIB in rialzo del 1,1%, BTP 10Y è stabile nella settimana."
+    },
+    {
+      "id": "asia",
+      "title": "Mercati Asiatici",
+      "text": "Nikkei è in rialzo del 5,1% nella settimana, Shanghai è in calo dello 0,3%, Hang Seng è in calo dell'1,0%."
+    },
+    {
+      "id": "commodities",
+      "title": "Materie Prime",
+      "text": "Oro è in calo del 1,8% nella settimana, Brent è in rialzo del 3,6% nella settimana."
+    },
+    {
+      "id": "macro",
+      "title": "Macro ed Economia",
+      "text": "Le notizie che hanno mosso i mercati: la caduta dei prezzi del petrolio per ipotesi di eccesso di offerta ha spinto i mercati verso il risk-off; l'analista Bloomberg ha indicato che dopo il crollo del 50% di Bitcoin il mercato azionario è il prossimo, alimentando la cautela; il monitoraggio dell'inflazione globale e dei tassi di interesse ha mantenuto i titoli obbligazionari in tensione. La settimana è partita in risk-off e chiusa in territorio risk-on. La settimana in arrivo prevede la pubblicazione del PCE Core YoY e dei nuovi cantieri USA il 23 dicembre."
+    },
+    {
+      "id": "crypto",
+      "title": "Criptovalute",
+      "text": "Passiamo ora al comparto degli asset digitali. Bitcoin si muove con una variazione di -0,82%. Si mantiene sotto i cinquantamila dollari. I flussi ETF settimanali mostrano un netto cumulativo di -445,7 milioni di dollari, rispetto a +986,7 milioni la settimana precedente, un calo di -1,432,4 milioni. L’ultimo flusso giornaliero, riferito a venerdì, è stato di +3,8 milioni di dollari. Ethereum scende del 0,98%, a millecinquecentocinquantuno dollari. Solana diminuisce del 1,10%, a cinquantanove dollari. BNB si riduce dello 0,55%, a quattrocentocinquantuno dollari. Il Fear & Greed Index è a 13, classificato come Extreme Fear, suggerendo cautela agli investitori."
+    },
+    {
+      "id": "close",
+      "title": "Chiusura",
+      "text": "Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Tutti gli approfondimenti sono disponibili sul sito di Price Alert nella sezione notizie. Grazie per l'attenzione e a domani. Un saluto da Price Alert"
+    }
+  ],
+  "audio_script_it": "Buongiorno, benvenuti al Morning Briefing di Price Alert. Oggi ripercorriamo la settimana appena conclusa sui mercati.\n\nS&P 500 in rialzo del 3,3% nella settimana, Nasdaq in crescita del 5,5%, Dow Jones in aumento del 1,2%. VIX è sceso del 25,2%, indicante una riduzione della volatilità. Oro è in calo del 1,8% nella settimana, Brent in rialzo del 3,6%. US 10Y Yield è salito del 1,97% nella settimana, riflettendo pressioni inflazionistiche.\n\nSTOXX 600 è in calo del 2,0% nella settimana, FTSE MIB in rialzo del 1,1%, BTP 10Y è stabile nella settimana.\n\nNikkei è in rialzo del 5,1% nella settimana, Shanghai è in calo dello 0,3%, Hang Seng è in calo dell'1,0%.\n\nOro è in calo del 1,8% nella settimana, Brent è in rialzo del 3,6% nella settimana.\n\nLe notizie che hanno mosso i mercati: la caduta dei prezzi del petrolio per ipotesi di eccesso di offerta ha spinto i mercati verso il risk-off; l'analista Bloomberg ha indicato che dopo il crollo del 50% di Bitcoin il mercato azionario è il prossimo, alimentando la cautela; il monitoraggio dell'inflazione globale e dei tassi di interesse ha mantenuto i titoli obbligazionari in tensione. La settimana è partita in risk-off e chiusa in territorio risk-on. La settimana in arrivo prevede la pubblicazione del PCE Core YoY e dei nuovi cantieri USA il 23 dicembre.\n\nPassiamo ora al comparto degli asset digitali. Bitcoin si muove con una variazione di -0,82%. Si mantiene sotto i cinquantamila dollari. I flussi ETF settimanali mostrano un netto cumulativo di -445,7 milioni di dollari, rispetto a +986,7 milioni la settimana precedente, un calo di -1,432,4 milioni. L’ultimo flusso giornaliero, riferito a venerdì, è stato di +3,8 milioni di dollari. Ethereum scende del 0,98%, a millecinquecentocinquantuno dollari. Solana diminuisce del 1,10%, a cinquantanove dollari. BNB si riduce dello 0,55%, a quattrocentocinquantuno dollari. Il Fear & Greed Index è a 13, classificato come Extreme Fear, suggerendo cautela agli investitori.\n\nPer approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Tutti gli approfondimenti sono disponibili sul sito di Price Alert nella sezione notizie. Grazie per l'attenzione e a domani. Un saluto da Price Alert",
+  "audio_narrative_en": [
+    {
+      "id": "intro",
+      "title": "Opening",
+      "text": "Good morning, welcome to the Price Alert Morning Briefing. Today we recap the just concluded week in the markets."
+    },
+    {
+      "id": "wall_street",
+      "title": "Wall Street",
+      "text": "S&P 500 up 3.3% this week, Nasdaq up 5.5%, Dow Jones up 1.2%. VIX fell 25.2%, indicating a reduction in volatility. Gold down 1.8% this week, Brent up 3.6%. US 10Y Yield rose 1.97% this week, reflecting inflationary pressures."
+    },
+    {
+      "id": "europa",
+      "title": "Europe",
+      "text": "STOXX 600 down 2.0% this week, FTSE MIB up 1.1%, BTP 10Y stable this week."
+    },
+    {
+      "id": "asia",
+      "title": "Asian Markets",
+      "text": "Nikkei up 5.1% this week, Shanghai down 0.3%, Hang Seng down 1.0%."
+    },
+    {
+      "id": "commodities",
+      "title": "Commodities",
+      "text": "Gold down 1.8% this week, Brent up 3.6% this week."
+    },
+    {
+      "id": "macro",
+      "title": "Macroeconomics",
+      "text": "News that moved markets: the fall in oil prices due to excess supply pushed markets into risk‑off; Bloomberg analyst noted that after Bitcoin’s 50% crash the equity market is next, fueling caution; monitoring global inflation and interest rates kept bonds under pressure. The week started risk‑off and ended risk‑on. The coming week will see the release of PCE Core YoY and new US construction data on December 23."
+    },
+    {
+      "id": "crypto",
+      "title": "Cryptocurrencies",
+      "text": "Let's pivot to the cryptocurrency markets. Bitcoin moved -0.82%. It remains below $50,000. Weekly ETF flows show a cumulative net of -$445.7 million, versus +$986.7 million the previous week, a decline of -$1,432.4 million. The latest daily flow, for Friday, was +$3.8 million. Ethereum down 0.98%, at $1,541. Ethereum down 0.98%, at $1,541. Solana down 1.10%, at $49. BNB down 0.55%, at $441. The Fear & Greed Index is 13, classified as Extreme Fear, suggesting caution for investors."
+    },
+    {
+      "id": "close",
+      "title": "Closing",
+      "text": "For deeper coverage of today’s topics, find the full articles in the Featured Stories section on our platform. All in‑depth pieces are available on the Price Alert website in the news section. Thank you for listening and see you tomorrow. A greeting from Price Alert."
+    }
+  ],
+  "audio_script_en": "Good morning, welcome to the Price Alert Morning Briefing. Today we recap the just concluded week in the markets.\n\nS&P 500 up 3.3% this week, Nasdaq up 5.5%, Dow Jones up 1.2%. VIX fell 25.2%, indicating a reduction in volatility. Gold down 1.8% this week, Brent up 3.6%. US 10Y Yield rose 1.97% this week, reflecting inflationary pressures.\n\nSTOXX 600 down 2.0% this week, FTSE MIB up 1.1%, BTP 10Y stable this week.\n\nNikkei up 5.1% this week, Shanghai down 0.3%, Hang Seng down 1.0%.\n\nGold down 1.8% this week, Brent up 3.6% this week.\n\nNews that moved markets: the fall in oil prices due to excess supply pushed markets into risk‑off; Bloomberg analyst noted that after Bitcoin’s 50% crash the equity market is next, fueling caution; monitoring global inflation and interest rates kept bonds under pressure. The week started risk‑off and ended risk‑on. The coming week will see the release of PCE Core YoY and new US construction data on December 23.\n\nLet's pivot to the cryptocurrency markets. Bitcoin moved -0.82%. It remains below $50,000. Weekly ETF flows show a cumulative net of -$445.7 million, versus +$986.7 million the previous week, a decline of -$1,432.4 million. The latest daily flow, for Friday, was +$3.8 million. Ethereum down 0.98%, at $1,541. Ethereum down 0.98%, at $1,541. Solana down 1.10%, at $49. BNB down 0.55%, at $441. The Fear & Greed Index is 13, classified as Extreme Fear, suggesting caution for investors.\n\nFor deeper coverage of today’s topics, find the full articles in the Featured Stories section on our platform. All in‑depth pieces are available on the Price Alert website in the news section. Thank you for listening and see you tomorrow. A greeting from Price Alert.",
+  "market_data_raw": {
+    "dxy": {
+      "value": "106.29",
+      "change": "+0.23%"
+    },
+    "eur_usd": {
+      "value": "1.06",
+      "change": "-0.58%"
+    },
+    "sp500": {
+      "value": "7301.33",
+      "change": "+1.46%"
+    },
+    "nasdaq": {
+      "value": "24,888",
+      "change": "+1.92%"
+    },
+    "dow": {
+      "value": "49,575",
+      "change": "+1.23%"
+    },
+    "vix": {
+      "value": "17.39",
+      "change": "-14.67%"
+    },
+    "tlt": {
+      "value": "80.34",
+      "change": "-0.30%"
+    },
+    "us_10y": {
+      "value": "4.97%",
+      "change": "+0.16%"
+    },
+    "gold": {
+      "value": "$3677.90/oz",
+      "change": "-1.52%"
+    },
+    "btcusd": {
+      "value": "$46,600",
+      "change": "+1.96%"
+    },
+    "oil_brent": {
+      "value": "$87.80",
+      "change": "-2.07%"
+    },
+    "stoxx_600": {
+      "value": "63.05",
+      "change": "+1.12%"
+    },
+    "ftse_mib": {
+      "value": "49,774",
+      "change": "+1.08%"
+    },
+    "nikkei": {
+      "value": "60,482",
+      "change": "+1.20%"
+    },
+    "shanghai": {
+      "value": "3619.74",
+      "change": "+0.10%"
+    },
+    "hang_seng": {
+      "value": "22,007",
+      "change": "+0.61%"
+    },
+    "europe_futures": {
+      "status": "unavailable",
+      "instrument": "EURO STOXX 50 Futures Roll Index",
+      "source": "Yahoo Finance",
+      "source_symbol": "03V9.Z",
+      "reason": "outside_europe_preopen"
+    },
+    "btp_10y": {
+      "value": "4.68%",
+      "change": "N/A"
+    },
+    "btp_bund_spread": {
+      "value": "138 bp",
+      "change": ""
+    },
+    "global_m2": {
+      "value": "$23.5T",
+      "change": "expanding 📈 | US YoY: +5.9% YoY"
+    },
+    "btc_etf_flow": {
+      "value": "$+3.8M",
+      "change": "📈 Reversal Up"
+    },
+    "btc_etf_data": {
+      "last_update": "2026-09-11",
+      "net_flow_usd_m": 3.8,
+      "status": "POSITIVE",
+      "trend_indicator": "📈 Reversal Up",
+      "prev_flow_usd_m": -282.7,
+      "week_sum_m": -445.7,
+      "prev_week_sum_m": 986.7,
+      "week_delta_m": -1432.4,
+      "scraped_at": "2026-09-11T23:53:48.299311Z",
+      "source": "Farside",
+      "message": "🟢 Inflow: +3.8M$",
+      "total_btc": 1268341.0,
+      "total_aum_bn": 97.879407715,
+      "pct_of_21m": 6.04,
+      "btc_dominance": 58.27128197298697,
+      "total_market_cap": 2655030309791.596
+    },
+    "crypto": {
+      "fear_greed": {
+        "value": "13",
+        "class": "Extreme Fear"
+      },
+      "prices": {
+        "BTC": {
+          "value": "$46,598",
+          "change": "-0.82%"
+        },
+        "ETH": {
+          "value": "$1,551",
+          "change": "-0.98%"
+        },
+        "SOL": {
+          "value": "$59.46",
+          "change": "-1.10%"
+        },
+        "BNB": {
+          "value": "$451.45",
+          "change": "-0.55%"
+        }
+      }
+    },
+    "weekly": {
+      "sp500": {
+        "value": "7301.33",
+        "change": "+3.33%"
+      },
+      "nasdaq": {
+        "value": "24,888",
+        "change": "+5.51%"
+      },
+      "dow": {
+        "value": "49,575",
+        "change": "+1.19%"
+      },
+      "vix": {
+        "value": "17.39",
+        "change": "-25.20%"
+      },
+      "stoxx_600": {
+        "value": "63.05",
+        "change": "-2.04%"
+      },
+      "ftse_mib": {
+        "value": "49,774",
+        "change": "+1.09%"
+      },
+      "nikkei": {
+        "value": "60,482",
+        "change": "+5.07%"
+      },
+      "shanghai": {
+        "value": "3619.74",
+        "change": "-0.26%"
+      },
+      "hang_seng": {
+        "value": "22,007",
+        "change": "-0.99%"
+      },
+      "gold": {
+        "value": "3677.90",
+        "change": "-1.76%"
+      },
+      "oil_brent": {
+        "value": "87.80",
+        "change": "+3.57%"
+      },
+      "us_10y": {
+        "value": "4.97",
+        "change": "+1.97%"
+      },
+      "btcusd": {
+        "value": "46,600",
+        "change": "-2.07%"
+      }
+    },
+    "fred_week_ahead": [
+      {
+        "date": "2026-12-23",
+        "label": "Nuovi cantieri USA"
+      }
+    ],
+    "macro_calendar": {
+      "cpi": {
+        "label": "CPI YoY USA",
+        "label_it": "CPI YoY USA",
+        "label_en": "CPI YoY USA",
+        "value": "3.7%",
+        "previous": "4.1%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "core_cpi": {
+        "label": "Core CPI YoY USA",
+        "label_it": "Core CPI YoY USA",
+        "label_en": "Core CPI YoY USA",
+        "value": "2.9%",
+        "previous": "2.9%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-10"
+      },
+      "nfp": {
+        "label": "Non-Farm Payrolls",
+        "label_it": "Non-Farm Payrolls",
+        "label_en": "Non-Farm Payrolls",
+        "value": "-6K",
+        "previous": "+144K",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "unemployment": {
+        "label": "Tasso Disoccupazione USA",
+        "label_it": "Tasso Disoccupazione USA",
+        "label_en": "Unemployment Rate USA",
+        "value": "4.0%",
+        "previous": "4.1%",
+        "release_date": "2026-11-01",
+        "status": "released",
+        "next_release": "2026-12-04"
+      },
+      "pce_core": {
+        "label": "PCE Core YoY",
+        "label_it": "PCE Core YoY",
+        "label_en": "PCE Core YoY",
+        "value": "3.3%",
+        "previous": "3.1%",
+        "release_date": "2026-10-01",
+        "status": "released",
+        "next_release": "2026-12-23"
+      },
+      "fed_funds": {
+        "label": "Tasso Fed Funds",
+        "label_it": "Tasso Fed Funds",
+        "label_en": "Fed Funds Rate",
+        "value": "4.00% - 4.25%",
+        "release_date": "2026-12-16",
+        "status": "released",
+        "next_release": "2026-12-16",
+        "previous": "3.75% - 4.00%"
+      },
+      "gdp": {
+        "label": "PIL QoQ USA",
+        "label_it": "PIL QoQ USA",
+        "label_en": "GDP QoQ USA",
+        "value": "4.3%",
+        "previous": "2.2%",
+        "status": "upcoming",
+        "next_release": "2026-10-29"
+      }
+    },
+    "macro_calendar_eu": {
+      "gdp_eu": {
+        "label": "PIL QoQ Eurozona",
+        "label_it": "PIL QoQ Eurozona",
+        "label_en": "GDP QoQ Eurozone",
+        "value": "0.4%",
+        "previous": "0.7%",
+        "release_date": "2026-Q3",
+        "status": "released",
+        "next_release": "2026-10-30",
+        "region": "EU"
+      },
+      "ecb_rate": {
+        "label": "Tasso BCE (Depositi)",
+        "label_it": "Tasso BCE (Depositi)",
+        "label_en": "ECB Rate (Deposit)",
+        "value": "2.50%",
+        "release_date": "2026-12-10",
+        "status": "released",
+        "next_release": "2026-12-10",
+        "region": "EU",
+        "previous": "2.25%"
+      },
+      "cpi_eu": {
+        "label": "CPI Eurozona",
+        "label_it": "CPI Eurozona",
+        "label_en": "Eurozone CPI",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "unemployment_eu": {
+        "label": "Disoccupazione EU",
+        "label_it": "Disoccupazione EU",
+        "label_en": "EU Unemployment",
+        "value": null,
+        "status": "upcoming",
+        "next_release": "2026-12-01",
+        "region": "EU"
+      },
+      "ecb_refi_rate": {
+        "label": "Tasso BCE (Refi/Mutui)",
+        "label_it": "Tasso BCE (Refi/Mutui)",
+        "label_en": "ECB Rate (Refi)",
+        "value": "2.65%",
+        "status": "released",
+        "region": "EU",
+        "previous": "2.40%"
+      }
+    },
+    "fed_target_range": {
+      "value": "4.00% - 4.25%",
+      "release_date": "2026-12-19",
+      "previous": "3.75% - 4.00%"
+    }
+  },
+  "articles": [
+    {
+      "title": "Kevin Warsh’s battle against inflation spells ‘tough love’ for Wall Street",
+      "url": "https://www.ft.com/content/4f679adc-05fb-4b87-9aa0-c8f300a2cbb9?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Fed chair has demonstrated he is prepared to fight inflation even if it rankles Wall Street and Donald Trump",
+      "date": "2026-12-18T20:44:52+00:00",
+      "relevance_score": 0.8,
+      "title_it": "La lotta di Kevin Warsh contro l'inflazione preannuncia una “dura amore” per Wall Street",
+      "title_en": "Kevin Warsh’s battle against inflation spells ‘tough love’ for Wall Street",
+      "summary_it": "Il presidente della Fed promette di combattere l'inflazione, pressando i mercati azionari.",
+      "summary_en": "Fed chair vows to fight inflation, putting pressure on equity markets.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "S&P 500",
+          "NASDAQ"
+        ]
+      }
+    },
+    {
+      "title": "2026 Closes with Summits, Ceasefires, and Risks",
+      "url": "https://warontherocks.com/2026-closes-with-summits-ceasefires-and-risks/",
+      "source": "War on the Rocks",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Welcome to The Adversarial. Every other week, we’ll provide you with expert analysis on America’s greatest challengers: China, Russia, Iran, North Korea, and jihadists. Read more below.***IranIran and the United States continue to trade low-level attacks in and around the Strait of Hormuz, including an attempted Iranian strike against a military base in Kuwait. Iranian officials have talked about breaking the U.S. naval blockade but have not yet taken significant steps that might prompt major retaliation.With U.S.-Iranian hostilities apparently stuck and no peace deal in sight, the major change related to the war was the establishment of a new Israeli government The post 2026 Closes with Summits, Ceasefires, and Risks appeared first on War on the Rocks .",
+      "date": "2026-12-18T20:15:51+00:00",
+      "relevance_score": 0.8,
+      "title_it": "2026 chiude con summit, cessate il fuoco e rischi geopolitici",
+      "title_en": "2026 Closes with Summits, Ceasefires, and Risks",
+      "summary_it": "Analisi dei principali rischi geopolitici per gli Stati Uniti nel 2026.",
+      "summary_en": "Analysis of major geopolitical risks facing the United States in 2026.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "USD",
+          "Gold"
+        ]
+      }
+    },
+    {
+      "title": "Japan beyond deflation? A new economic policy agenda",
+      "url": "https://www.piie.com/events/2026/japan-beyond-deflation-new-economic-policy-agenda",
+      "source": "PIIE",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "After decades of deflation and low growth, Japan appears to be entering a new economic era. Wages, prices, and interest rates are moving again, and the Takaichi administration is pursuing a new growth strategy and a fundamental shift in fiscal policy. But escaping deflation is only part of the challenge. Can Japan translate this economic transition into stronger productivity growth, higher living standards, and sustained private investment? How should Japan rethink its economic and fiscal policies in a world of higher interest rates and shifting geopolitical and economic realities? Masazumi…",
+      "date": "2027-01-06T14:00:00+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Il Giappone oltre la deflazione? Nuova agenda economica",
+      "title_en": "Japan beyond deflation? A new economic policy agenda",
+      "summary_it": "Il Giappone mostra segnali di crescita salariale e prezzi, suggerendo una svolta positiva.",
+      "summary_en": "Japan shows signs of wage and price growth, indicating a positive economic turn.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Nikkei 225",
+          "JPY"
+        ]
+      }
+    },
+    {
+      "title": "Eurasia moves to center of US strategic competition with China",
+      "url": "https://asia.nikkei.com/opinion/eurasia-moves-to-center-of-us-strategic-competition-with-china",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Eurasia moves to center of US strategic competition with China",
+      "date": "2026-12-20T06:41:56.495549+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Eurasia al centro della competizione strategica USA‑Cina",
+      "title_en": "Eurasia moves to center of US strategic competition with China",
+      "summary_it": "Gli Stati Uniti intensificano la presenza in Eurasia, aumentando le tensioni con Pechino.",
+      "summary_en": "The United States ramps up presence in Eurasia, heightening tensions with China.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "EUR",
+          "USD"
+        ]
+      }
+    },
+    {
+      "title": "Mutui, con il rialzo dei tassi ci sono 32mila euro in meno per comprare casa. La guida al mercato",
+      "url": "https://www.repubblica.it/economia/diritti-e-consumi/casa/2026/12/19/news/mutui_con_il_rialzo_dei_tassi_ci_sono_32mila_euro_in_meno_per_comprare_casa_la_guida_al_mercato-425809511/?rss",
+      "source": "Repubblica Economia",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Le conseguenze delle mosse della Bce sui finanziamenti e le rate. L’andamento dei tassi, la scelta tra acquisto e affitto o tra fisso e variabile. Il ruolo dei giovani",
+      "date": "2026-12-19T08:56:33+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Mutui: il rialzo dei tassi riduce di 32mila euro il potere d'acquisto",
+      "title_en": "Mortgages, higher rates cut €32,000 buying power",
+      "summary_it": "L’aumento dei tassi BCE diminuisce la capacità di acquisto delle case in Italia.",
+      "summary_en": "Higher ECB rates reduce home‑buying power by €32,000 in Italy.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "EUR",
+          "Italian Real Estate Index"
+        ]
+      }
+    },
+    {
+      "title": "Sri Lanka's Colombo is turning into Asia's newest Chinatown",
+      "url": "https://asia.nikkei.com/spotlight/society/sri-lanka-s-colombo-is-turning-into-asia-s-newest-chinatown",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Sri Lanka's Colombo is turning into Asia's newest Chinatown",
+      "date": "2026-12-20T06:41:56.494382+00:00",
+      "relevance_score": 0.6000000000000001,
+      "title_it": "Colombo diventa il nuovo Chinatown dell’Asia",
+      "title_en": "Sri Lanka's Colombo is turning into Asia's newest Chinatown",
+      "summary_it": "L'afflusso di investimenti cinesi a Colombo segnala una crescente influenza economica.",
+      "summary_en": "Increasing Chinese investment in Colombo signals growing economic influence.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "LKR",
+          "CNY"
+        ]
+      }
+    },
+    {
+      "title": "Manovra, ecco l’exit tax. Come funziona la tassa sui Paperoni che scelgono i paradisi fiscali",
+      "url": "https://www.repubblica.it/economia/2026/12/19/news/manovra_exit_tax_come_funziona-425808693/?rss",
+      "source": "Repubblica Economia",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "L’imposta si applicherà sulle plusvalenze latenti delle persone fisiche con redditi di natura finanziaria superiori a 2 milioni di euro",
+      "date": "2026-12-19T04:00:00+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Manovra: l’exit tax sui “Paperoni” nei paradisi fiscali",
+      "title_en": "Budget: exit tax on wealthy moving assets to tax havens",
+      "summary_it": "Nuova tassa sulle plusvalenze latenti dei ricchi con redditi finanziari superiori a 2 milioni €.",
+      "summary_en": "New tax on latent capital gains of wealthy individuals with financial income over €2 million.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "EUR",
+          "Italian Stock Index"
+        ]
+      }
+    },
+    {
+      "title": "Southeast Asia Is Stuck in the G-2",
+      "url": "https://www.crisisgroup.org/opd/asia-pacific/south-east-asia/southeast-asia-stuck-g-2",
+      "source": "International Crisis Group",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "The Region Needs a New Strategy for the U.S.-China Détente",
+      "date": "2026-12-20T06:41:55.664528+00:00",
+      "relevance_score": 0.4,
+      "title_it": "Sud‑Est asiatico bloccato nella rivalità G‑2",
+      "title_en": "Southeast Asia Is Stuck in the G-2",
+      "summary_it": "La regione richiede una nuova strategia per la distensione tra USA e Cina.",
+      "summary_en": "The region needs a new strategy for US‑China détente.",
+      "market_impact": {
+        "direction": "mixed",
+        "magnitude": "low",
+        "assets_affected": [
+          "USD",
+          "CNY"
+        ]
+      }
+    },
+    {
+      "title": "Germany May Need 50 New Power Plants to Keep the Lights On",
+      "url": "https://oilprice.com/Energy/Energy-General/Germany-May-Need-50-New-Power-Plants-to-Keep-the-Lights-On.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "Germany has been the spearhead of the European Union's energy transition with its Energiewende program aiming to cut the country's reliance on hydrocarbons and nuclear in favor of wind and solar. This program has now led to the urgent need to build 50 new power plants—and even if they can be built, it may not be enough. The stark warning comes from the German Federal Network Agency, which said this week that the country's electricity supply is about to fall short of demand within a decade unless a lot of new generation capacity is brought…",
+      "date": "2026-12-20T00:00:00+00:00",
+      "relevance_score": 0.8,
+      "title_it": "Germania potrebbe necessitare di 50 nuove centrali elettriche",
+      "title_en": "Germany May Need 50 New Power Plants to Keep the Lights On",
+      "summary_it": "Per garantire l'approvvigionamento energetico, la Germania potrebbe dover costruire molte nuove centrali.",
+      "summary_en": "Germany may need to build many new power plants to secure energy supply.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "DAX",
+          "EURO"
+        ]
+      }
+    },
+    {
+      "title": "MIT Is Testing Additives That Could Stretch U.S. Uranium Fuel Further",
+      "url": "https://oilprice.com/Alternative-Energy/Nuclear-Power/MIT-Is-Testing-Additives-That-Could-Stretch-US-Uranium-Fuel-Further.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "The Trump administration’s goal to “produce lasting American dominance in the global nuclear energy market” faces a major catch-22. As the nuclear power sector grows, so too does its demand for enriched nuclear fuel – nearly all of which comes from overseas. Finding ways to reduce reliance on international supply chains – especially those depending on Russia and China – is paramount for the sector’s geopolitical independence and autonomy, whether by increasing domestic capacity for producing, processing,…",
+      "date": "2026-12-19T20:00:00+00:00",
+      "relevance_score": 0.8,
+      "title_it": "MIT testa additivi per prolungare il combustibile nucleare statunitense",
+      "title_en": "MIT Is Testing Additives That Could Stretch U.S. Uranium Fuel Further",
+      "summary_it": "Additivi sperimentali potrebbero aumentare l’efficienza del combustibile nucleare americano.",
+      "summary_en": "Experimental additives could boost efficiency of U.S. nuclear fuel.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Uranium",
+          "USD"
+        ]
+      }
+    },
+    {
+      "title": "Binance restricts KuCoin transactions following EU sanctions",
+      "url": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "The crypto exchange warned that attempted transactions involving sanctioned entities could trigger compliance reviews and wallet restrictions.",
+      "date": "2026-12-18T22:05:48+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Binance limita le transazioni KuCoin dopo le sanzioni UE",
+      "title_en": "Binance restricts KuCoin transactions following EU sanctions",
+      "summary_it": "Binance blocca operazioni con KuCoin per conformarsi alle nuove sanzioni europee.",
+      "summary_en": "Binance blocks KuCoin transactions to comply with new EU sanctions.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "BTC",
+          "ETH"
+        ]
+      }
+    },
+    {
+      "title": "French Parliament passes 2027 budget without stablecoin swap tax",
+      "url": "https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "A separate bill would tax gains on swaps into certain stablecoins and require wallet reporting if self-custodied holdings exceed 50,000 euros.",
+      "date": "2026-12-18T20:49:01+00:00",
+      "relevance_score": 0.6,
+      "title_it": "Il Parlamento francese approva il bilancio 2027 senza tassa sugli stablecoin",
+      "title_en": "French Parliament passes 2027 budget without stablecoin swap tax",
+      "summary_it": "Il bilancio 2027 esclude una tassa sugli scambi di stablecoin, favorendo il settore crypto.",
+      "summary_en": "The 2027 budget omits a tax on stablecoin swaps, favoring the crypto sector.",
+      "market_impact": {
+        "direction": "bullish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Stablecoins",
+          "EUR"
+        ]
+      }
+    }
+  ],
+  "audio_manifest_it": {
+    "schema_version": 1,
+    "date": "2026-12-20",
+    "language": "it",
+    "audio_url": "audio/briefing_20261220.mp3",
+    "duration_ms": 161027,
+    "sha256": "9da677f4ef43182783e47288d1e9ee51afd414c448e8195d8dee120c5b8de01f",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Apertura",
+        "start_ms": 0,
+        "end_ms": 7311
+      },
+      {
+        "id": "wall_street",
+        "title": "Wall Street",
+        "start_ms": 7311,
+        "end_ms": 36587
+      },
+      {
+        "id": "europa",
+        "title": "Europa",
+        "start_ms": 36587,
+        "end_ms": 47311
+      },
+      {
+        "id": "asia",
+        "title": "Mercati Asiatici",
+        "start_ms": 47311,
+        "end_ms": 57187
+      },
+      {
+        "id": "commodities",
+        "title": "Materie Prime",
+        "start_ms": 57187,
+        "end_ms": 64289
+      },
+      {
+        "id": "macro",
+        "title": "Macro ed Economia",
+        "start_ms": 64289,
+        "end_ms": 95493
+      },
+      {
+        "id": "crypto",
+        "title": "Criptovalute",
+        "start_ms": 95493,
+        "end_ms": 146422
+      },
+      {
+        "id": "close",
+        "title": "Chiusura",
+        "start_ms": 146422,
+        "end_ms": 161027
+      }
+    ]
+  },
+  "audio_manifest_en": {
+    "schema_version": 1,
+    "date": "2026-12-20",
+    "language": "en",
+    "audio_url": "audio/briefing_20261220_en.mp3",
+    "duration_ms": 158775,
+    "sha256": "feebd3b4370a8f11073b43eafde32506ab32402eb209c0996789f006943c2caf",
+    "chapters": [
+      {
+        "id": "intro",
+        "title": "Opening",
+        "start_ms": 0,
+        "end_ms": 8634
+      },
+      {
+        "id": "wall_street",
+        "title": "Wall Street",
+        "start_ms": 8634,
+        "end_ms": 34509
+      },
+      {
+        "id": "europa",
+        "title": "Europe",
+        "start_ms": 34509,
+        "end_ms": 43805
+      },
+      {
+        "id": "asia",
+        "title": "Asian Markets",
+        "start_ms": 43805,
+        "end_ms": 51998
+      },
+      {
+        "id": "commodities",
+        "title": "Commodities",
+        "start_ms": 51998,
+        "end_ms": 58205
+      },
+      {
+        "id": "macro",
+        "title": "Macroeconomics",
+        "start_ms": 58205,
+        "end_ms": 87807
+      },
+      {
+        "id": "crypto",
+        "title": "Cryptocurrencies",
+        "start_ms": 87807,
+        "end_ms": 141673
+      },
+      {
+        "id": "close",
+        "title": "Closing",
+        "start_ms": 141673,
+        "end_ms": 158775
+      }
+    ]
+  }
+}
