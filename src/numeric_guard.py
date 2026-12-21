@@ -41,28 +41,77 @@ PERIOD_WORDS = {
 }
 
 
-def script_market_issues(text, market):
-    """Check explicit single-asset percentage changes against the matching period."""
-    issues = []
+DIRECTION_UP = r'\b(?:sale|salito|salita|rialzo|cresce|crescita|aumenta|up|rose|rises|rising|gains?|gained|higher)\b'
+DIRECTION_DOWN = r'\b(?:scende|sceso|scesa|calo|ribasso|diminuisce|down|fell|falls?|falling|loss|losses|lost|lower)\b'
+
+
+def _market_sentence_issue(sentence, market):
     aliases = dict(ASSETS, BTC=('Bitcoin', 'BTC'), ETH=('Ethereum', 'ETH'), SOL=('Solana', 'SOL'))
-    for sentence in re.split(r'(?<=[.!?])\s+', text):
-        matches = [key for key, names in aliases.items() if any(
-            re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence, re.I) for name in names)]
-        percentages = list(PERCENT.finditer(sentence))
-        if len(matches) != 1 or len(percentages) != 1 or '%' not in sentence:
+    matches = [key for key, names in aliases.items() if any(
+        re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence, re.I) for name in names)]
+    percentages = list(PERCENT.finditer(sentence))
+    if not matches or not percentages:
+        return None
+    periods = [p for p, pattern in PERIOD_WORDS.items() if re.search(pattern, sentence, re.I)]
+    if len(matches) != 1 or len(percentages) != 1 or len(periods) != 1:
+        return 'ambiguous asset or period'
+    key, period = matches[0], periods[0]
+    if period == 'weekly':
+        item = (market.get('weekly') or {}).get('btcusd' if key == 'BTC' else key, {})
+    elif key in ('BTC', 'ETH', 'SOL'):
+        item = ((market.get('crypto') or {}).get('prices') or {}).get(key, {}) if period == '24h' else {}
+    else:
+        item = market.get(key, {}) if period == 'vs_previous_close' else {}
+    change = PERCENT.search(str(item.get('change', '')))
+    if not change or item.get('change_period') != period:
+        return key + ': missing feed period'
+    number = _decimal(percentages[0][1])
+    up = bool(re.search(DIRECTION_UP, sentence, re.I))
+    down = bool(re.search(DIRECTION_DOWN, sentence, re.I))
+    sign = percentages[0][1][0]
+    if (up and down) or (up and sign in '-−') or (down and sign == '+'):
+        return key + ': conflicting direction'
+    if down:
+        number = -abs(number)
+    elif up:
+        number = abs(number)
+    if number != _decimal(change[1]):
+        return key + ':' + period
+    return None
+
+
+def script_market_issues(text, market):
+    """Validate asset, period, signed percentage and direction against the feed."""
+    return [issue for sentence in re.split(r'(?<=[.!?])\s+', text)
+            if (issue := _market_sentence_issue(sentence, market))]
+
+
+def clean_market_sentences(text, market):
+    """Omit unverifiable market percentages before translation."""
+    return ' '.join(sentence for sentence in re.split(r'(?<=[.!?])\s+', text)
+                    if not _market_sentence_issue(sentence, market))
+
+
+def _without_market_percentages(text):
+    aliases = [name for names in ASSETS.values() for name in names] + ['Bitcoin', 'BTC', 'Ethereum', 'ETH', 'Solana', 'SOL']
+    return ' '.join(sentence for sentence in re.split(r'(?<=[.!?])\s+', text)
+                    if not (PERCENT.search(sentence) and any(
+                        re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence, re.I)
+                        for name in aliases)))
+
+
+def clean_briefing_market_fields(briefing, market):
+    """Apply the same feed checks to the bilingual JSON summary."""
+    for section, fields in (('sentiment', ('reason_it', 'reason_en')),
+                            ('market_impact_summary', ('it', 'en'))):
+        data = briefing.get(section)
+        if not isinstance(data, dict):
             continue
-        key = matches[0]
-        periods = [p for p, pattern in PERIOD_WORDS.items() if re.search(pattern, sentence, re.I)]
-        if len(periods) != 1:
-            continue
-        period = periods[0]
-        if period == 'weekly':
-            item = (market.get('weekly') or {}).get('btcusd' if key == 'BTC' else key, {})
-        elif key in ('BTC', 'ETH', 'SOL'):
-            item = ((market.get('crypto') or {}).get('prices') or {}).get(key, {}) if period == '24h' else {}
-        else:
-            item = market.get(key, {}) if period == 'vs_previous_close' else {}
-        change = PERCENT.search(str(item.get('change', '')))
-        if change and _decimal(change[1]) != _decimal(percentages[0][1]):
-            issues.append(key + ':' + period)
-    return issues
+        for field in fields:
+            if isinstance(data.get(field), str):
+                data[field] = clean_market_sentences(data[field], market)
+        if all(isinstance(data.get(field), str) for field in fields):
+            if not translation_quantities_match(data[fields[0]], data[fields[1]]):
+                for field in fields:
+                    data[field] = _without_market_percentages(data[field])
+    return briefing

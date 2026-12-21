@@ -69,8 +69,8 @@ def test_translation_amounts_and_periods():
 
 def test_market_periods_do_not_mix():
     from numeric_guard import script_market_issues
-    market = {'sp500': {'change': '+1.2%'}, 'weekly': {'sp500': {'change': '-2.0%'}},
-              'crypto': {'prices': {'BTC': {'change': '+3.0%'}}}}
+    market = {'sp500': {'change': '+1.2%', 'change_period': 'vs_previous_close'}, 'weekly': {'sp500': {'change': '-2.0%', 'change_period': 'weekly'}},
+              'crypto': {'prices': {'BTC': {'change': '+3.0%', 'change_period': '24h'}}}}
     assert not script_market_issues('S&P 500 weekly -2.0%. Bitcoin 24 hours +3.0%.', market)
     assert script_market_issues('S&P 500 weekly +1.2%.', market) == ['sp500:weekly']
     assert script_market_issues('Bitcoin 24 hours -3.0%.', market) == ['BTC:24h']
@@ -122,3 +122,43 @@ def test_bitbo_fallback_provenance():
     assert verified_flow(flow, date(2026, 12, 21))
     assert 'Bitbo' in flow_sentence(flow, 'en', date(2026, 12, 21))
     assert not verified_flow(dict(flow, column='IBIT'), date(2026, 12, 21))
+
+def test_market_sentence_identity_direction_and_missing_data():
+    from numeric_guard import clean_market_sentences, script_market_issues
+    market = {'sp500': {'change': '-1.2%', 'change_period': 'vs_previous_close'},
+              'nasdaq': {'change': '+1.2%', 'change_period': 'vs_previous_close'},
+              'weekly': {'sp500': {'change': '+2.0%', 'change_period': 'weekly'}}}
+    assert not script_market_issues('S&P 500 daily down 1.2%.', market)
+    assert not script_market_issues('S&P 500 settimanale +2,0%.', market)
+    assert script_market_issues('S&P 500 daily +1.2%.', market)
+    assert script_market_issues('Nasdaq daily down 1.2%.', market)
+    assert script_market_issues('S&P 500 weekly -1.2%.', market)
+    assert script_market_issues('S&P 500 and Nasdaq daily +1.2%.', market)
+    assert script_market_issues('S&P 500 +1.2%.', market)
+    assert script_market_issues('Bitcoin 24 hours +3%.', market)
+    assert clean_market_sentences('S&P 500 +1.2%. Markets open.', market) == 'Markets open.'
+    assert translation_quantities_match('S&P 500 seduta precedente -1,2%.', 'S&P 500 daily -1.2%.')
+
+
+def test_retired_models_removed_from_briefing_chains():
+    import types
+    groq = types.ModuleType('groq')
+    groq.Groq = object
+    sys.modules.setdefault('groq', groq)
+    import summarizer
+    assert summarizer.MODEL_ANALYSIS == ('openai/gpt-oss-120b',)
+    assert summarizer.MODEL_ARTICLES == ('openai/gpt-oss-120b',)
+
+
+def test_bilingual_json_uses_feed_period_and_sign():
+    from numeric_guard import clean_briefing_market_fields
+    market = {'sp500': {'change': '-1.2%', 'change_period': 'vs_previous_close'}}
+    briefing = {'sentiment': {'reason_it': 'S&P 500 daily -1,2%.',
+                              'reason_en': 'S&P 500 daily +1.2%.'},
+                'market_impact_summary': {'it': 'S&P 500 weekly -1,2%.',
+                                          'en': 'S&P 500 daily -1.2%.'}}
+    result = clean_briefing_market_fields(briefing, market)
+    assert not result['sentiment']['reason_it']
+    assert not result['sentiment']['reason_en']
+    assert not result['market_impact_summary']['it']
+    assert not result['market_impact_summary']['en']

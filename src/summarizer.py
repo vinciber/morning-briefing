@@ -18,7 +18,7 @@ import time
 
 load_dotenv()
 
-from numeric_guard import translation_quantities_match, script_market_issues
+from numeric_guard import translation_quantities_match, script_market_issues, clean_market_sentences, clean_briefing_market_fields
 from macro_time import future_date, policy_value, describe_indicator
 from etf_flows import verified_flow, flow_sentence
 from audio_chapters import make_it_chapters, translated_chapters
@@ -56,8 +56,8 @@ GEMINI_MODEL = os.environ.get('MORNING_BRIEFING_GEMINI_MODEL', 'gemini-3.1-flash
 # Model chains are ordered by the intended pool.  Llama 3.1 8B was retired;
 # each fallback is an active model that has already been used by this job.
 # A fallback is used only after a real failure, never as a quota-consuming probe.
-MODEL_ANALYSIS = ('openai/gpt-oss-120b', 'qwen/qwen3.6-27b')
-MODEL_ARTICLES = ('qwen/qwen3.6-27b', 'openai/gpt-oss-120b')
+MODEL_ANALYSIS = ('openai/gpt-oss-120b',)
+MODEL_ARTICLES = ('openai/gpt-oss-120b',)
 MODEL_AUDIO_FINANCE = ('openai/gpt-oss-120b', 'openai/gpt-oss-20b')
 MODEL_AUDIO_CRYPTO = ('openai/gpt-oss-20b', 'openai/gpt-oss-120b')
 MODEL_AUDIO_CLOSE = ('openai/gpt-oss-20b', 'openai/gpt-oss-120b')
@@ -1126,7 +1126,7 @@ def run():
             reasoning_effort='low',
         )
         raw_text = response.choices[0].message.content.strip()
-        briefing = json.loads(raw_text)
+        briefing = clean_briefing_market_fields(json.loads(raw_text), md)
 
         logger.info(
             '🤖 Chiamata 2: LLM Article Impacts (Groq NEWS → Gemini → NEWS_2) '
@@ -1149,7 +1149,7 @@ def run():
             briefing['article_impacts'] = impacts_payload.get('article_impacts', [])
         except Exception as impact_error:
             # Il merge successivo ha un fallback deterministico per ogni
-            # articolo: il briefing resta pubblicabile anche se Qwen è saturo.
+            # articolo: il briefing resta pubblicabile anche se i modelli non sono disponibili.
             logger.warning(f'⚠️ Article impacts LLM non disponibili: {impact_error}')
             briefing['article_impacts'] = []
 
@@ -1306,7 +1306,7 @@ def run():
         # Reserve ETF figures for the verified, deterministic sentence below.
         for chapter in chapters_it:
             sentences = re.split(r'(?<=[.!?])\s+', chapter['text'])
-            chapter['text'] = ' '.join(s for s in sentences if not re.search(r'\bETF\b', s, re.I))
+            chapter['text'] = clean_market_sentences(' '.join(s for s in sentences if not re.search(r'\bETF\b', s, re.I)), md)
         briefing['audio_narrative_it'] = chapters_it
         briefing['audio_script_it'] = "\n\n".join(c['text'] for c in chapters_it)
 

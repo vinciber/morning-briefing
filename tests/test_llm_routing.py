@@ -165,3 +165,26 @@ def test_morning_briefing_uses_news_2_only_after_groq_and_gemini_fail():
     assert primary_calls == ["groq-model"]
     assert gemini_calls == ["gemini-model"]
     assert secondary_calls == ["groq-model"]
+
+
+def test_morning_unavailable_and_timeout_use_only_approved_chain():
+    import pytest
+    from types import ModuleType
+    groq = ModuleType('groq')
+    groq.Groq = object
+    sys.modules.setdefault('groq', groq)
+    import summarizer
+    for error in (ApiError(404), ApiError(429), TimeoutError()):
+        primary_calls, gemini_calls, secondary_calls = [], [], []
+        primary = FakeClient([error], primary_calls)
+        gemini = FakeClient([TimeoutError()], gemini_calls)
+        secondary = FakeClient(['ok'], secondary_calls)
+        result = complete_with_morning_fallback(
+            [('gemini', gemini)], 'gemini-model',
+            [('news', primary), ('news-2', secondary)],
+            summarizer.MODEL_ARTICLES, FakeLogger(), purpose='test', messages=[],
+        )
+        assert result == 'ok'
+        assert primary_calls == ['openai/gpt-oss-120b']
+        assert gemini_calls == ['gemini-model']
+        assert secondary_calls == ['openai/gpt-oss-120b']
