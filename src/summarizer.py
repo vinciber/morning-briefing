@@ -18,6 +18,9 @@ import time
 
 load_dotenv()
 
+from numeric_guard import translation_quantities_match, script_market_issues
+from macro_time import future_date, policy_value, describe_indicator
+from etf_flows import verified_flow, flow_sentence
 from audio_chapters import make_it_chapters, translated_chapters
 from groq import Groq
 from llm_routing import (
@@ -92,9 +95,16 @@ def _meeting_dates(dates):
     future = [d for d in dates if d >= today]
     if not future:
         logger.warning('⚠️ Calendario riunioni 2026 esaurito — aggiornare FED/ECB_MEETINGS per il nuovo anno')
-    return (past[-1] if past else dates[0]), (future[0] if future else dates[-1])
+    return (past[-1] if past else None), (future[0] if future else None)
 
 SYSTEM_PROMPT = """
+TEMPORALITÀ OBBLIGATORIA
+- Distingui published_at (pubblicazione articolo), event_date (evento) e periodo di riferimento del dato.
+- Non dedurre la data dell'evento dalla pubblicazione. Se manca, non attribuire una data.
+- Distingui annuncio di un tasso e decorrenza. Un tasso annunciato diventa vigente solo dalla decorrenza.
+- Non chiamare imminente una data passata. Un mese di riferimento non è una data di pubblicazione.
+- Le variazioni di mercato sono rispetto alla chiusura precedente, quelle crypto su 24 ore e quelle weekly settimanali. Conserva il periodo in ogni frase numerica.
+
 Sei un analyst quantitativo senior con lo stile di Vito Lops (Il Sole 24 Ore).
 Produci un briefing mattutino JSON con quattro componenti:
 
@@ -358,7 +368,7 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci un oggetto JSON con un'unica chiave "cr
 TRANSITION OBBLIGATORIA (prima frase): "Passiamo ora al comparto degli asset digitali..."
 
 STRUTTURA (scrivi come testo narrativo continuo, non come lista):
-1. BITCOIN (80 parole): Direzione, variazione %, flussi ETF se significativi. Aggiungi una frase di contesto SOLO se un driver reale è nelle notizie fornite; altrimenti riporta solo il movimento.
+1. BITCOIN (80 parole): Direzione e variazione %. Non citare flussi ETF. Aggiungi una frase di contesto SOLO se un driver reale è nelle notizie fornite; altrimenti riporta solo il movimento.
    Cita il prezzo solo per soglie psicologiche (es. "Bitcoin si mantiene sopra gli ottantamila dollari").
    USA SOLO I VALORI FORNITI nel contesto. NON citare massimi/minimi intraday, livelli "toccati" o qualsiasi numero non presente nei dati (es. NON dire "ha toccato 59.000 dollari" se nei dati c'è solo il prezzo corrente).
 2. ALTCOINS (80 parole): Ethereum, Solana, BNB — solo se ci sono movimenti rilevanti (>2%).
@@ -423,7 +433,7 @@ LENGTH: 200-300 words (prefer brevity).
 TRANSITION: "Let's pivot to the cryptocurrency markets..."
 
 STRUCTURE:
-1. BITCOIN (80 words): Direction, % change, ETF flows only if significant. Mention price only at key thresholds.
+1. BITCOIN (80 words): Direction and % change. Do not mention ETF flows. Mention price only at key thresholds.
 2. ALTCOINS (80 words): ETH, SOL, BNB — only if notable moves (>2%).
 3. SENTIMENT (50 words): Fear & Greed value and class — add 1 interpretation sentence.
 
@@ -613,7 +623,7 @@ def _build_week_ahead(md):
     for region, cal in (('USA', md.get('macro_calendar') or {}),
                         ('EU', md.get('macro_calendar_eu') or {})):
         for key, item in cal.items():
-            nr = item.get('next_release')
+            nr = item.get('next_release') or item.get('next_meeting')
             if not nr or nr == 'N/A':
                 continue
             try:
@@ -621,7 +631,8 @@ def _build_week_ahead(md):
             except ValueError:
                 continue
             if today <= d <= today + timedelta(days=7):
-                lines.append((d, f"  {DAYS_IT[d.weekday()]} {d.strftime('%d/%m')} — {region} {item.get('label', key)}"))
+                kind = 'riunione' if not item.get('next_release') and item.get('next_meeting') else 'pubblicazione'
+                lines.append((d, f"  {DAYS_IT[d.weekday()]} {d.strftime('%d/%m')} — {region} {item.get('label', key)} ({kind})"))
     for entry in md.get('fred_week_ahead') or []:
         try:
             d = datetime.strptime(entry.get('date', ''), '%Y-%m-%d').date()
@@ -654,10 +665,12 @@ def _set_policy_rate_cards(md, *, ecb_deposit, ecb_refi, fed_rate_range,
         'label': 'Tasso BCE (Depositi)',
         'label_it': 'Tasso BCE (Depositi)',
         'label_en': 'ECB Rate (Deposit)',
-        'value': ecb_deposit,
-        'release_date': ecb_last,
+        'value': policy_value(ecb_deposit, source_dfr.get('announcement'), datetime.now(timezone.utc).date()),
+        'last_meeting_date': ecb_last,
+        'observed_on': source_dfr.get('observed_on'),
+        'announcement': source_dfr.get('announcement'),
         'status': 'released',
-        'next_release': ecb_next,
+        'next_meeting': ecb_next,
         'region': 'EU',
     }
     if source_dfr.get('previous'):
@@ -682,9 +695,10 @@ def _set_policy_rate_cards(md, *, ecb_deposit, ecb_refi, fed_rate_range,
         'label_it': 'Tasso Fed Funds',
         'label_en': 'Fed Funds Rate',
         'value': fed_rate_range,
-        'release_date': fed_last,
+        'last_meeting_date': fed_last,
+        'observed_on': source_fed.get('release_date'),
         'status': 'released',
-        'next_release': fed_next,
+        'next_meeting': fed_next,
     }
     if source_fed.get('previous'):
         macro['fed_funds']['previous'] = source_fed['previous']
@@ -734,6 +748,18 @@ def run():
         with open(MARKET_DATA_PATH, 'r', encoding='utf-8') as f:
             md = json.load(f)
 
+        # Never pass legacy or stale ETF numbers into the briefing JSON.
+        flow = verified_flow(md.get('btc_etf_data'), datetime.now(timezone.utc).date())
+        if not flow:
+            md.pop('btc_etf_data', None)
+            md['btc_etf_flow'] = {'value': 'N/A', 'change': 'N/A'}
+        else:
+            md['btc_etf_flow'] = {
+                'value': f"${flow['net_flow_usd_m']:+.1f}M",
+                'change': 'Seduta ' + flow['last_update'],
+                'session_date': flow['last_update'], 'source': flow['source'], 'unit': flow['unit'],
+            }
+
         # Tassi live da FRED (fetchati da market_fetcher). ecb_rate va letto PRIMA
         # dell'iniezione hard qui sotto, che lo sovrascrive con il deposit rate.
         source_refi = md.get('macro_calendar_eu', {}).get('ecb_rate') or {}
@@ -746,7 +772,7 @@ def run():
         if missing:
             logger.warning(f'⚠️ Tassi live FRED mancanti ({", ".join(missing)}) — fallback su '
                            f'MACRO_GROUND_TRUTH (verificato al {RATES_AS_OF})')
-            if ecb_last > RATES_AS_OF or fed_last > RATES_AS_OF:
+            if (ecb_last and ecb_last > RATES_AS_OF) or (fed_last and fed_last > RATES_AS_OF):
                 logger.warning('⚠️ Riunione BCE/FED successiva a RATES_AS_OF: i tassi fallback potrebbero essere stantii!')
         elif live_dfr != ecb_deposit or live_refi != ecb_refi or live_fed != fed_rate_range:
             logger.warning(f'⚠️ Fallback ≠ tassi live (DFR {live_dfr}, Refi {live_refi}, FED {live_fed}) '
@@ -789,14 +815,15 @@ def run():
             'hang_seng': 'HANG SENG (Hong Kong)',
             'btp_10y':   'BTP 10Y',
             'global_m2': 'Global M2 Liquidity (proxy mensile)',
-            'btc_etf_flow': 'BTC ETF Daily Net Inflow',
+
         }
         for key, label in labels.items():
             item = md.get(key, {})
             val = _format_value(item.get('value', 'N/A'))
             chg = _format_value(item.get('change', 'N/A'))
             if val and val != 'N/A':
-                lines.append(f"  {label}: {val} ({chg})")
+                period = item.get('change_period') or ('monthly proxy' if key == 'global_m2' else 'vs previous close')
+                lines.append(f"  {label}: {val} ({chg}; period: {period})")
 
         europe_futures = md.get('europe_futures') or {}
         if europe_futures.get('status') == 'available' and europe_futures.get('summary_it'):
@@ -815,52 +842,23 @@ def run():
             for ticker, pinfo in prices.items():
                 lines.append(f"  {ticker}: {pinfo.get('value', 'N/A')} ({pinfo.get('change', 'N/A')})")
 
-        # Aggiungi macro calendar al contesto
-        macro = md.get('macro_calendar', {})
-        if macro:
-            lines.append('\nDATI MACRO USA:')
-            for key, item in macro.items():
+        # Observation periods and publication dates have different meanings.
+        today = datetime.now(timezone.utc).date()
+        for region, calendar in (('USA', md.get('macro_calendar') or {}),
+                                 ('EUROZONA', md.get('macro_calendar_eu') or {})):
+            if not calendar:
+                continue
+            lines.append(f'\nDATI MACRO {region}:')
+            for key, item in calendar.items():
                 label = item.get('label', key)
-                if item.get('status') == 'released':
-                    val = _format_value(item.get('value', 'N/A'))
-                    prev = _format_value(item.get('previous', 'N/A'))
-                    date = item.get('release_date', '')
-
-                    try:
-                        release_dt = datetime.strptime(date, '%Y-%m-%d').replace(tzinfo=timezone.utc)
-                        days_ago = (datetime.now(timezone.utc) - release_dt).days
-                        if days_ago <= 14:
-                            freshness = f"rilasciato {days_ago} giorni fa ⚡ RECENTE"
-                        else:
-                            freshness = f"rilasciato il {date} ({days_ago} giorni fa — DATO STORICO/CONSOLIDATO)"
-                    except Exception:
-                        freshness = f"rilasciato {date}"
-
-                    lines.append(f"  {label}: {val} (prec. {prev}) — {freshness}")
-                elif item.get('status') == 'upcoming':
-                    next_rel = item.get('next_release', 'N/A')
-                    lines.append(f"  {label}: NON ANCORA RILASCIATO — prossima uscita {next_rel}")
-
-        # Aggiungi macro EU
-        macro_eu = md.get('macro_calendar_eu', {})
-        if macro_eu:
-            lines.append('\nDATI MACRO EUROZONA:')
-            for key, item in macro_eu.items():
-                label = item.get('label', key)
-                if item.get('status') == 'released':
-                    val  = _format_value(item.get('value', 'N/A'))
-                    prev = _format_value(item.get('previous', 'N/A'))
-                    date = item.get('release_date', '')
-                    try:
-                        release_dt = datetime.strptime(date, '%Y-%m-%d').replace(tzinfo=timezone.utc)
-                        days_ago   = (datetime.now(timezone.utc) - release_dt).days
-                        freshness  = f"rilasciato il {date} ({days_ago}gg fa — DATO STORICO/CONSOLIDATO)" \
-                                     if days_ago > 14 else f"rilasciato {days_ago}gg fa ⚡ RECENTE"
-                    except Exception:
-                        freshness = f"rilasciato {date}"
-                    lines.append(f"  {label}: {val} (prec. {prev}) — {freshness}")
-                elif item.get('status') == 'upcoming':
-                    lines.append(f"  {label}: NON RILASCIATO — prossima uscita {item.get('next_release')}")
+                value = item.get('value')
+                if item.get('status') == 'released' and value is not None:
+                    lines.append(f"  {label}: {value} (precedente {item.get('previous', 'N/A')}) — "
+                                 + describe_indicator(item, today))
+                else:
+                    upcoming = future_date(item.get('next_release'), today)
+                    if upcoming:
+                        lines.append(f'  {label}: prossima pubblicazione {upcoming}')
 
         market_context = "DATI DI MERCATO ATTUALI:\n" + "\n".join(lines) + "\n\n"
 
@@ -868,11 +866,11 @@ def run():
     today_iso = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     releases_today = []
     for key, item in (md.get('macro_calendar', {}) or {}).items():
-        if item.get('next_release') == today_iso or item.get('release_date') == today_iso:
-            releases_today.append(f"USA {item.get('label', key)}")
+        if item.get('next_release') == today_iso or item.get('next_meeting') == today_iso or item.get('release_date') == today_iso:
+            releases_today.append(f"USA {item.get('label', key)} ({'riunione' if item.get('next_meeting') == today_iso else 'pubblicazione'})")
     for key, item in (md.get('macro_calendar_eu', {}) or {}).items():
-        if item.get('next_release') == today_iso or item.get('release_date') == today_iso:
-            releases_today.append(f"EU {item.get('label', key)}")
+        if item.get('next_release') == today_iso or item.get('next_meeting') == today_iso or item.get('release_date') == today_iso:
+            releases_today.append(f"EU {item.get('label', key)} ({'riunione' if item.get('next_meeting') == today_iso else 'pubblicazione'})")
     macro_today_line = (
         f"\nMACRO OGGI ({today_iso}): {', '.join(releases_today)}\n"
         if releases_today else
@@ -881,14 +879,16 @@ def run():
 
     audio_market_context = market_context + macro_today_line
 
-    # Separa contesto Finance e Crypto per evitare ripetizioni nell'audio
+    # Macro follows crypto in market_context. Keep it in the finance context.
+    crypto = md.get('crypto') or {}
+    audio_finance_context = market_context
     if 'CRYPTO MARKET DATA:' in market_context:
-        _split = market_context.split('CRYPTO MARKET DATA:')
-        audio_finance_context = _split[0].rstrip() + macro_today_line
-        audio_crypto_context = 'CRYPTO MARKET DATA:' + _split[1]
-    else:
-        audio_finance_context = market_context + macro_today_line
-        audio_crypto_context = ''
+        before, after = market_context.split('CRYPTO MARKET DATA:', 1)
+        tail = re.search(r'\n(?:DATI MACRO|MACRO OGGI)', after)
+        audio_finance_context = before + (after[tail.start():] if tail else '')
+    audio_finance_context += macro_today_line
+    audio_crypto_context = 'CRYPTO MARKET DATA:\n' + json.dumps(crypto, ensure_ascii=False)
+    audio_crypto_context += '\nLe variazioni dei prezzi crypto sono sulle 24 ore.\n'
 
     # Carica history — solo titoli per non sprecare token
     history = {}
@@ -913,7 +913,9 @@ def run():
         {
             'id':              idx,
             'title':           a.get('title', ''),
-            'snippet':         a.get('snippet', '')[:180],  # Max 180 chars
+            'snippet':         a.get('snippet', '')[:180],
+            'published_at':    a.get('date') or None,
+            'event_date':      a.get('event_date') or None,  # Max 180 chars
             'category':        a.get('category', ''),
             'source':          a.get('source', ''),
             'relevance_score': a.get('relevance_score', 0),
@@ -1270,29 +1272,9 @@ def run():
             purpose='audio_it_finance',
         )
 
-        # Part B: Crypto (SOLO dati crypto, niente dati tradizionali)
-        # Weekend: il flusso giornaliero è fermo a venerdì → si cita il CUMULATIVO
-        # della settimana di trading conclusa e il confronto con quella precedente
-        # (week_sum_m / prev_week_sum_m / week_delta_m calcolati dallo scraper ETF).
-        etf_daily = md.get('btc_etf_flow', {}).get('value', 'N/A')
-        etf_data_raw = md.get('btc_etf_data') or {}
-        etf_flow_ctx = f"BTC ETF Daily Net Inflow: {etf_daily}\n"
-        if is_weekend:
-            try:
-                week_sum = float(etf_data_raw['week_sum_m'])
-                etf_flow_ctx = f"BTC ETF — flusso NETTO CUMULATIVO della settimana di trading conclusa: {week_sum:+,.1f}M$\n"
-                prev_week = etf_data_raw.get('prev_week_sum_m')
-                if prev_week is not None:
-                    delta = etf_data_raw.get('week_delta_m')
-                    delta = float(delta) if delta is not None else week_sum - float(prev_week)
-                    etf_flow_ctx += f"BTC ETF — settimana precedente: {float(prev_week):+,.1f}M$ (variazione: {delta:+,.1f}M$)\n"
-                etf_flow_ctx += (
-                    f"BTC ETF — ultimo flusso giornaliero (riferito a venerdì): {etf_daily}\n"
-                    "ISTRUZIONE ETF WEEKEND: il mercato degli ETF è chiuso nel weekend. Cita il flusso CUMULATIVO settimanale "
-                    "e il confronto con la settimana precedente. Se citi il dato giornaliero, specifica che si riferisce a venerdì.\n"
-                )
-            except (KeyError, TypeError, ValueError):
-                etf_flow_ctx += "NOTA: dato giornaliero riferito a venerdì (mercato ETF chiuso nel weekend), specificalo se lo citi.\n"
+        # ETF flow is appended deterministically after translation.
+        flow = verified_flow(md.get('btc_etf_data'), datetime.now(timezone.utc).date())
+        etf_flow_ctx = "Non citare flussi ETF nel testo generato.\n"
         it_crypto_user = f"DATI CRYPTO ATTUALI (USA QUESTI VALORI):\n{etf_flow_ctx}{audio_crypto_context}\nNOTIZIE CRYPTO:\n" + \
                         "\n".join(f"- {a['title']}" for a in news_it if a.get('category') == 'crypto')
         it_crypto = get_audio_part(
@@ -1321,6 +1303,10 @@ def run():
 
         chapters_it = make_it_chapters(it_finance, it_crypto, it_close,
                                        saturday=is_saturday, sunday=is_sunday)
+        # Reserve ETF figures for the verified, deterministic sentence below.
+        for chapter in chapters_it:
+            sentences = re.split(r'(?<=[.!?])\s+', chapter['text'])
+            chapter['text'] = ' '.join(s for s in sentences if not re.search(r'\bETF\b', s, re.I))
         briefing['audio_narrative_it'] = chapters_it
         briefing['audio_script_it'] = "\n\n".join(c['text'] for c in chapters_it)
 
@@ -1328,7 +1314,7 @@ def run():
         logger.info('🎙️ Generazione Audio EN (traduzione da IT)...')
 
         translate_prompt = """You are a professional financial radio translator. Translate the JSON array of Italian podcast chapters to English.
-Preserve the exact array structure. For each object in the array, keep the 'id' identical, translate the 'title' and the 'text' to English preserving:
+Preserve the exact array structure. Preserve each numerical period (previous close, 24 hours, week, reference month, release or effective date). For each object in the array, keep the 'id' identical, translate the 'title' and the 'text' to English preserving:
 - All numbers, percentages, and tickers exactly as in the source
 - Same narrative tone (concise, directional)
 
@@ -1336,7 +1322,7 @@ NUMBER FORMATTING FOR EN TTS (critical):
 - Convert Italian decimal commas to EN dots ("4,32%" → "4.32%", "85,49 dollari" → "$85.49").
 - Use numeric form (e.g. "$4,703", "+0.41%"). Commas OK for thousands.
 - NEVER spell numbers in words unless it's a clean round threshold (e.g. "above eighty thousand dollars").
-- 0% / 0.00% → "essentially flat".
+- Preserve zero percentages explicitly.
 - Opening must be "Good morning, welcome to the Price Alert Morning Briefing."
 - Keep the transition "Let's pivot to the cryptocurrency markets..." where the Italian has "Passiamo ora al comparto degli asset digitali..."
 - Dates must use the month name, never slash notation: "September 16", not "16/09".
@@ -1353,8 +1339,22 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
             enforce_key='audio_chapters_en'
         )
         chapters_en, english_text = translated_chapters(en_full, chapters_it)
-        if not english_text:
-            raise ValueError('English audio translation is empty')
+        if not chapters_en or not english_text:
+            raise ValueError('English audio chapters are incomplete')
+        for original, translated in zip(chapters_it, chapters_en):
+            if not translation_quantities_match(original['text'], translated['text']):
+                raise ValueError('Translated financial quantities differ in chapter ' + original['id'])
+        for chapter in chapters_it + chapters_en:
+            issues = script_market_issues(chapter['text'], md)
+            if issues:
+                raise ValueError('Narration market period mismatch: ' + ', '.join(issues))
+        if flow:
+            for chapters, lang in ((chapters_it, 'it'), (chapters_en, 'en')):
+                for chapter in chapters:
+                    if chapter['id'] == 'crypto':
+                        chapter['text'] += ' ' + flow_sentence(flow, lang, datetime.now(timezone.utc).date())
+            briefing['audio_script_it'] = '\n\n'.join(c['text'] for c in chapters_it)
+            english_text = '\n\n'.join(c['text'] for c in chapters_en)
         briefing['audio_narrative_en'] = chapters_en
         briefing['audio_script_en'] = english_text
 

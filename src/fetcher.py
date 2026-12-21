@@ -158,7 +158,7 @@ def is_similar(title_a: str, title_b: str, threshold: float = 0.75) -> bool:
 
 def parse_date(entry) -> str:
     """Estrae data ISO8601 da un feed entry."""
-    for field in ('published_parsed', 'updated_parsed'):
+    for field in ('published_parsed',):
         tp = getattr(entry, field, None)
         if tp:
             try:
@@ -166,7 +166,7 @@ def parse_date(entry) -> str:
                 return dt.isoformat()
             except Exception:
                 pass
-    return datetime.now(timezone.utc).isoformat()
+    return ''
 
 
 # ---------------------------------------------------------------------------
@@ -205,7 +205,8 @@ def _fetch_pimco(source: dict, tier: int = 2) -> list[dict]:
                     'tier': tier,
                     'category': 'finanza',
                     'snippet': '',
-                    'date': datetime.now(timezone.utc).isoformat(),
+                    'date': '',
+                'fetched_at': datetime.now(timezone.utc).isoformat(),
                     'relevance_score': round(score, 3),
                 })
         
@@ -228,7 +229,8 @@ def _fetch_pimco(source: dict, tier: int = 2) -> list[dict]:
                         'tier': 3,
                         'category': 'finanza',
                         'snippet': '',
-                        'date': datetime.now(timezone.utc).isoformat(),
+                        'date': '',
+                        'fetched_at': datetime.now(timezone.utc).isoformat(),
                         'relevance_score': round(score, 3),
                     })
                     seen.add(text)
@@ -413,7 +415,8 @@ def fetch_webfetch_source(source: dict, tier: int = 3) -> list[dict]:
                 'tier': tier,
                 'category': normalize_category(source.get('category', 'mercati')), # Normalize here (Problem 2)
                 'snippet': '',
-                'date': datetime.now(timezone.utc).isoformat(),
+                'date': '',
+                'fetched_at': datetime.now(timezone.utc).isoformat(),
                 'relevance_score': round(score, 3),
             })
 

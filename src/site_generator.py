@@ -99,6 +99,9 @@ def build_market_strip(market_data, lang='it'):
             # Per gli altri è nel change (es. $+0.5\%$)
             positive = (isinstance(chg, str) and '+' in chg) or (key == 'btc_etf_flow' and isinstance(val, str) and '+' in val)
             negative = (isinstance(chg, str) and '-' in chg) or (key == 'btc_etf_flow' and isinstance(val, str) and '-' in val)
+            if key == 'btc_etf_flow':
+                positive = isinstance(val, str) and '+' in val
+                negative = isinstance(val, str) and '-' in val
             if isinstance(item, dict) and 'positive' in item:
                 positive, negative = item['positive'], item.get('negative', False)
 

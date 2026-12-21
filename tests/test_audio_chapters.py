@@ -104,3 +104,15 @@ def test_failed_export_never_persists_fresh_manifest(tts, monkeypatch):
     result = json.loads(tts.INPUT_PATH.read_text())
     assert 'audio_manifest_it' not in result and 'audio_manifest_en' not in result
     assert result['audio_narrative_it'][0]['text'] == 'BTC +2%'
+
+def test_actual_text_before_synthesis(tts):
+    for lang, source, expected in (
+        ('it', 'ETF −13,2 milioni, −0,05% BCE CPI $+12.6M', ('meno 13 virgola 2', 'percento', 'Banca centrale europea')),
+        ('en', 'ETF −13.2 million, −0.05% ECB CPI $+12.6M', ('minus 13 point 2', 'percent', 'European Central Bank')),
+    ):
+        tts.PiperVoice.texts.clear()
+        tts.assemble_audio(tts.PiperVoice(), [{'id': 'crypto', 'title': '', 'text': source}], lang)
+        spoken = tts.PiperVoice.texts[0]
+        assert all(part in spoken for part in expected)
+        from voice_text import voice_issues
+        assert not voice_issues(spoken, lang)

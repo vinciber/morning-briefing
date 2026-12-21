@@ -3,6 +3,7 @@ import json, logging, os, requests
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from macro_time import reference_period
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -532,31 +533,20 @@ def get_crypto_data():
     }
 
 def get_etf_flow():
-    """Carica gli inflow degli ETF BTC. Prova file locale, poi URL pubblico."""
-    try:
-        data = None
-        # Prova percorso locale (prioritario per Vercel/Repo)
-        if ETF_STATUS_PATH.exists():
-            with open(ETF_STATUS_PATH, 'r') as f:
-                data = json.load(f)
-                logger.info(f"✅ ETF Data loaded from file: {ETF_STATUS_PATH}")
-        else:
-            # Fallback URL per ambienti GitHub Actions / Production
-            url = "https://www.pricealertapp.app/data/etf_status.json"
-            resp = requests.get(url, timeout=10)
-            if resp.status_code == 200:
-                data = resp.json()
-                logger.info(f"✅ ETF Data loaded from fallback URL")
-        
-        if not data:
-            logger.warning(f"⚠️ ETF Data not found. Checked file: {ETF_STATUS_PATH} and fallback URL. (data={data})")
-            return None
-            
-        logger.info(f"📊 ETF Data details: update={data.get('last_update','N/A')}, flow={data.get('net_flow_usd_m','N/A')}M$, scraped={data.get('scraped_at','N/A')}")
-        return data
-    except Exception as e:
-        logger.error(f'ETF Flow: {e}')
-        return None
+    """Fetch the source total; legacy JSON cannot establish column provenance."""
+    from etf_flows import FARSIDE_URL, BITBO_URL, latest_total
+    for source in (FARSIDE_URL, BITBO_URL):
+        try:
+            response = requests.get(source, timeout=15)
+            response.raise_for_status()
+            result = latest_total(response.text, datetime.now(timezone.utc), source)
+            if result:
+                return result
+            logger.warning('ETF total incomplete or stale from %s', source)
+        except (requests.RequestException, ValueError) as error:
+            logger.warning('ETF source %s unavailable: %s', source, type(error).__name__)
+    return None
+
 
 def get_macro_calendar() -> dict:
     """
@@ -593,7 +583,7 @@ def get_macro_calendar() -> dict:
         for d in dates:
             if d >= today:
                 return d
-        return dates[-1] if dates else 'N/A'
+        return None
 
     NEXT_RELEASE = {k: _next_release_for(k) for k in RELEASE_SCHEDULE}
 
@@ -655,8 +645,8 @@ def get_macro_calendar() -> dict:
                        'label':        label_it,
                        'label_it':     label_it,
                        'label_en':     label_en,
-                       'value':        val_fmt,
-                       'previous':     prev_fmt,
+                       'value':        None,
+                       'previous':     'N/A',
                        'status':       'upcoming',
                        'next_release': NEXT_RELEASE.get(key, 'N/A'),
                    }
@@ -729,7 +719,7 @@ def get_macro_calendar() -> dict:
                 'label_en':     label_en,
                 'value':        val_fmt,
                 'previous':     prev_fmt,
-                'release_date': date_str,
+                'reference_period': reference_period(date_str, 'quarter' if key == 'gdp' else 'month'),
                 'status':       'released',
                 'next_release': NEXT_RELEASE.get(key, 'N/A'),
             }
@@ -803,7 +793,7 @@ def get_macro_calendar_eu() -> dict:
         for d in dates:
             if d >= today:
                 return d
-        return dates[-1] if dates else 'N/A'
+        return None
 
     NEXT_RELEASE_EU = {k: _next_eu_release(k) for k in RELEASE_SCHEDULE_EU}
 
@@ -831,7 +821,7 @@ def get_macro_calendar_eu() -> dict:
                 'label_en':     'GDP QoQ Eurozone',
                 'value':        f'{val:.1f}%',
                 'previous':     f'{prev:.1f}%' if prev is not None else 'N/A',
-                'release_date': date_str,
+                'reference_period': date_str,
                 'status':       'released',
                 'next_release': NEXT_RELEASE_EU.get('gdp_eu', 'N/A'),
                 'region':       'EU',
@@ -857,7 +847,7 @@ def get_macro_calendar_eu() -> dict:
                 'label_en':     'CPI YoY Eurozone',
                 'value':        f'{val:.1f}%',
                 'previous':     f'{prev:.1f}%' if prev is not None else 'N/A',
-                'release_date': date_str,
+                'reference_period': date_str,
                 'status':       'released',
                 'next_release': NEXT_RELEASE_EU.get('cpi_eu', 'N/A'),
                 'region':       'EU',
@@ -881,7 +871,7 @@ def get_macro_calendar_eu() -> dict:
                 'label_en':     'Unemployment EU',
                 'value':        f'{val:.1f}%',
                 'previous':     f'{prev:.1f}%' if prev is not None else 'N/A',
-                'release_date': date_str,
+                'reference_period': date_str,
                 'status':       'released',
                 'next_release': NEXT_RELEASE_EU.get('unemployment_eu', 'N/A'),
                 'region':       'EU',
@@ -909,7 +899,7 @@ def get_macro_calendar_eu() -> dict:
                     'label_it': 'Tasso BCE (Refi)',
                     'label_en': 'ECB Rate (Refi)',
                     'value': f'{val_bce:.2f}%',
-                    'release_date': date_bce,
+                    'observed_on': date_bce,
                     'status': 'released',
                     'next_release': NEXT_RELEASE_EU.get('ecb_rate', 'N/A'),
                     'region': 'EU',
@@ -939,6 +929,7 @@ def get_macro_calendar_eu() -> dict:
                     'label_it': 'Tasso Depositi BCE',
                     'label_en': 'ECB Deposit Rate',
                     'value': f'{val_dep:.2f}%',
+                    'observed_on': clean_obs[0].get('date'),
                     'status': 'released',
                     'region': 'EU'
                 }
@@ -1065,7 +1056,7 @@ def run():
     etf_data = get_etf_flow()
     if etf_data:
         val = etf_data.get('net_flow_usd_m', 0)
-        results['btc_etf_flow'] = {'value': f'${val:+.1f}M', 'change': etf_data.get('trend_indicator', '➡️')}
+        results['btc_etf_flow'] = {'value': f'${val:+.1f}M', 'change': 'Seduta ' + etf_data['last_update'], 'session_date': etf_data['last_update'], 'source': etf_data['source'], 'unit': etf_data['unit']}
         results['btc_etf_data'] = etf_data # Per uso esteso nel template site
     else:
         results['btc_etf_flow'] = {'value': 'N/A', 'change': 'N/A'}
@@ -1074,8 +1065,14 @@ def run():
     # Crypto data
     logger.info('₿ Fetching crypto data...')
     results['crypto'] = get_crypto_data()
+    for item in results['crypto'].get('prices', {}).values():
+        item['change_period'] = '24h'
     logger.info(f'Crypto: BTC {results["crypto"]["prices"].get("BTC", {}).get("value", "N/A")}, '
                 f'F&G: {results["crypto"]["fear_greed"]["value"]}')
+
+    for key in ('eur_usd', 'dxy', 'sp500', 'nasdaq', 'dow', 'vix', 'tlt', 'us_10y', 'gold', 'btcusd', 'oil_brent', 'stoxx_600', 'ftse_mib', 'nikkei', 'shanghai', 'hang_seng', 'btp_10y'):
+        if key in results:
+            results[key]['change_period'] = 'vs_previous_close'
 
     # Performance settimanale — solo la domenica, alimenta il recap settimanale
     if datetime.now(timezone.utc).weekday() == 6:
@@ -1083,7 +1080,7 @@ def run():
         weekly = {}
         for key, sym in WEEKLY_SYMBOLS.items():
             w_val, w_chg = get_yahoo_weekly(sym)
-            weekly[key] = {'value': _format_market_value(w_val), 'change': w_chg}
+            weekly[key] = {'value': _format_market_value(w_val), 'change': w_chg, 'change_period': 'weekly'}
             logger.info(f'  Weekly {key}: {w_val} ({w_chg})')
         results['weekly'] = weekly
 

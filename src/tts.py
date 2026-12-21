@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json, logging, yaml, wave, io, os, re, hashlib
+from voice_text import prepare_voice_text, voice_issues
 from audio_chapters import sanitize_audio_text, validate_narrative
 from datetime import datetime, timezone
 from pathlib import Path
@@ -353,11 +354,15 @@ def briefing_to_text(briefing, lang='it'):
     """Recupera lo script audio pre-generato dall'AI."""
     text = briefing.get(f'audio_script_{lang}', '')
     text = sanitize_audio_text(text, lang)
+    text = prepare_voice_text(text, lang)
     if lang == 'it':
         text = text.replace('$/oz', '/oz')  # Prevents "$45/oz" from breaking IT regex
         text = normalize_for_tts(text)
     elif lang == 'en':
         text = normalize_for_tts_en(text)
+    issues = voice_issues(text, lang)
+    if issues:
+        raise ValueError('Unsafe speech notation: ' + ', '.join(issues))
     return text
 
 
