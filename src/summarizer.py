@@ -883,6 +883,8 @@ def run():
             chg = _format_value(item.get('change', 'N/A'))
             if val and val != 'N/A':
                 period = item.get('change_period') or ('monthly proxy' if key == 'global_m2' else 'vs previous close')
+                if item.get('session_date'):
+                    period += f", session: {item['session_date']}"
                 lines.append(f"  {label}: {val} ({chg}; period: {period})")
 
         europe_futures = md.get('europe_futures') or {}
@@ -1073,6 +1075,7 @@ def run():
         weekend_note_it = (
             "\n\n⚠️ OGGI È SABATO — MERCATI TRADIZIONALI CHIUSI PER IL WEEKEND:\n"
             "- Riporta ESCLUSIVAMENTE i dati di CHIUSURA DI VENERDÌ ('nella seduta di venerdì'). MAI 'ieri', MAI proiezioni di apertura per oggi.\n"
+            "- Se il campo 'session' di un dato NON è un venerdì (festività), nomina quel giorno e non venerdì.\n"
             "- Analizza le notizie fornite e le loro PROBABILI RIPERCUSSIONI SULL'APERTURA DI LUNEDÌ (usa il condizionale, mai certezze).\n"
             "- Il sentiment e il market_impact_summary devono riflettere la chiusura di venerdì + le implicazioni delle news per lunedì.\n"
             "- La parte crypto resta invariata: è un mercato aperto 24 ore su 24.\n"

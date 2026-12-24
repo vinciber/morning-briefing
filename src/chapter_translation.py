@@ -3,7 +3,8 @@ import json
 
 from audio_chapters import TITLES, validate_narrative
 from claim_guard import claim_parity, drop_claim_sentences
-from numeric_guard import script_market_issues, translation_quantities_match
+from numeric_guard import PERCENT, _assets, script_market_issues, translation_quantities_match
+from text_normalize import normalize_text, split_sentences
 
 MAX_CHAPTER_RETRIES = 3
 
@@ -46,30 +47,45 @@ def check_chapter(source, items, market):
     return dict(valid[0], title=TITLES[source['id']][1]), None
 
 
-def _without_claims(source, items, market):
-    """Last resort: drop rate statements from both languages, keep the rest.
+# A chapter of figures only can be dropped: it is rebuilt from the feed afterwards.
+MARKET_CHAPTERS = ('finance', 'chiusure', 'wall_street', 'europa', 'asia', 'occidente', 'crypto')
+RECOVERABLE = ('claims', 'market_period', 'quantities')
 
-    Return 'drop' when nothing but those statements was there.
+
+def _drop_market_sentences(text):
+    return ' '.join(s for s in split_sentences(text)
+                    if not (PERCENT.search(s) and _assets(normalize_text(s))))
+
+
+def _last_resort(source, items, problem, market):
+    """Drop the offending statements from both languages and keep the rest.
+
+    Return the translated chapter, 'drop' to leave the chapter out, or None.
     """
     matches = [c for c in items or [] if c.get('id') == source['id']]
     if len(matches) != 1 or not isinstance(matches[0].get('text'), str):
         return None
-    italian = drop_claim_sentences(source['text'])
-    english = drop_claim_sentences(matches[0]['text'])
-    if not italian:
-        return 'drop'
-    if not english:
-        return None
-    result, _ = check_chapter(dict(source, text=italian), [dict(matches[0], text=english)], market)
-    if result:
-        source['text'] = italian
-    return result
+    italian, english = source['text'], matches[0]['text']
+    tried = set()
+    while problem in RECOVERABLE:
+        drop = drop_claim_sentences if problem == 'claims' else _drop_market_sentences
+        if drop in tried:
+            break
+        tried.add(drop)
+        italian, english = drop(italian), drop(english)
+        if not italian or not english:
+            return 'drop'
+        result, problem = check_chapter(dict(source, text=italian), [dict(matches[0], text=english)], market)
+        if result:
+            source['text'] = italian
+            return result
+    return 'drop' if source['id'] in MARKET_CHAPTERS and problem != 'claims' else None
 
 
 def translate_chapters(call, source, market, logger=None):
     """`call(chapters)` returns the parsed model JSON. Fail closed if incomplete.
 
-    A source chapter may be shortened in place (see `_without_claims`).
+    A source chapter may be shortened in place (see `_last_resort`).
     """
     def attempt(chapters):
         try:
@@ -87,7 +103,7 @@ def translate_chapters(call, source, market, logger=None):
         if items is None:
             return None, 'unreadable'
         result, problem = check_chapter(chapter, items, market)
-        if problem == 'claims':
+        if problem in RECOVERABLE:
             candidates[chapter['id']] = items
         return result, problem
 
@@ -116,8 +132,8 @@ def translate_chapters(call, source, market, logger=None):
             else:
                 problems[chapter['id']] = problem
     for chapter in list(source):
-        if problems.get(chapter['id']) == 'claims':
-            result = _without_claims(chapter, candidates.get(chapter['id']), market)
+        if problems.get(chapter['id']) in RECOVERABLE:
+            result = _last_resort(chapter, candidates.get(chapter['id']), problems[chapter['id']], market)
             if result == 'drop':
                 source.remove(chapter)
                 del problems[chapter['id']]

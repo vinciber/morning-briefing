@@ -221,3 +221,70 @@ def test_an_unavailable_calendar_is_never_reported_as_empty():
     import summarizer
     for sentence in ('Non ci sono release di primo piano in agenda.', 'There are no major releases this week.'):
         assert summarizer.drop_no_release_sentences(sentence) == ''
+
+
+def session(change, day):
+    return {'change': change, 'change_period': 'vs_previous_close', 'session_date': day}
+
+
+SATURDAY = {'sp500': session('+1.52%', '2026-12-18'), 'nasdaq': session('-0.40%', '2026-12-18'),
+            'crypto': {'prices': {'BTC': {'change': '-2.53%', 'change_period': '24h'}}}}
+
+
+@pytest.mark.parametrize('english', [
+    "In Friday\u2019s session, the S&P 500 closed up 1.5%.",
+    'The S&P 500 closed Friday up 1.5%.',
+    'In the session on Friday, the S&P 500 rose 1.5%.',
+    "At Friday's close the S&P 500 was up 1.5%.",
+])
+def test_a_saturday_translation_naming_friday_is_accepted(english):
+    source = [chapter('chiusure', "Nella seduta di venerdì, l'S&P 500 ha chiuso in rialzo dell'1,5%.")]
+    result = translate_chapters(lambda _: {'audio_chapters_en': [chapter('chiusure', english)]}, source, SATURDAY)
+    assert result[0]['text'] == english
+
+
+def test_an_unforeseen_english_period_drops_the_figure_and_the_feed_rebuilds_it():
+    source = [chapter('chiusure', "Le borse hanno chiuso la settimana. "
+                                  "Nella seduta di venerdì, l'S&P 500 ha chiuso in rialzo dell'1,5%."),
+              chapter('crypto', 'Il Bitcoin scende del 2,5% nelle 24 ore.')]
+    wrong = {'audio_chapters_en': [chapter('chiusure', 'Markets closed the week. S&P 500 up 1.5% on the prior close.'),
+                                   chapter('crypto', 'Bitcoin fell 2.5% over the last day.')]}
+    english = translate_chapters(lambda _: wrong, source, SATURDAY)
+    assert [c['text'] for c in english] == ['Markets closed the week.']
+    assert [c['id'] for c in source] == ['chiusure']
+    it, en, missing = complete_chapters(source, english, SATURDAY, saturday=True)
+    assert not missing
+    assert [c['id'] for c in it] == [c['id'] for c in en] == ['chiusure', 'crypto']
+    assert 'seduta del 18 dicembre' in it[0]['text'] and 'December 18 session' in en[0]['text']
+
+
+def test_a_sunday_edition_uses_the_weekly_figures():
+    weekly = {'weekly': {k: {'change': '+1.20%', 'change_period': 'weekly'} for k in ('sp500', 'ftse_mib', 'nikkei')},
+              'crypto': SATURDAY['crypto']}
+    it, en, missing = complete_chapters([], [], weekly, sunday=True)
+    assert not missing and [c['id'] for c in it] == ['wall_street', 'europa', 'asia', 'crypto']
+    assert 'nella settimana' in it[0]['text'] and 'over the week' in en[0]['text']
+
+
+def test_friday_is_refused_when_the_last_session_was_thursday():
+    feed = {'sp500': session('+0.82%', '2026-12-24')}
+    assert script_market_issues("Nella seduta di venerdì l'S&P 500 ha chiuso in rialzo dello 0,8%.", feed)
+    assert script_market_issues('The S&P 500 closed Friday up 0.8%.', feed)
+    assert not script_market_issues("Nella seduta di giovedì l'S&P 500 ha chiuso in rialzo dello 0,8%.", feed)
+
+
+@pytest.mark.parametrize('sentence', [
+    'Nasdaq up 0.8% on monetary easing, versus the previous close.',
+    'Nasdaq up 0.8% on increased tensions, versus the previous close.',
+    'Il Nasdaq è in rialzo dello 0,8% rispetto alla chiusura precedente e dipende dal Dipartimento.',
+])
+def test_a_cause_is_not_read_as_the_direction(sentence):
+    assert not script_market_issues(sentence, {'nasdaq': session('+0.82%', '2026-12-23')})
+
+
+@pytest.mark.parametrize('source,invented', [
+    ('Piazza Affari chiude in rialzo, la Fed taglia i tassi.', 'La Fed ha alzato i tassi.'),
+    ('Treasury yields lower after Fed holds rates.', 'La Fed ha tagliato i tassi.'),
+])
+def test_a_source_with_two_directions_proves_neither(source, invented):
+    assert not clean_claims(invented, evidence([source]))

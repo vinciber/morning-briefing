@@ -95,7 +95,11 @@ def evidence(source_texts, market=None, today=None):
     supported = official_claims(market or {}, today)
     for text in source_texts:
         for sentence in split_sentences(text):
-            supported |= claims(sentence)
+            found = claims(sentence)
+            # "Borsa in rialzo, la Fed taglia": two directions prove neither.
+            for bank in {b for b, _, _ in found}:
+                if len({d for b, d, _ in found if b == bank}) == 1:
+                    supported |= {claim for claim in found if claim[0] == bank}
     return supported
 
 

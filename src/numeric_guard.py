@@ -2,6 +2,7 @@
 from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 import re
+from datetime import date
 
 from text_normalize import normalize_text, split_sentences
 
@@ -37,12 +38,21 @@ ASSETS = {
     'stoxx_600': ('STOXX 600',), 'ftse_mib': ('FTSE MIB',),
     'nikkei': ('Nikkei',), 'shanghai': ('Shanghai',), 'hang_seng': ('Hang Seng',),
 }
+WEEKDAYS = (('lunedì', 'monday'), ('martedì', 'tuesday'), ('mercoledì', 'wednesday'),
+            ('giovedì', 'thursday'), ('venerdì', 'friday'))
+_DAY_IT = r'(?:luned|marted|mercoled|gioved|venerd)\w'
+_DAY_EN = r'(?:mon|tues|wednes|thurs|fri)day'
+# "seduta di venerdì" and its usual English renderings.
+NAMED_SESSION = (r'\b(?:seduta|chiusura) di ' + _DAY_IT + r'(?!\w)|'
+                 r'\b' + _DAY_EN + r'(?:[\'’]s)? (?:session|close|trading)\b|'
+                 r'\b(?:session|close|trading) (?:on|of) ' + _DAY_EN + r'\b|'
+                 r'\b(?:closed|ended|finished) (?:on )?' + _DAY_EN + r'\b')
 PERIOD_WORDS = {
     '24h': r'\b(?:24\s*(?:ore|hours|h)|ventiquattro ore)\b',
     'weekly': r'\b(?:settiman\w*|settimana|weekly|week)\b',
     'vs_previous_close': r'\b(?:seduta precedente|chiusura precedente|chiusura passata|ultima seduta|'
-                         r'seduta di (?:luned\w|marted\w|mercoled\w|gioved\w|venerd\w)|previous close|previous session|'
-                         r'last close|last session|daily|giornalier\w*)(?!\w)',
+                         r'previous close|previous session|'
+                         r'last close|last session|daily|giornalier\w*)(?!\w)|' + NAMED_SESSION,
 }
 
 
@@ -55,12 +65,12 @@ PERIOD_PHRASES = {
 FLAT_WORDS = r'\b(?:stabile|invariat\w+|steady|flat|unchanged)\b'
 DIRECTION_UP = (r'\b(?:sale|salgono|salito|salita|rialzo|cresce|crescita|cresciut\w|aumenta|aumento|'
                 r'guadagna\w*|guadagno|avanza\w*|up|rose|rises?|rising|gains?|gained|gaining|higher|'
-                r'climb\w*|advanc\w+|rall(?:y|ies|ied)|increas\w+|surg\w+|jump\w*|soar\w*|balz\w+|recupera\w*)\b')
+                r'climb\w*|advanc\w+|rall(?:y|ies|ied)|increase[sd]?|surge[sd]?|jump\w*|soar\w*|balz\w+|recupera\w*)\b')
 DIRECTION_DOWN = (r'\b(?:scende|scendono|sceso|scesa|calo|cala|calano|calato|calata|ribasso|diminu\w+|'
                   r'perde|perdono|perso|persa|perdita|cede|cedono|ceduto|arretra\w*|flessione|scivola\w*|'
                   r'down|fell|falls?|falling|loss|losses|lost|lose[sd]?|lower|declin\w+|drop\w*|slip\w*|'
                   r'shed\w*|slid\w*|retreat\w*|sank|sinks?|tumbl\w+|discesa|flett\w+|flett[eo]|crolla\w*|crollo|'
-                  r'decreas\w+|dipp?\w*|eas(?:e[sd]?|ing)|slump\w*|plung\w+)\b')
+                  r'decrease[sd]?|dips?|dipped|dipping|eased|eases|slump\w*|plung\w+)\b')
 # A verb in another clause ("... as the dollar slips") is about something else.
 CLAUSES = r'[,;:]\s+|\s+(?:mentre|while|whereas|as|but|ma)\s+'
 
@@ -77,6 +87,17 @@ def _rounded(feed, narrated):
     """
     places = max(1, -narrated.as_tuple().exponent)
     return feed.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+
+
+def _named_day_mismatch(sentence, item):
+    """A weekday named for the session must be the one the feed reports."""
+    named = re.search(NAMED_SESSION, sentence, re.I)
+    try:
+        session = date.fromisoformat(str(item.get('session_date'))).weekday()
+    except ValueError:
+        return False
+    return bool(named) and not any(
+        word in named[0].lower() for word in (WEEKDAYS[session] if session < 5 else ()))
 
 
 def _market_sentence_issue(sentence, market, strict=False):
@@ -102,6 +123,8 @@ def _market_sentence_issue(sentence, market, strict=False):
     change = PERCENT.search(str(item.get('change', '')))
     if not change or item.get('change_period') != period:
         return key + ': missing feed period'
+    if period == 'vs_previous_close' and _named_day_mismatch(sentence, item):
+        return key + ': session day'
     number = _decimal(percentages[0][1])
     clause = next((c for c in re.split(CLAUSES, sentence) if PERCENT.search(c)), sentence)
     if not (re.search(DIRECTION_UP, clause, re.I) or re.search(DIRECTION_DOWN, clause, re.I)):
