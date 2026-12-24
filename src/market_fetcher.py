@@ -533,19 +533,18 @@ def get_crypto_data():
     }
 
 def get_etf_flow():
-    """Fetch the source total; legacy JSON cannot establish column provenance."""
-    from etf_flows import FARSIDE_URL, BITBO_URL, latest_total
-    for source in (FARSIDE_URL, BITBO_URL):
-        try:
-            response = requests.get(source, timeout=15)
-            response.raise_for_status()
-            result = latest_total(response.text, datetime.now(timezone.utc), source)
-            if result:
-                return result
-            logger.warning('ETF total incomplete or stale from %s', source)
-        except (requests.RequestException, ValueError) as error:
-            logger.warning('ETF source %s unavailable: %s', source, type(error).__name__)
-    return None
+    """Fetch the source total; returns an explicit unverified state otherwise."""
+    from etf_flows import fetch_flow
+
+    def fetch(url):
+        response = requests.get(url, timeout=15)
+        response.raise_for_status()
+        return response.text
+
+    result = fetch_flow(fetch, datetime.now(timezone.utc))
+    for failure in result['fallbacks']:
+        logger.warning('ETF source %s not used: %s', failure['source'], failure['reason'])
+    return result
 
 
 def get_macro_calendar() -> dict:
@@ -571,9 +570,9 @@ def get_macro_calendar() -> dict:
                         '2026-07-02', '2026-08-07', '2026-09-04', '2026-10-02', '2026-11-06', '2026-12-04'],
         'pce_core':    ['2026-01-30', '2026-02-27', '2026-03-28', '2026-04-30', '2026-05-29', '2026-06-26',
                         '2026-07-31', '2026-08-28', '2026-09-25', '2026-10-30', '2026-11-25', '2026-12-23'],
-        'fed_funds':   ['2026-01-28', '2026-03-18', '2026-05-07', '2026-06-17', '2026-07-29', '2026-09-16',
-                        '2026-11-04', '2026-12-16'],
-        'gdp':         ['2026-01-29', '2026-04-29', '2026-07-29', '2026-10-29'],
+        'fed_funds':   ['2026-01-28', '2026-03-18', '2026-04-29', '2026-06-17', '2026-07-29', '2026-09-16',
+                        '2026-10-28', '2026-12-09', '2027-01-27', '2027-03-17'],
+        'gdp':         ['2026-01-29', '2026-04-29', '2026-07-29', '2026-10-29', '2026-12-23'],
     }
 
     def _next_release_for(key):
@@ -595,11 +594,13 @@ def get_macro_calendar() -> dict:
         'unemployment':('UNRATE',         'Unemployment Rate USA', 1, '%', 'Tasso Disoccupazione USA'),
         'pce_core':    ('PCEPILFE',       'PCE Core YoY',         1, '%', 'PCE Core YoY'),
         'fed_funds':   ('FEDFUNDS',       'Fed Funds Rate',        2, '%', 'Tasso Fed Funds'),
-        'gdp':         ('A191RL1Q225SBEA','GDP QoQ USA',           1, '%', 'PIL QoQ USA'),
+        'gdp':         ('A191RL1Q225SBEA','GDP QoQ USA annualized', 1, '%', 'PIL QoQ USA annualizzato'),
     }
 
     BASE = 'https://api.stlouisfed.org/fred/series/observations'
+    # Quarterly observations are dated at the start of the quarter.
     cutoff = datetime.now(timezone.utc) - timedelta(days=120)
+    quarterly_cutoff = datetime.now(timezone.utc) - timedelta(days=230)
     result = {}
 
     for key, (series_id, label_en, decimals, unit, label_it) in SERIES.items():
@@ -626,7 +627,7 @@ def get_macro_calendar() -> dict:
             # Controlla se il dato è recente (released) o vecchio (upcoming)
             try:
                 obs_dt = datetime.strptime(date_str, '%Y-%m-%d').replace(tzinfo=timezone.utc)
-                is_recent = obs_dt >= cutoff
+                is_recent = obs_dt >= (quarterly_cutoff if key == 'gdp' else cutoff)
             except Exception:
                 is_recent = False
 
@@ -779,7 +780,7 @@ def get_macro_calendar_eu() -> dict:
     
     RELEASE_SCHEDULE_EU = {
         'ecb_rate':        ['2026-01-30', '2026-03-06', '2026-04-02', '2026-04-30', '2026-06-05', '2026-07-17',
-                            '2026-09-10', '2026-10-29', '2026-12-10'],
+                            '2026-09-10', '2026-10-29', '2026-12-17', '2027-02-04', '2027-03-18'],
         'cpi_eu':          ['2026-01-07', '2026-02-03', '2026-03-03', '2026-04-02', '2026-04-30', '2026-06-03',
                             '2026-07-01', '2026-07-31', '2026-09-01', '2026-10-01', '2026-10-30', '2026-12-01'],
         'gdp_eu':          ['2026-01-30', '2026-04-30', '2026-07-31', '2026-10-30'],
@@ -831,7 +832,7 @@ def get_macro_calendar_eu() -> dict:
             logger.warning(f'⚠️ EU PIL QoQ: Dato datato ({date_str})')
 
     # 2. Indicatore Inflazione CPI (Eurostat)
-    cpi_url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?geo=EA20&coicop=CP00&lastTimePeriod=2"
+    cpi_url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=EA&coicop18=TOTAL&unit=RCH_A&lastTimePeriod=2"
     val, prev, date_str = fetch_eurostat_indicator(cpi_url)
     if val is not None:
         is_recent = False
@@ -855,20 +856,21 @@ def get_macro_calendar_eu() -> dict:
             logger.info(f'✅ EU CPI YoY: {val:.1f}% ({date_str})')
 
     # 3. Indicatore Disoccupazione (Eurostat)
-    unemp_url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?geo=EA20&unit=PC_ACT&s_adj=SA&age=TOTAL&sex=T&lastTimePeriod=2"
+    unemp_url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?geo=EA21&unit=PC_ACT&s_adj=SA&age=TOTAL&sex=T&lastTimePeriod=2"
     val, prev, date_str = fetch_eurostat_indicator(unemp_url)
     if val is not None:
         is_recent = False
         try:
             dt = datetime.strptime(date_str, '%Y-%m').replace(tzinfo=timezone.utc)
-            is_recent = dt >= cutoff_short
+            # Published about five weeks after the month, shown for a month more.
+            is_recent = dt >= datetime.now(timezone.utc) - timedelta(days=100)
         except: pass
 
         if is_recent:
             result['unemployment_eu'] = {
-                'label':        'Disoccupazione EU',
-                'label_it':     'Disoccupazione EU',
-                'label_en':     'Unemployment EU',
+                'label':        'Disoccupazione Eurozona',
+                'label_it':     'Disoccupazione Eurozona',
+                'label_en':     'Unemployment Eurozone',
                 'value':        f'{val:.1f}%',
                 'previous':     f'{prev:.1f}%' if prev is not None else 'N/A',
                 'reference_period': date_str,
@@ -944,7 +946,7 @@ def get_macro_calendar_eu() -> dict:
             labels = {
                 'gdp_eu': ('PIL Eurozona', 'Eurozone GDP'),
                 'cpi_eu': ('CPI Eurozona', 'Eurozone CPI'),
-                'unemployment_eu': ('Disoccupazione EU', 'EU Unemployment'),
+                'unemployment_eu': ('Disoccupazione Eurozona', 'EU Unemployment'),
                 'ecb_rate': ('Tasso BCE', 'ECB Rate')
             }.get(key, (key, key))
             result[key] = {
@@ -1053,13 +1055,10 @@ def run():
     results['global_m2'] = {'value': _format_market_value(val), 'change': chg}
     logger.info(f'Global M2: {val} ({chg})')
 
+    from etf_flows import flow_card
     etf_data = get_etf_flow()
-    if etf_data:
-        val = etf_data.get('net_flow_usd_m', 0)
-        results['btc_etf_flow'] = {'value': f'${val:+.1f}M', 'change': 'Seduta ' + etf_data['last_update'], 'session_date': etf_data['last_update'], 'source': etf_data['source'], 'unit': etf_data['unit']}
-        results['btc_etf_data'] = etf_data # Per uso esteso nel template site
-    else:
-        results['btc_etf_flow'] = {'value': 'N/A', 'change': 'N/A'}
+    results['btc_etf_flow'] = flow_card(etf_data, datetime.now(timezone.utc).date())
+    results['btc_etf_data'] = etf_data # Fonte, seduta, stato e motivo dei fallback
     logger.info(f"BTC ETF Flow: {results['btc_etf_flow']['value']}")
 
     # Crypto data

@@ -18,10 +18,16 @@ import time
 
 load_dotenv()
 
-from numeric_guard import translation_quantities_match, script_market_issues, clean_market_sentences, clean_briefing_market_fields
+from numeric_guard import script_market_issues, clean_market_sentences, label_market_periods, clean_briefing_market_fields
 from macro_time import future_date, policy_value, describe_indicator
-from etf_flows import verified_flow, flow_sentence
-from audio_chapters import make_it_chapters, translated_chapters
+from etf_flows import verified_flow, flow_sentence, flow_card
+from admission import record_failure
+from chapter_translation import translate_chapters
+from claim_guard import (clean_article_claims, clean_briefing_claims, clean_claims,
+                         evidence, sentence_issue)
+from delivery_state import today as briefing_date
+from text_normalize import split_sentences
+from audio_chapters import make_it_chapters
 from groq import Groq
 from llm_routing import (
     GeminiHTTPClient,
@@ -66,24 +72,28 @@ MODEL_TRANSLATION = ('openai/gpt-oss-20b', 'openai/gpt-oss-120b')
 # Ground Truth Macro — FALLBACK usato SOLO se i tassi live da FRED mancano.
 # I tassi correnti arrivano da market_fetcher: DFEDTARL/DFEDTARU (target range
 # Fed ufficiale), ECBDFR (depositi BCE), ECBMRRFR (Refi BCE) — serie giornaliere.
-# RATES_AS_OF = data ultima verifica manuale del fallback: warning in log se i
-# live divergono (fallback da aggiornare) o se mancano dopo una riunione recente.
+# No hard-coded policy rates: without the official feed a rate is not available.
 MACRO_GROUND_TRUTH = {
-    'ECB': {
-        'main_rate': '2.40%',     # Refi (Mutui)
-        'deposit_rate': '2.25%',  # DFR (Monitorato dai mercati)
-    },
-    'FED': {
-        'rate_range': '3.50% - 3.75%',
-    }
+    'ECB': {'main_rate': 'N/A', 'deposit_rate': 'N/A'},
+    'FED': {'rate_range': 'N/A'},
 }
-RATES_AS_OF = '2026-07-15'
 
 # Calendari riunioni 2026 (fonte: federalreserve.gov / ecb.europa.eu)
-FED_MEETINGS_2026 = ['2026-01-28', '2026-03-18', '2026-05-07', '2026-06-17',
-                     '2026-07-29', '2026-09-16', '2026-11-04', '2026-12-16']
-ECB_MEETINGS_2026 = ['2026-01-30', '2026-03-06', '2026-04-02', '2026-04-30', '2026-06-05',
-                     '2026-07-17', '2026-09-10', '2026-10-29', '2026-12-10']
+FED_MEETINGS_2026 = ['2026-01-28', '2026-03-18', '2026-04-29', '2026-06-17',
+                     '2026-07-29', '2026-09-16', '2026-10-28', '2026-12-09',
+                     '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09',
+                     '2027-07-28', '2027-09-15', '2027-10-27']
+ECB_MEETINGS_2026 = ['2026-02-05', '2026-03-19', '2026-04-30', '2026-06-11', '2026-07-23',
+                     '2026-09-10', '2026-10-29', '2026-12-17',
+                     '2027-02-04', '2027-03-18', '2027-04-29', '2027-06-10']
+
+
+class BriefingRejected(ValueError):
+    """A content gate refused the edition; the fingerprint carries no text."""
+
+    def __init__(self, fingerprint):
+        self.fingerprint = fingerprint
+        super().__init__(fingerprint)
 
 
 def _meeting_dates(dates):
@@ -98,6 +108,12 @@ def _meeting_dates(dates):
     return (past[-1] if past else None), (future[0] if future else None)
 
 SYSTEM_PROMPT = """
+AFFERMAZIONI VERIFICABILI
+- Una decisione di banca centrale va riportata solo se le fonti dicono che è stata presa. Previsioni e scenari restano tali e citano la fonte ("secondo il Financial Times, la Bank of England potrebbe alzare i tassi").
+- Non cambiare banca, paese o modalità rispetto alla fonte. La Banca d'Italia non decide i tassi di interesse.
+- Non trasformare una correlazione o uno scenario in un fatto o in una causa. Indica quando un testo è un'analisi, una recensione o un evento futuro; se manca la data, non inventarla.
+- Mai consigli di investimento.
+
 TEMPORALITÀ OBBLIGATORIA
 - Distingui published_at (pubblicazione articolo), event_date (evento) e periodo di riferimento del dato.
 - Non dedurre la data dell'evento dalla pubblicazione. Se manca, non attribuire una data.
@@ -704,6 +720,28 @@ def _set_policy_rate_cards(md, *, ecb_deposit, ecb_refi, fed_rate_range,
         macro['fed_funds']['previous'] = source_fed['previous']
 
 
+NARRATION_RULES = """
+
+REGOLE DI VERIFICA (le frasi non conformi vengono eliminate):
+- Una frase, un solo strumento e una sola percentuale, sempre con il periodo: "rispetto alla chiusura precedente", "nelle 24 ore" (crypto) oppure "nella settimana".
+- Non dire "stabile" o "invariato" se la variazione è N/A.
+- Scrivi "rendimento decennale USA" e "BTP decennale". Il dato STOXX 600 viene da un replicante: di' "il proxy EXSA dello STOXX 600".
+- Decisioni delle banche centrali solo se le fonti le danno per prese; le previsioni restano previsioni attribuite alla fonte.
+- Nessun consiglio di investimento.
+"""
+AUDIO_FINANCE_PROMPT += NARRATION_RULES
+AUDIO_FINANCE_PROMPT_SATURDAY += NARRATION_RULES
+AUDIO_FINANCE_PROMPT_SUNDAY += NARRATION_RULES
+AUDIO_CRYPTO_PROMPT += NARRATION_RULES
+
+
+def jobless_claims_day(day):
+    """US initial claims: Thursday, moved to Wednesday when Thursday is a holiday."""
+    from etf_flows import HOLIDAYS
+    thursday = day + timedelta(days=3 - day.weekday())
+    return thursday - timedelta(days=1) if thursday in HOLIDAYS else thursday
+
+
 def run():
     """Pipeline: Groq NEWS → Gemini → Groq NEWS_2 → salva briefing JSON."""
     if not (GEMINI_API_KEYS or GROQ_API_KEYS):
@@ -749,16 +787,12 @@ def run():
             md = json.load(f)
 
         # Never pass legacy or stale ETF numbers into the briefing JSON.
-        flow = verified_flow(md.get('btc_etf_data'), datetime.now(timezone.utc).date())
-        if not flow:
-            md.pop('btc_etf_data', None)
-            md['btc_etf_flow'] = {'value': 'N/A', 'change': 'N/A'}
-        else:
-            md['btc_etf_flow'] = {
-                'value': f"${flow['net_flow_usd_m']:+.1f}M",
-                'change': 'Seduta ' + flow['last_update'],
-                'session_date': flow['last_update'], 'source': flow['source'], 'unit': flow['unit'],
-            }
+        today_utc = datetime.now(timezone.utc).date()
+        if not verified_flow(md.get('btc_etf_data'), today_utc):
+            data = md.get('btc_etf_data')
+            if not (isinstance(data, dict) and data.get('status') == 'unverified'):
+                md.pop('btc_etf_data', None)  # legacy cache: no provenance
+        md['btc_etf_flow'] = flow_card(md.get('btc_etf_data'), today_utc)
 
         # Tassi live da FRED (fetchati da market_fetcher). ecb_rate va letto PRIMA
         # dell'iniezione hard qui sotto, che lo sovrascrive con il deposit rate.
@@ -770,13 +804,7 @@ def run():
         live_fed = source_fed.get('value')
         missing = [n for n, v in (('ECB Refi', live_refi), ('ECB DFR', live_dfr), ('FED range', live_fed)) if not v]
         if missing:
-            logger.warning(f'⚠️ Tassi live FRED mancanti ({", ".join(missing)}) — fallback su '
-                           f'MACRO_GROUND_TRUTH (verificato al {RATES_AS_OF})')
-            if (ecb_last and ecb_last > RATES_AS_OF) or (fed_last and fed_last > RATES_AS_OF):
-                logger.warning('⚠️ Riunione BCE/FED successiva a RATES_AS_OF: i tassi fallback potrebbero essere stantii!')
-        elif live_dfr != ecb_deposit or live_refi != ecb_refi or live_fed != fed_rate_range:
-            logger.warning(f'⚠️ Fallback ≠ tassi live (DFR {live_dfr}, Refi {live_refi}, FED {live_fed}) '
-                           f'— aggiornare MACRO_GROUND_TRUTH e RATES_AS_OF')
+            logger.warning(f'⚠️ Tassi live FRED mancanti ({", ".join(missing)}): indicati come non disponibili')
         ecb_refi = live_refi or ecb_refi
         ecb_deposit = live_dfr or ecb_deposit
         fed_rate_range = live_fed or fed_rate_range
@@ -871,6 +899,8 @@ def run():
     for key, item in (md.get('macro_calendar_eu', {}) or {}).items():
         if item.get('next_release') == today_iso or item.get('next_meeting') == today_iso or item.get('release_date') == today_iso:
             releases_today.append(f"EU {item.get('label', key)} ({'riunione' if item.get('next_meeting') == today_iso else 'pubblicazione'})")
+    if jobless_claims_day(datetime.now(timezone.utc).date()).isoformat() == today_iso:
+        releases_today.append('USA richieste settimanali di sussidi di disoccupazione (pubblicazione)')
     macro_today_line = (
         f"\nMACRO OGGI ({today_iso}): {', '.join(releases_today)}\n"
         if releases_today else
@@ -1127,6 +1157,8 @@ def run():
         )
         raw_text = response.choices[0].message.content.strip()
         briefing = clean_briefing_market_fields(json.loads(raw_text), md)
+        supported = evidence([f"{a['title']}. {a['snippet']}" for a in articles_slim], md)
+        clean_briefing_claims(briefing, supported)
 
         logger.info(
             '🤖 Chiamata 2: LLM Article Impacts (Groq NEWS → Gemini → NEWS_2) '
@@ -1305,8 +1337,16 @@ def run():
                                        saturday=is_saturday, sunday=is_sunday)
         # Reserve ETF figures for the verified, deterministic sentence below.
         for chapter in chapters_it:
-            sentences = re.split(r'(?<=[.!?])\s+', chapter['text'])
-            chapter['text'] = clean_market_sentences(' '.join(s for s in sentences if not re.search(r'\bETF\b', s, re.I)), md)
+            sentences = split_sentences(chapter['text'])
+            text = ' '.join(s for s in sentences if not re.search(r'\bETF\b', s, re.I))
+            if not is_sunday:
+                text = label_market_periods(text, md, 'it')
+            chapter['text'] = clean_claims(clean_market_sentences(text, md), supported)
+        # A chapter emptied by the checks is dropped, never translated or faked.
+        chapters_it = [c for c in chapters_it if c['text'].strip()]
+        if not any(c['id'] not in ('intro', 'crypto', 'close') for c in chapters_it) \
+                or not any(c['id'] == 'crypto' for c in chapters_it):
+            raise BriefingRejected('semantic:narration:required_chapter_empty')
         briefing['audio_narrative_it'] = chapters_it
         briefing['audio_script_it'] = "\n\n".join(c['text'] for c in chapters_it)
 
@@ -1329,25 +1369,24 @@ NUMBER FORMATTING FOR EN TTS (critical):
 
 FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "audio_chapters_en" contenente l'array di oggetti JSON tradotti. Niente liste nidificate fuori da quella chiave."""
 
-        en_translate_user = f"ITALIAN CHAPTERS TO TRANSLATE:\n\n{json.dumps(chapters_it, ensure_ascii=False, indent=2)}"
-        en_full = get_audio_part(
-            translate_prompt,
-            en_translate_user,
-            models=MODEL_TRANSLATION,
-            max_tokens=1600,
-            purpose='audio_en_translation',
-            enforce_key='audio_chapters_en'
-        )
-        chapters_en, english_text = translated_chapters(en_full, chapters_it)
-        if not chapters_en or not english_text:
-            raise ValueError('English audio chapters are incomplete')
-        for original, translated in zip(chapters_it, chapters_en):
-            if not translation_quantities_match(original['text'], translated['text']):
-                raise ValueError('Translated financial quantities differ in chapter ' + original['id'])
+        def call_translation(chapters):
+            return get_audio_part(
+                translate_prompt,
+                f"ITALIAN CHAPTERS TO TRANSLATE:\n\n{json.dumps(chapters, ensure_ascii=False, indent=2)}",
+                models=MODEL_TRANSLATION,
+                max_tokens=1600,
+                purpose='audio_en_translation',
+                enforce_key='audio_chapters_en'
+            )
+
+        chapters_en = translate_chapters(call_translation, chapters_it, md, logger)
+        english_text = '\n\n'.join(c['text'] for c in chapters_en)
+        # Last gate before anything is written, spoken or published.
         for chapter in chapters_it + chapters_en:
-            issues = script_market_issues(chapter['text'], md)
-            if issues:
-                raise ValueError('Narration market period mismatch: ' + ', '.join(issues))
+            if script_market_issues(chapter['text'], md):
+                raise BriefingRejected('semantic:narration:market_period=' + chapter['id'])
+            if any(sentence_issue(s, supported) for s in split_sentences(chapter['text'])):
+                raise BriefingRejected('semantic:narration:claim=' + chapter['id'])
         if flow:
             for chapters, lang in ((chapters_it, 'it'), (chapters_en, 'en')):
                 for chapter in chapters:
@@ -1360,10 +1399,16 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
 
         # Merge article_impacts negli articoli raw
         article_impacts = briefing.pop('article_impacts', [])
-        articles_with_impact = _merge_article_impacts(articles, article_impacts)
+        articles_with_impact = clean_article_claims(
+            _merge_article_impacts(articles, article_impacts), md)
 
         # Costruisci briefing finale canonico
-        briefing['date'] = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+        briefing['date'] = briefing_date()
+        # The app draws ETF holdings whenever `btc_etf_data` exists: publish
+        # flow provenance under its own key so it never renders as zeros.
+        etf = md.pop('btc_etf_data', None)
+        if etf:
+            md['btc_etf_status'] = etf
         briefing['market_data_raw'] = md
         briefing['articles'] = articles_with_impact
         briefing.pop('macro_calendar', None)  # Solo dentro market_data_raw
@@ -1384,6 +1429,7 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
 
     except Exception as e:
         logger.error(f'❌ Errore durante summarizzazione: {e}')
+        record_failure(getattr(e, 'fingerprint', f'transient:{type(e).__name__}'))
         return None
 
 if __name__ == '__main__':

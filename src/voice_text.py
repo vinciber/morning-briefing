@@ -2,6 +2,8 @@
 import re
 from datetime import date
 
+from text_normalize import normalize_text
+
 ACRONYMS = {
     'it': {'ETF': 'fondo negoziato in borsa', 'BCE': 'Banca centrale europea',
            'ECB': 'Banca centrale europea', 'CPI': 'indice dei prezzi al consumo'},
@@ -11,7 +13,7 @@ ACRONYMS = {
 
 
 def prepare_voice_text(text, language):
-    text = text.replace('\u2212', '-')
+    text = normalize_text(text)
     it = language == 'it'
     months = (('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre').split()
               if it else ('January February March April May June July August September October November December').split())
@@ -23,6 +25,14 @@ def prepare_voice_text(text, language):
         return f'{d.day} {months[d.month - 1]} {d.year}' if it else f'{months[d.month - 1]} {d.day}, {d.year}'
     text = re.sub(r'\b\d{4}-\d{2}-\d{2}\b', spoken_date, text)
     text = text.replace('BCE/ECB', 'BCE' if it else 'ECB')
+    # Join thousands groups first, so they are never read as decimals.
+    if it:
+        # An English-formatted figure inside Italian text (1,432.4).
+        text = re.sub(r'(?<![\d.,])(\d{1,3}),(\d{3})\.(\d+)', r'\1\2,\3', text)
+        text = re.sub(r'(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d%])(?!\.\d)(?!\s*%)',
+                      lambda m: m[0].replace('.', ''), text)
+    else:
+        text = re.sub(r'(?<![\d.,])\d{1,3}(?:,\d{3})+(?!\d)', lambda m: m[0].replace(',', ''), text)
     # Currency sign can precede or follow the numeric sign.
     pattern = r'(?<!\w)([+-]?)\$([+-]?)(\d+(?:[.,]\d+)?)([MBK])?\b'
     def money(m):
@@ -44,10 +54,10 @@ def prepare_voice_text(text, language):
     text = re.sub(r'(?<![\w.,])([+-])(\d+)[.,](\d+)(?=\s+(?:milioni|miliardi|million|billion)\b)',
                   lambda m: ({'+': 'più ', '-': 'meno '} if it else {'+': 'plus ', '-': 'minus '})[m[1]]
                   + m[2] + (' virgola ' if it else ' point ') + m[3], text, flags=re.I)
-    # Interpret English thousands grouping before remaining decimal notation.
-    if not it:
-        text = re.sub(r'\b\d{1,3}(?:,\d{3})+\b', lambda m: m[0].replace(',', ''), text)
-    text = re.sub(r'(?<![\w.,])(\d+)[.,](\d+)(?![\w.,])',
+    # Any other signed figure (points, basis points, index levels).
+    text = re.sub(r'(?<![\w\d-])([+-])\s?(?=\d)',
+                  lambda m: ({'+': 'più ', '-': 'meno '} if it else {'+': 'plus ', '-': 'minus '})[m[1]], text)
+    text = re.sub(r'(?<![\w.,])(\d+)[.,](\d+)(?!\w|[.,]\d)',
                   lambda m: m[1] + (' virgola ' if it else ' point ') + m[2], text)
     for acronym, spoken in ACRONYMS[language].items():
         text = re.sub(r'\b' + acronym + r'\b', spoken, text)

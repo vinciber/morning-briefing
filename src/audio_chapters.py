@@ -2,6 +2,8 @@
 import json
 import re
 
+from text_normalize import normalize_text
+
 TITLES = {
     'intro': ('Apertura', 'Opening'), 'finance': ('Mercati', 'Markets'),
     'asia': ('Mercati Asiatici', 'Asian Markets'),
@@ -29,6 +31,17 @@ def sanitize_audio_text(text, language='it'):
     """Remove recurring LLM speech errors before text is stored or synthesized."""
     if not isinstance(text, str):
         return text
+    text = normalize_text(text)
+
+    # Instrument codes are read letter by letter: say the instrument.
+    if language == 'it':
+        text = re.sub(r'\b(?:il )?rendimento (?:del )?(?:US|USA) ?10 ?(?:Y|anni)(?: Yield)?\b',
+                      'il rendimento decennale USA', text, flags=re.I)
+        text = re.sub(r'\bUS ?10 ?Y(?: Yield)?\b', 'rendimento decennale USA', text)
+        text = re.sub(r'\bBTP ?10 ?(?:Y\b|anni\b)', 'BTP decennale', text)
+    else:
+        text = re.sub(r'\bUS ?10 ?Y(?: Yield| yield)?\b', 'US ten-year yield', text)
+        text = re.sub(r'\bBTP ?10 ?Y(?: yield)?\b', 'Italian ten-year BTP', text)
 
     # The model occasionally translates the financial instrument "oro" as a
     # non-existent "orologio di oro" / "gold clock".  This is deterministic
@@ -136,17 +149,3 @@ def validate_narrative(chapters, language='it', expected_ids=None):
         indexed = {c['id']: c for c in result}
         result = [indexed[cid] for cid in expected_ids]
     return result
-
-
-def translated_chapters(response, source):
-    value = response.get('audio_chapters_en') if isinstance(response, dict) else None
-    if isinstance(value, str):
-        try:
-            value = json.loads(value)
-        except ValueError:
-            value = None
-    chapters = validate_narrative(value, 'en', [c['id'] for c in source])
-    # An invalid translation keeps usable narration, but has no fabricated chapter map.
-    fallback = narrative_text(value) if value is not None else narrative_text(response)
-    fallback = sanitize_audio_text(fallback, 'en')
-    return chapters, '\n\n'.join(c['text'] for c in chapters) if chapters else fallback
