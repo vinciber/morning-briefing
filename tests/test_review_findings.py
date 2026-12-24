@@ -288,3 +288,34 @@ def test_a_cause_is_not_read_as_the_direction(sentence):
 ])
 def test_a_source_with_two_directions_proves_neither(source, invented):
     assert not clean_claims(invented, evidence([source]))
+
+
+@pytest.mark.parametrize('sentence', [
+    "Venerdì l'S&P 500 è salito dello 0,8%, rispetto alla chiusura precedente.",
+    'On Friday the S&P 500 rose 0.8% versus the previous close.',
+    "Venerdì l'oro è salito dello 0,8%, rispetto alla chiusura precedente.",
+])
+def test_a_day_on_its_own_must_be_the_session_day(sentence):
+    feed = {key: session('+0.82%', '2026-12-24') for key in ('sp500', 'gold')}
+    assert script_market_issues(sentence, feed)
+
+
+@pytest.mark.parametrize('sentence', [
+    'Nikkei up 0.8% versus Friday\u2019s close, in the previous session.',
+    "Il Nikkei sale dello 0,8% rispetto alla chiusura di venerdì, nell'ultima seduta.",
+])
+def test_the_comparison_day_is_not_the_session_day(sentence):
+    assert not script_market_issues(sentence, {'nikkei': session('+0.82%', '2026-12-28')})
+
+
+def test_every_tracked_instrument_with_a_figure_has_a_session_date():
+    import market_fetcher
+    assert {'vix', 'gold', 'oil_brent'} <= set(market_fetcher.FEED_SYMBOLS)
+
+
+def test_a_cut_made_by_the_safety_net_is_logged_without_content(caplog):
+    source = [chapter('chiusure', "Le borse hanno chiuso. Nella seduta di venerdì, l'S&P 500 è salito dell'1,5%.")]
+    wrong = {'audio_chapters_en': [chapter('chiusure', 'Markets closed. S&P 500 up 1.5% on the prior close.')]}
+    translate_chapters(lambda _: wrong, source, SATURDAY)
+    assert 'chapter=chiusure reason=market_period sentences_removed=1 of 2' in caplog.text
+    assert 'borse' not in caplog.text

@@ -145,7 +145,7 @@ def get_europe_futures_signal(now=None):
 
 # Exchange date of the last close returned for each symbol.
 SESSION_DATES = {}
-FEED_SYMBOLS = {'sp500': '^GSPC', 'nasdaq': '^IXIC', 'dow': '^DJI', 'stoxx_600': 'EXSA.DE',
+FEED_SYMBOLS = {'vix': '^VIX', 'gold': 'GC=F', 'oil_brent': 'BZ=F', 'sp500': '^GSPC', 'nasdaq': '^IXIC', 'dow': '^DJI', 'stoxx_600': 'EXSA.DE',
                 'ftse_mib': 'FTSEMIB.MI', 'nikkei': '^N225', 'shanghai': '000001.SS', 'hang_seng': '^HSI'}
 
 

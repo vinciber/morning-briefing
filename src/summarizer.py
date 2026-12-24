@@ -329,7 +329,7 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci un oggetto JSON con le seguenti chiavi 
 STRUTTURA:
 1. APERTURA (30 parole max): "Buongiorno, benvenuti al Morning Briefing di Price Alert." + una frase che ricorda che le borse osservano la pausa del weekend.
 2. LE CHIUSURE DI VENERDÌ (150 parole): S&P 500, VIX, DXY, oro, petrolio, US 10Y Yield, BTP 10Y, STOXX 600, FTSE MIB, e Asia (Nikkei, Shanghai).
-   Usa SEMPRE "nella seduta di venerdì" o "venerdì". MAI "ieri", MAI "oggi i mercati".
+   Nomina il giorno della seduta indicato nel campo 'session' dei dati (di norma venerdì; se è festivo, il giorno reale). MAI "ieri", MAI "oggi i mercati".
    VIETATO proiettare un'apertura per oggi: le borse sono chiuse.
    Cita direzione + variazione percentuale. Prezzi assoluti SOLO alle soglie psicologiche vere.
 3. NOTIZIE E RIPERCUSSIONI PER LUNEDÌ (120 parole): analizza le 2-3 notizie più rilevanti fornite nel contesto e indica le PROBABILI ripercussioni sull'apertura di lunedì.
@@ -1074,8 +1074,8 @@ def run():
     if is_saturday:
         weekend_note_it = (
             "\n\n⚠️ OGGI È SABATO — MERCATI TRADIZIONALI CHIUSI PER IL WEEKEND:\n"
-            "- Riporta ESCLUSIVAMENTE i dati di CHIUSURA DI VENERDÌ ('nella seduta di venerdì'). MAI 'ieri', MAI proiezioni di apertura per oggi.\n"
-            "- Se il campo 'session' di un dato NON è un venerdì (festività), nomina quel giorno e non venerdì.\n"
+            "- Riporta ESCLUSIVAMENTE i dati dell'ULTIMA CHIUSURA, nominando il giorno del campo 'session' di ogni dato: di norma venerdì, "
+            "ma in caso di festività un giorno precedente. MAI 'ieri', MAI proiezioni di apertura per oggi.\n"
             "- Analizza le notizie fornite e le loro PROBABILI RIPERCUSSIONI SULL'APERTURA DI LUNEDÌ (usa il condizionale, mai certezze).\n"
             "- Il sentiment e il market_impact_summary devono riflettere la chiusura di venerdì + le implicazioni delle news per lunedì.\n"
             "- La parte crypto resta invariata: è un mercato aperto 24 ore su 24.\n"
@@ -1383,7 +1383,15 @@ def run():
             text = ' '.join(s for s in sentences if not re.search(r'\bETF\b', s, re.I))
             if not is_sunday:
                 text = label_market_periods(text, md, 'it')
-            chapter['text'] = clean_claims(clean_market_sentences(text, md), supported)
+            kept = clean_market_sentences(text, md)
+            checked = clean_claims(kept, supported)
+            # Content-free trace of what the checks removed.
+            for reason, before, after in (('market_figures', text, kept), ('rate_claims', kept, checked)):
+                removed = len(split_sentences(before)) - len(split_sentences(after))
+                if removed:
+                    logger.warning('Briefing cut: chapter=%s reason=%s sentences_removed=%d of %d',
+                                   chapter.get('id'), reason, removed, len(split_sentences(before)))
+            chapter['text'] = checked
         # A chapter emptied by the checks is dropped, never translated or faked.
         chapters_it = [c for c in chapters_it if c['text'].strip()]
         if not macro_calendar_covered(datetime.now(timezone.utc).date()):

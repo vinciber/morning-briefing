@@ -1,5 +1,6 @@
 """Translate narration chapters, retrying only the chapters that do not conform."""
 import json
+import logging
 
 from audio_chapters import TITLES, validate_narrative
 from claim_guard import claim_parity, drop_claim_sentences
@@ -7,6 +8,7 @@ from numeric_guard import PERCENT, _assets, script_market_issues, translation_qu
 from text_normalize import normalize_text, split_sentences
 
 MAX_CHAPTER_RETRIES = 3
+LOG = logging.getLogger(__name__)
 
 
 class TranslationError(ValueError):
@@ -57,6 +59,12 @@ def _drop_market_sentences(text):
                     if not (PERCENT.search(s) and _assets(normalize_text(s))))
 
 
+def _log_cut(chapter_id, problem, before, after):
+    """Content-free trace of what the safety net removed (Italian sentences)."""
+    LOG.warning('Briefing cut: chapter=%s reason=%s sentences_removed=%d of %d', chapter_id, problem,
+                len(split_sentences(before)) - len(split_sentences(after)), len(split_sentences(before)))
+
+
 def _last_resort(source, items, problem, market):
     """Drop the offending statements from both languages and keep the rest.
 
@@ -66,7 +74,7 @@ def _last_resort(source, items, problem, market):
     if len(matches) != 1 or not isinstance(matches[0].get('text'), str):
         return None
     italian, english = source['text'], matches[0]['text']
-    tried = set()
+    tried, reason = set(), problem
     while problem in RECOVERABLE:
         drop = drop_claim_sentences if problem == 'claims' else _drop_market_sentences
         if drop in tried:
@@ -74,12 +82,17 @@ def _last_resort(source, items, problem, market):
         tried.add(drop)
         italian, english = drop(italian), drop(english)
         if not italian or not english:
+            _log_cut(source['id'], reason, source['text'], '')
             return 'drop'
         result, problem = check_chapter(dict(source, text=italian), [dict(matches[0], text=english)], market)
         if result:
+            _log_cut(source['id'], reason, source['text'], italian)
             source['text'] = italian
             return result
-    return 'drop' if source['id'] in MARKET_CHAPTERS and problem != 'claims' else None
+    if source['id'] in MARKET_CHAPTERS and problem != 'claims':
+        _log_cut(source['id'], reason, source['text'], '')
+        return 'drop'
+    return None
 
 
 def translate_chapters(call, source, market, logger=None):

@@ -47,6 +47,10 @@ NAMED_SESSION = (r'\b(?:seduta|chiusura) di ' + _DAY_IT + r'(?!\w)|'
                  r'\b' + _DAY_EN + r'(?:[\'’]s)? (?:session|close|trading)\b|'
                  r'\b(?:session|close|trading) (?:on|of) ' + _DAY_EN + r'\b|'
                  r'\b(?:closed|ended|finished) (?:on )?' + _DAY_EN + r'\b')
+# A day on its own also dates the session, unless it names the comparison close.
+BARE_DAY = (r'(?<!\w)(?:luned|marted|mercoled|gioved|venerd)ì(?!\w)|\b(?:mon|tues|wednes|thurs|fri)day\b')
+COMPARISON = (r'(?:\brispetto a(?:lla|l)? (?:(?:chiusura|seduta) di )?|\b(?:versus|vs\.?|compared (?:with|to)|from|since)\s+(?:the\s+)?)'
+              r'(?:' + BARE_DAY + r')(?:[\'’]s)?(?: (?:session|close))?')
 PERIOD_WORDS = {
     '24h': r'\b(?:24\s*(?:ore|hours|h)|ventiquattro ore)\b',
     'weekly': r'\b(?:settiman\w*|settimana|weekly|week)\b',
@@ -91,13 +95,13 @@ def _rounded(feed, narrated):
 
 def _named_day_mismatch(sentence, item):
     """A weekday named for the session must be the one the feed reports."""
-    named = re.search(NAMED_SESSION, sentence, re.I)
+    named = re.findall(BARE_DAY, re.sub(COMPARISON, '', sentence, flags=re.I), re.I)
     try:
         session = date.fromisoformat(str(item.get('session_date'))).weekday()
     except ValueError:
         return False
-    return bool(named) and not any(
-        word in named[0].lower() for word in (WEEKDAYS[session] if session < 5 else ()))
+    reported = WEEKDAYS[session] if session < 5 else ()
+    return any(day.lower() not in reported for day in named)
 
 
 def _market_sentence_issue(sentence, market, strict=False):
