@@ -6,7 +6,7 @@ import pytest
 from chapter_completion import complete_chapters
 from chapter_translation import TranslationError, translate_chapters
 from claim_guard import claim_parity, claims, clean_claims, evidence, official_claims
-from numeric_guard import script_market_issues
+from numeric_guard import clean_market_sentences, script_market_issues
 
 FT = 'Bank of England to raise rates in February, markets expect.'
 FEED = {key: {'change': change, 'change_period': 'vs_previous_close'} for key, change in (
@@ -67,19 +67,41 @@ def chapter(cid, text):
     return {'id': cid, 'title': cid, 'text': text}
 
 
-def test_missing_market_chapters_are_built_from_the_feed():
-    chapters, missing = complete_chapters([chapter('macro', 'Nessun dato macro in uscita oggi.'),
-                                           chapter('crypto', 'Passiamo ora al comparto degli asset digitali.')], FEED)
+def dated(feed):
+    return {k: dict(v, session_date='2026-12-23') if v.get('change_period') == 'vs_previous_close' else v
+            for k, v in feed.items()}
+
+
+def test_missing_market_chapters_are_built_from_the_feed_in_both_languages():
+    italian = [chapter('macro', 'Nessun dato macro in uscita oggi.'),
+               chapter('crypto', 'Passiamo ora al comparto degli asset digitali.')]
+    english = [chapter('macro', 'No data.'), chapter('crypto', 'Now to digital assets.')]
+    it, en, missing = complete_chapters(italian, english, dated(FEED))
     assert not missing
-    assert [c['id'] for c in chapters] == ['asia', 'occidente', 'macro', 'crypto']
-    for item in chapters:
-        assert script_market_issues(item['text'], FEED) == []
-    assert 'Nikkei in rialzo, +1,46%' in chapters[0]['text']
-    assert 'Bitcoin in calo, -2,53% nelle 24 ore.' in chapters[3]['text']
+    assert [c['id'] for c in it] == [c['id'] for c in en] == ['asia', 'occidente', 'macro', 'crypto']
+    for item in it:
+        assert script_market_issues(item['text'], dated(FEED)) == []
+    assert 'Nikkei in rialzo, +1,46% rispetto alla chiusura precedente, nella seduta del 23 dicembre.' in it[0]['text']
+    assert 'Nikkei up, +1.46% versus the previous close, in the December 23 session.' in en[0]['text']
+    assert 'Bitcoin in calo, -2,53% nelle 24 ore.' in it[3]['text']
+    assert 'Bitcoin down, -2.53% over 24 hours.' in en[3]['text']
 
 
-def test_an_edition_without_data_for_a_required_chapter_is_refused():
-    _, missing = complete_chapters([chapter('macro', 'Testo.')], {})
+def test_a_close_without_a_session_date_is_not_narrated():
+    _, _, missing = complete_chapters([chapter('macro', 'Testo.')], [chapter('macro', 'Text.')], FEED)
+    assert missing == ['asia', 'occidente']
+
+
+def test_stoxx_600_is_named_as_the_exsa_proxy():
+    feed = {'stoxx_600': {'change': '+0.20%', 'change_period': 'vs_previous_close', 'session_date': '2026-12-23'}}
+    it, en, _ = complete_chapters([], [], feed)
+    assert it[0]['text'].startswith('Il proxy EXSA dello STOXX 600 in rialzo')
+    assert en[0]['text'].startswith('The EXSA proxy for STOXX 600 up')
+
+
+def test_an_edition_without_data_for_a_required_chapter_is_refused_even_if_narrated():
+    text = [chapter(cid, 'Testo senza cifre.') for cid in ('asia', 'occidente', 'crypto')]
+    _, _, missing = complete_chapters(text, text, {})
     assert missing == ['asia', 'crypto', 'occidente']
 
 
@@ -106,5 +128,96 @@ def test_calendar_end_forbids_the_no_release_statement():
 
 def test_a_figure_written_with_special_spaces_is_not_repeated():
     text = 'Il S&P\u202f500 è in rialzo dello 0,8\u202f% rispetto alla chiusura precedente.'
-    chapters, _ = complete_chapters([chapter('occidente', text)], FEED)
-    assert next(c for c in chapters if c['id'] == 'occidente')['text'] == text
+    it, _, _ = complete_chapters([chapter('occidente', text)], [chapter('occidente', 'S&P.')], dated(FEED))
+    assert next(c for c in it if c['id'] == 'occidente')['text'] == text
+
+
+@pytest.mark.parametrize('title', [
+    'Fed to cut rates in December decision, Goldman says.',
+    'Fed to cut rates in close vote.',
+    'ECB not expected to cut rates.',
+    'Fed unlikely to cut rates.',
+])
+def test_a_forecast_or_denial_never_proves_a_rate_cut(title):
+    supported = evidence([title])
+    for sentence in ('La Fed ha tagliato i tassi.', 'La BCE ha tagliato i tassi.'):
+        assert not clean_claims(sentence, supported)
+
+
+def test_a_denied_rise_counts_as_unchanged():
+    assert claims('La BCE non ha alzato i tassi.') == {('ecb', 'hold', 'decision')}
+    assert claims('There is no rate rise from the ECB.') != {('ecb', 'hold', 'decision')}
+
+
+def test_a_market_rising_is_not_a_rate_rise():
+    assert not clean_claims('La Fed ha alzato i tassi.', evidence(['Stocks rise as Fed holds rates steady.']))
+    cut = evidence(['Wall Street rose after the Fed cut rates.'])
+    assert clean_claims('Wall Street sale dopo il taglio dei tassi della Fed.', cut)
+
+
+def test_a_rate_decision_as_expected_is_still_a_decision():
+    assert clean_claims('La BCE ha alzato i tassi, come previsto.', evidence(['ECB raises rates.']))
+
+
+@pytest.mark.parametrize('sentence', [
+    'Il Nasdaq è in discesa dello 0,8% rispetto alla chiusura precedente.',
+    'Nasdaq eased 0.8% versus the previous close.',
+    'Il Nasdaq flette dello 0,8% rispetto alla chiusura precedente.',
+    'Il Nasdaq è in calo dello 0,0% rispetto alla chiusura precedente.',
+])
+def test_a_wrong_direction_is_refused(sentence):
+    feed = {'nasdaq': {'change': '+0.82%', 'change_period': 'vs_previous_close'}}
+    assert script_market_issues(sentence, feed)
+
+
+def test_the_direction_is_read_from_the_clause_with_the_figure():
+    feed = {'gold': {'change': '+0.50%', 'change_period': 'vs_previous_close'}}
+    assert not script_market_issues('Gold rises 0.5% as the dollar slips, versus the previous close.', feed)
+
+
+def test_an_italian_figure_without_sign_or_direction_is_dropped():
+    feed = {'nasdaq': {'change': '-0.82%', 'change_period': 'vs_previous_close'}}
+    assert clean_market_sentences('Il Nasdaq segna lo 0,8% rispetto alla chiusura precedente.', feed) == ''
+
+
+def test_a_chapter_made_only_of_an_unsupported_rate_sentence_is_dropped():
+    source = [chapter('macro', 'La BCE ha alzato i tassi.')]
+    wrong = {'audio_chapters_en': [chapter('macro', 'The ECB cut rates.')]}
+    assert translate_chapters(lambda _: wrong, source, {}) == [] and source == []
+
+
+
+
+def test_the_session_date_is_the_day_the_close_was_first_printed():
+    import market_fetcher
+    day = 86400
+    result = {'meta': {'gmtoffset': 3600}, 'timestamp': [20_800 * day + h for h in (28800,)] +
+              [20_801 * day + 28800, 20_802 * day + 28800],
+              'indicators': {'quote': [{'close': [100.0, 101.0, 101.0]}]}}
+    assert market_fetcher._session_date(result) == date.fromordinal(date(1970, 1, 1).toordinal() + 20_801).isoformat()
+
+
+def test_the_ecb_change_date_reaches_the_evidence_check():
+    import sys
+    import types
+    groq = types.ModuleType('groq')
+    groq.Groq = object
+    sys.modules.setdefault('groq', groq)
+    import summarizer
+    md = {}
+    summarizer._set_policy_rate_cards(
+        md, ecb_deposit='2.75%', ecb_refi='2.90%', fed_rate_range='4.00-4.25%', ecb_last=None, ecb_next=None,
+        fed_last=None, fed_next=None,
+        source_dfr={'value': '2.75%', 'previous': '2.50%', 'changed_on': '2026-12-23'})
+    assert official_claims(md, date(2026, 12, 24)) == {('ecb', 'up', 'decision')}
+
+
+def test_an_unavailable_calendar_is_never_reported_as_empty():
+    import sys
+    import types
+    groq = types.ModuleType('groq')
+    groq.Groq = object
+    sys.modules.setdefault('groq', groq)
+    import summarizer
+    for sentence in ('Non ci sono release di primo piano in agenda.', 'There are no major releases this week.'):
+        assert summarizer.drop_no_release_sentences(sentence) == ''

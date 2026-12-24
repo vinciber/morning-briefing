@@ -55,11 +55,14 @@ PERIOD_PHRASES = {
 FLAT_WORDS = r'\b(?:stabile|invariat\w+|steady|flat|unchanged)\b'
 DIRECTION_UP = (r'\b(?:sale|salgono|salito|salita|rialzo|cresce|crescita|cresciut\w|aumenta|aumento|'
                 r'guadagna\w*|guadagno|avanza\w*|up|rose|rises?|rising|gains?|gained|gaining|higher|'
-                r'climb\w*|advanc\w+|rall(?:y|ies|ied))\b')
+                r'climb\w*|advanc\w+|rall(?:y|ies|ied)|increas\w+|surg\w+|jump\w*|soar\w*|balz\w+|recupera\w*)\b')
 DIRECTION_DOWN = (r'\b(?:scende|scendono|sceso|scesa|calo|cala|calano|calato|calata|ribasso|diminu\w+|'
                   r'perde|perdono|perso|persa|perdita|cede|cedono|ceduto|arretra\w*|flessione|scivola\w*|'
                   r'down|fell|falls?|falling|loss|losses|lost|lose[sd]?|lower|declin\w+|drop\w*|slip\w*|'
-                  r'shed\w*|slid\w*|retreat\w*|sank|sinks?|tumbl\w+)\b')
+                  r'shed\w*|slid\w*|retreat\w*|sank|sinks?|tumbl\w+|discesa|flett\w+|flett[eo]|crolla\w*|crollo|'
+                  r'decreas\w+|dipp?\w*|eas(?:e[sd]?|ing)|slump\w*|plung\w+)\b')
+# A verb in another clause ("... as the dollar slips") is about something else.
+CLAUSES = r'[,;:]\s+|\s+(?:mentre|while|whereas|as|but|ma)\s+'
 
 
 def _assets(sentence):
@@ -76,7 +79,7 @@ def _rounded(feed, narrated):
     return feed.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
 
 
-def _market_sentence_issue(sentence, market):
+def _market_sentence_issue(sentence, market, strict=False):
     sentence = normalize_text(sentence)
     # "Stable" is a claim too: without a feed change it cannot be said.
     if re.search(r'\bBTP\b', sentence) and re.search(FLAT_WORDS, sentence, re.I) and \
@@ -100,9 +103,16 @@ def _market_sentence_issue(sentence, market):
     if not change or item.get('change_period') != period:
         return key + ': missing feed period'
     number = _decimal(percentages[0][1])
-    up = bool(re.search(DIRECTION_UP, sentence, re.I))
-    down = bool(re.search(DIRECTION_DOWN, sentence, re.I))
+    clause = next((c for c in re.split(CLAUSES, sentence) if PERCENT.search(c)), sentence)
+    if not (re.search(DIRECTION_UP, clause, re.I) or re.search(DIRECTION_DOWN, clause, re.I)):
+        clause = sentence
+    up = bool(re.search(DIRECTION_UP, clause, re.I))
+    down = bool(re.search(DIRECTION_DOWN, clause, re.I))
     sign = percentages[0][1][0]
+    if (up or down) and number == 0:
+        return key + ': conflicting direction'
+    if strict and number and not (up or down) and sign not in '+-−':
+        return key + ': direction not stated'
     if (up and down) or (up and sign in '-−') or (down and sign == '+'):
         return key + ': conflicting direction'
     if down:
@@ -138,7 +148,7 @@ def label_market_periods(text, market, language='it'):
 def clean_market_sentences(text, market):
     """Omit unverifiable market percentages before translation."""
     return ' '.join(sentence for sentence in re.split(r'(?<=[.!?])\s+', text)
-                    if not _market_sentence_issue(sentence, market))
+                    if not _market_sentence_issue(sentence, market, strict=True))
 
 
 def _without_market_percentages(text):

@@ -21,7 +21,8 @@ BANKS = {
 }
 RATES = r'\b(?:tass[oi]|rates?|costo del denaro|borrowing costs?)\b'
 ACTIONS = {
-    'up': r'\b(?:alz\w+|aument\w+|rialz\w+|rais\w+|hik\w+|increas\w+|lift\w*|rise[sn]?|rising|rose)\b',
+    'up': r'\b(?:alz\w+|aument\w+|rialz\w+|rais\w+|hik\w+|increas\w+|lift\w*)\b'
+          r'|\brates?\s+(?:rise[sn]?|rose|rising)\b|\b(?:rise[sn]?|rising)\s+in\s+(?:\w+\s+)?rates?\b|\brate\s+rises?\b',
     'down': r'\b(?:tagli\w*|abbass\w+|ridu\w+|cut\w*|lower\w*|reduc\w+)\b',
     'hold': r'\b(?:invariat\w+|fermi?|senza variazioni|manten\w+|mantien\w+|lasciat\w+|'
             r'hold\w*|held|unchanged|kept|keeps?|steady|pause\w*)\b',
@@ -29,14 +30,20 @@ ACTIONS = {
 FORECAST = (r'\b(?:attes[oaie]|attende\w*|aspettativ\w+|aspetta\w*|prevision\w+|preved\w+|previst\w+|'
             r'scenario|potrebbe\w*|potrà|dovrebbe\w*|ipotesi|probabil\w+|possibil\w+|stima\w*|scommett\w+|'
             r'avrebbe|prezza\w*|prezzano|spera\w*|speranz\w+|deciderà|decideranno|'
-            r'expect\w*|could|may|might|would|whether|possible|forecast\w*|seen|likely|bets?|odds|hopes?|'
+            r'expect\w*|unlikely|improbabile|won.t|could|may|might|would|whether|possible|forecast\w*|seen|likely|bets?|odds|hopes?|'
             r'pricing|priced|'
             r'(?:alzer|aumenter|taglier|abbasser|ridurr|manterr|lascer)\w*|will)(?!\w)')
 # "to raise" alone announces an intention; after "decided"/"decision" it reports one.
 INTENT = r'\bto (?:raise|hike|cut|lower|hold|keep)\b'
-DECIDED = r'\b(?:deciso|decis[aei]|decisione|decisioni|decide[ds]?|decision|voted|vote|agreed|votat\w+|approvat\w+)\b'
+REPORTED = (r'\b(?:decided|voted|agreed|decision)(?:\s+[\d–-]+)?\s+(?:not\s+)?'
+            r'to (?:raise|hike|cut|lower|hold|keep)\b')
+# "as expected" describes a decision already taken.
+AS_EXPECTED = r'\b(?:come (?:previsto|atteso)|as (?:widely )?expected)\b'
 RECENT_DECISION = timedelta(days=14)
-NEGATION = r"(?:\bnot\b|n['’]t\b|\bnon\b)(?:\s+(?:ha|hanno|to|yet|di))?\s+"
+NEGATION = (r"(?:\bnot\b|n['’]t\b|\bnon\b|\bunlikely\b|\bimprobabile\b)"
+            r"(?:\s+(?:ha|hanno|to|yet|di|expected|likely|seen|previsto|atteso|che))*\s+")
+# A market moving is not a rate moving.
+MARKET_MOVE = r'\b(?:wall street|borse|borsa|listini)\s+(?:è\s+|sono\s+)?in (?:rialzo|calo|ribasso)\b'
 ADVICE = (r'\b(?:consigliabile|consigliamo|vi consiglio|conviene (?:comprare|vendere|investire)|'
           r'è il momento di (?:comprare|vendere)|rivedere le (?:strategie|posizioni|allocazioni)|'
           r'it is advisable|we recommend|you should (?:buy|sell|review|consider)|'
@@ -50,11 +57,12 @@ def claims(sentence):
              if re.search(r'(?<!\w)(?:' + names + r')(?!\w)', sentence, re.I)]
     if not banks or not re.search(RATES, sentence, re.I):
         return set()
+    sentence = re.sub(AS_EXPECTED + '|' + MARKET_MOVE, '', sentence, flags=re.I)
     directions = [d for d, pattern in ACTIONS.items() if re.search(pattern, sentence, re.I)]
     # A denied move means rates were left where they were.
-    directions = sorted({'hold' if d != 'hold' and re.search(NEGATION + ACTIONS[d], sentence, re.I) else d
+    directions = sorted({'hold' if d != 'hold' and re.search(NEGATION + '(?:' + ACTIONS[d] + ')', sentence, re.I) else d
                          for d in directions})
-    intent = re.search(INTENT, sentence, re.I) and not re.search(DECIDED, sentence, re.I)
+    intent = re.search(INTENT, sentence, re.I) and not re.search(REPORTED, sentence, re.I)
     modality = 'forecast' if intent or re.search(FORECAST, sentence, re.I) else 'decision'
     return {(bank, direction, modality) for bank in banks for direction in directions}
 

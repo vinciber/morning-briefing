@@ -47,13 +47,18 @@ def check_chapter(source, items, market):
 
 
 def _without_claims(source, items, market):
-    """Last resort: drop rate statements from both languages, keep the rest."""
+    """Last resort: drop rate statements from both languages, keep the rest.
+
+    Return 'drop' when nothing but those statements was there.
+    """
     matches = [c for c in items or [] if c.get('id') == source['id']]
     if len(matches) != 1 or not isinstance(matches[0].get('text'), str):
         return None
     italian = drop_claim_sentences(source['text'])
     english = drop_claim_sentences(matches[0]['text'])
-    if not italian or not english:
+    if not italian:
+        return 'drop'
+    if not english:
         return None
     result, _ = check_chapter(dict(source, text=italian), [dict(matches[0], text=english)], market)
     if result:
@@ -86,6 +91,8 @@ def translate_chapters(call, source, market, logger=None):
             candidates[chapter['id']] = items
         return result, problem
 
+    if not source:
+        return []
     done, problems = {}, {}
     items = attempt(source)
     for chapter in source:
@@ -108,10 +115,13 @@ def translate_chapters(call, source, market, logger=None):
                 del problems[chapter['id']]
             else:
                 problems[chapter['id']] = problem
-    for chapter in source:
+    for chapter in list(source):
         if problems.get(chapter['id']) == 'claims':
             result = _without_claims(chapter, candidates.get(chapter['id']), market)
-            if result:
+            if result == 'drop':
+                source.remove(chapter)
+                del problems[chapter['id']]
+            elif result:
                 done[chapter['id']] = result
                 del problems[chapter['id']]
     if problems:

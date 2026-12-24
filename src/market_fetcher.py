@@ -143,6 +143,27 @@ def get_europe_futures_signal(now=None):
         'summary_it': _opening_direction_text(change_pct),
     }
 
+# Exchange date of the last close returned for each symbol.
+SESSION_DATES = {}
+FEED_SYMBOLS = {'sp500': '^GSPC', 'nasdaq': '^IXIC', 'dow': '^DJI', 'stoxx_600': 'EXSA.DE',
+                'ftse_mib': 'FTSEMIB.MI', 'nikkei': '^N225', 'shanghai': '000001.SS', 'hang_seng': '^HSI'}
+
+
+def _session_date(result):
+    """Date of the bar that first printed the latest close, in exchange time."""
+    closes = result.get('indicators', {}).get('quote', [{}])[0].get('close', [])
+    bars = [(t, c) for t, c in zip(result.get('timestamp') or [], closes) if c is not None]
+    if not bars:
+        return None
+    stamp = bars[-1][0]
+    for moment, close in reversed(bars):
+        if close != bars[-1][1]:
+            break
+        stamp = moment
+    offset = (result.get('meta') or {}).get('gmtoffset') or 0
+    return datetime.fromtimestamp(stamp + offset, timezone.utc).date().isoformat()
+
+
 def get_yahoo_finance(symbol):
     """
     Yahoo Finance API v8 — works from GitHub Actions without keys.
@@ -178,6 +199,7 @@ def get_yahoo_finance(symbol):
             
         close = distinct_closes[-1]
         prev  = distinct_closes[-2]
+        SESSION_DATES[symbol] = _session_date(result[0])
         change_pct = ((close - prev) / prev) * 100
         
         if close > 10000:
@@ -945,6 +967,12 @@ def get_macro_calendar_eu() -> dict:
                 }
                 if prev_dep is not None:
                     result['ecb_deposit_rate']['previous'] = f'{prev_dep:.2f}%'
+                    current = []
+                    for item in clean_obs:
+                        if float(item['value']) != val_dep:
+                            break
+                        current.append(item['date'])
+                    result['ecb_deposit_rate']['changed_on'] = current[-1]
         except Exception as e:
             logger.error(f'✗ FRED ECB Deposit Rate: {e}')
 
@@ -1080,6 +1108,9 @@ def run():
     for key in ('eur_usd', 'dxy', 'sp500', 'nasdaq', 'dow', 'vix', 'tlt', 'us_10y', 'gold', 'btcusd', 'oil_brent', 'stoxx_600', 'ftse_mib', 'nikkei', 'shanghai', 'hang_seng', 'btp_10y'):
         if key in results:
             results[key]['change_period'] = 'vs_previous_close'
+    for key, symbol in FEED_SYMBOLS.items():
+        if key in results and SESSION_DATES.get(symbol):
+            results[key]['session_date'] = SESSION_DATES[symbol]
 
     # Performance settimanale — solo la domenica, alimenta il recap settimanale
     if datetime.now(timezone.utc).weekday() == 6:

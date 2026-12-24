@@ -134,7 +134,9 @@ def test_full_summary_run_with_fake_models(monkeypatch, tmp_path):
         'title': FT, 'snippet': '', 'source': 'FT', 'category': 'mercati', 'relevance_score': 1}]))
     summarizer.MARKET_DATA_PATH.write_text(json.dumps({
         'btc_etf_data': {'status': 'unverified', 'fallbacks': []},
-        'nikkei': {'change': '+1.0%', 'change_period': 'vs_previous_close'}}))
+        'nikkei': {'change': '+1.0%', 'change_period': 'vs_previous_close', 'session_date': '2026-12-23'},
+        'sp500': {'change': '+0.82%', 'change_period': 'vs_previous_close', 'session_date': '2026-12-23'},
+        'crypto': {'prices': {'BTC': {'change': '-2.53%', 'change_period': '24h'}}}}))
 
     def model(*args, purpose, **kwargs):
         if purpose == 'analysis':

@@ -93,13 +93,18 @@ ECB_MEETINGS_2026 = ['2026-02-05', '2026-03-19', '2026-04-30', '2026-06-11', '20
 MACRO_CALENDAR_END = date(2026, 12, 31)
 
 
+NO_RELEASE = (r'\b(?:nessun\w*|non ci sono|assenza di|no|there are no|nothing)\b[^.]{0,60}?'
+              r'\b(?:dat[oi]|rilasci\w*|release\w*|pubblicazion\w+|agenda|calendar\w*|data)\b')
+CALENDAR_UNAVAILABLE = ('\n\nCALENDARIO MACRO NON DISPONIBILE: non dire che non ci sono dati, '
+                        'release o appuntamenti in uscita. Ometti il tema.\n')
+
+
 def macro_calendar_covered(day):
     return day <= MACRO_CALENDAR_END
 
 
 def drop_no_release_sentences(text):
-    return ' '.join(s for s in split_sentences(text)
-                    if not re.search(r'\bnessun (?:dato|rilascio)\b|\bno (?:relevant |major )?(?:macro\w*|data)\b', s, re.I))
+    return ' '.join(s for s in split_sentences(text) if not re.search(NO_RELEASE, s, re.I))
 
 
 def ensure_reasons(briefing):
@@ -715,6 +720,9 @@ def _set_policy_rate_cards(md, *, ecb_deposit, ecb_refi, fed_rate_range,
     }
     if source_dfr.get('previous'):
         macro_eu['ecb_rate']['previous'] = source_dfr['previous']
+    # The change date proves a recent decision only for the value it was read with.
+    if source_dfr.get('changed_on') and source_dfr.get('value') == macro_eu['ecb_rate']['value']:
+        macro_eu['ecb_rate']['changed_on'] = source_dfr['changed_on']
 
     macro_eu['ecb_refi_rate'] = {
         'label': 'Tasso BCE (Refi/Mutui)',
@@ -1162,6 +1170,10 @@ def run():
         )
         user_prompt += weekend_note_it
 
+    if not macro_calendar_covered(datetime.now(timezone.utc).date()):
+        weekend_note_it += CALENDAR_UNAVAILABLE
+        user_prompt += CALENDAR_UNAVAILABLE
+
     logger.info(
         '🤖 Chiamata 1: LLM Analysis (Groq NEWS → Gemini → NEWS_2) '
         f'({len(articles_slim)} articoli, input_chars={len(SYSTEM_PROMPT) + len(user_prompt)})...'
@@ -1375,10 +1387,6 @@ def run():
             for chapter in chapters_it:
                 chapter['text'] = drop_no_release_sentences(chapter['text'])
             chapters_it = [c for c in chapters_it if c['text'].strip()]
-        # Required market chapters are completed from the feed, or nothing is published.
-        chapters_it, missing = complete_chapters(chapters_it, md, saturday=is_saturday, sunday=is_sunday)
-        if missing:
-            raise BriefingRejected('semantic:narration:required_chapter_empty=' + ','.join(missing))
         briefing['audio_narrative_it'] = chapters_it
         briefing['audio_script_it'] = "\n\n".join(c['text'] for c in chapters_it)
 
@@ -1421,6 +1429,15 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
                 raise BriefingRejected('semantic:narration:market_period=' + chapter['id'])
             if any(sentence_issue(s, supported) for s in split_sentences(chapter['text'])):
                 raise BriefingRejected('semantic:narration:claim=' + chapter['id'])
+        # Required market chapters are completed from the feed in both languages,
+        # or nothing is published.
+        chapters_it, chapters_en, missing = complete_chapters(
+            chapters_it, chapters_en, md, saturday=is_saturday, sunday=is_sunday)
+        if missing:
+            raise BriefingRejected('transient:narration:required_chapter_empty=' + ','.join(missing))
+        briefing['audio_narrative_it'] = chapters_it
+        briefing['audio_script_it'] = '\n\n'.join(c['text'] for c in chapters_it)
+        english_text = '\n\n'.join(c['text'] for c in chapters_en)
         if flow:
             for chapters, lang in ((chapters_it, 'it'), (chapters_en, 'en')):
                 for chapter in chapters:
