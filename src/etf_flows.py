@@ -1,8 +1,10 @@
 """Read the labelled net flow total of the last completed US ETF session.
 
-Order: Farside recent page, Farside full history, then Bitbo as a reserve.
-A number is used only when the whole row is coherent; otherwise the briefing
-says the figure is not verified and omits it.
+Order: Farside recent page, then Farside full history. A number is used only
+when the whole row is coherent; otherwise the briefing says the figure is not
+verified and omits it. Farside may refuse automated requests: never work around it.
+Bitbo is not a source: its coherent rows disagreed with Farside (17, 18 and 21
+December 2026), so they cannot be verified from the row alone.
 """
 from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
@@ -13,9 +15,8 @@ from bs4 import BeautifulSoup
 
 FARSIDE_URL = 'https://farside.co.uk/btc/'
 FARSIDE_ALL_URL = 'https://farside.co.uk/bitcoin-etf-flow-all-data/'
-BITBO_URL = 'https://bitbo.io/treasuries/etf-flows/'
-SOURCE_COLUMNS = {FARSIDE_URL: 'Total', FARSIDE_ALL_URL: 'Total', BITBO_URL: 'Totals'}
-SOURCE_CHAIN = (FARSIDE_URL, FARSIDE_ALL_URL, BITBO_URL)
+SOURCE_COLUMNS = {FARSIDE_URL: 'Total', FARSIDE_ALL_URL: 'Total'}
+SOURCE_CHAIN = (FARSIDE_URL, FARSIDE_ALL_URL)
 UNIT = 'USD million'
 NEW_YORK = ZoneInfo('America/New_York')
 
@@ -102,23 +103,16 @@ def read_session(html, day, source=FARSIDE_URL):
                     indices = None
                 else:
                     di = lowered.index('date') if 'date' in lowered else 0
-                    indices = (di, lowered.index(heading), len(cells), cells)
+                    indices = (di, lowered.index(heading), len(cells))
                 continue
             if not indices:
                 continue
-            di, ti, width, header = indices
+            di, ti, width = indices
             if len(cells) <= di or _session_date(cells[di]) != day:
                 continue
             if len(cells) != width:
                 reason = 'column_count_mismatch'
                 continue
-            # The reserve is accepted only when the two largest funds reported.
-            if source == BITBO_URL:
-                largest = [_amount(cells[i]) for i, name in enumerate(header)
-                           if name.upper() in ('IBIT', 'FBTC')]
-                if len(largest) == 2 and not any(largest):
-                    reason = 'reserve_major_funds_not_reported'
-                    continue
             value, problem = _row_value(
                 [c for i, c in enumerate(cells) if i not in (di, ti)], _amount(cells[ti]))
             if problem:
@@ -131,7 +125,7 @@ def read_session(html, day, source=FARSIDE_URL):
         return None, reason
     return {'last_update': day.isoformat(), 'net_flow_usd_m': values.pop(),
             'source': source, 'unit': UNIT, 'column': column,
-            'status': 'verified_reserve' if source == BITBO_URL else 'verified_primary'}, None
+            'status': 'verified_primary'}, None
 
 
 def latest_total(html, now, source=FARSIDE_URL):
@@ -160,7 +154,8 @@ def fetch_flow(fetch, now):
 
 def verified_flow(data, today):
     """Reject legacy, unverified or stale cached values before building any narrative."""
-    if not isinstance(data, dict) or data.get('source') not in SOURCE_COLUMNS or \
+    if not isinstance(data, dict) or data.get('status') != 'verified_primary' or \
+            data.get('source') not in SOURCE_COLUMNS or \
             data.get('unit') != UNIT or data.get('column') != SOURCE_COLUMNS[data['source']]:
         return None
     day = _session_date(str(data.get('last_update', '')))
@@ -174,10 +169,6 @@ def verified_flow(data, today):
     return data
 
 
-def provider_name(source):
-    return 'Bitbo' if source == BITBO_URL else 'Farside'
-
-
 def format_amount(value):
     rounded = round(value, 1)
     return f'{rounded:+.1f}' if rounded else '0.0'
@@ -188,10 +179,7 @@ def flow_card(data, today):
     if not flow:
         return {'value': 'N/A', 'change': 'Dato ETF non verificato'}
     sign, amount = ('', format_amount(flow['net_flow_usd_m']))
-    provider = provider_name(flow['source'])
-    if flow['source'] == BITBO_URL:
-        provider += ' (riserva)'
-    return {'value': f'${amount}M', 'change': f"Seduta {flow['last_update']} · {provider}",
+    return {'value': f'${amount}M', 'change': f"Seduta {flow['last_update']} · Farside",
             'session_date': flow['last_update'], 'source': flow['source'], 'unit': flow['unit']}
 
 
@@ -200,8 +188,7 @@ def flow_sentence(data, language, today):
     if not flow:
         return ''
     amount = format_amount(flow['net_flow_usd_m'])
-    provider = provider_name(flow['source'])
     if language == 'it':
         amount = amount.replace('.', ',')
-        return f"Il flusso netto totale degli ETF Bitcoin per la seduta del {flow['last_update']} è stato di {amount} milioni di dollari, secondo {provider}."
-    return f"The total net Bitcoin ETF flow for the {flow['last_update']} session was {amount} million dollars, according to {provider}."
+        return f"Il flusso netto totale degli ETF Bitcoin per la seduta del {flow['last_update']} è stato di {amount} milioni di dollari, secondo Farside."
+    return f"The total net Bitcoin ETF flow for the {flow['last_update']} session was {amount} million dollars, according to Farside."

@@ -4,8 +4,10 @@ from zoneinfo import ZoneInfo
 import pytest
 import requests
 
-from etf_flows import (BITBO_URL, FARSIDE_ALL_URL, FARSIDE_URL, expected_session, fetch_flow,
+from etf_flows import (FARSIDE_ALL_URL, FARSIDE_URL, expected_session, fetch_flow,
                        flow_card, flow_sentence, read_session)
+
+BITBO = 'https://bitbo.io/treasuries/etf-flows/'
 
 FUNDS = ('IBIT', 'FBTC', 'BITB', 'TBIT', 'EZBC', 'MSBT', 'GBTC', 'BTC')
 # Historical fixtures (Farside, 22 and 23 December 2026).
@@ -51,8 +53,8 @@ def test_years_outside_the_calendar_are_not_guessed():
     assert fetch_flow(chain({}), rome('2029-03-01T07:45'))['status'] == 'unverified'
 
 
-def test_farside_history_beats_the_reserve():
-    result = fetch_flow(chain({FARSIDE_ALL_URL: table(ROWS), BITBO_URL: table([ROWS[1]], 'Totals')}), MORNING)
+def test_farside_history_covers_an_unavailable_recent_page():
+    result = fetch_flow(chain({FARSIDE_ALL_URL: table(ROWS)}), MORNING)
     assert result['source'] == FARSIDE_ALL_URL and result['net_flow_usd_m'] == 19.8
     assert result['status'] == 'verified_primary'
     assert result['fallbacks'] == [{'source': FARSIDE_URL, 'reason': 'HTTPError'}]
@@ -69,20 +71,30 @@ def test_farside_history_beats_the_reserve():
 def test_invalid_rows_never_reach_output_in_either_language(row, reason):
     html = table([row])
     assert read_session(html, date(2026, 12, 23)) == (None, reason)
-    result = fetch_flow(chain({FARSIDE_URL: html, FARSIDE_ALL_URL: html,
-                               BITBO_URL: table([row], 'Totals')}), MORNING)
+    result = fetch_flow(chain({FARSIDE_URL: html, FARSIDE_ALL_URL: html}), MORNING)
     assert result['status'] == 'unverified' and 'net_flow_usd_m' not in result
     for language in ('it', 'en'):
         assert flow_sentence(result, language, MORNING.date()) == ''
     assert flow_card(result, MORNING.date()) == {'value': 'N/A', 'change': 'Dato ETF non verificato'}
 
 
-def test_reserve_needs_the_largest_funds_and_is_labelled():
-    partial = table([('23 Dec 2026', '0.0', '0.0', '3.3', '0.0', '0.0', '0.0', '0.0', '0.0', '3.3')], 'Totals')
-    assert fetch_flow(chain({BITBO_URL: partial}), MORNING)['status'] == 'unverified'
-    result = fetch_flow(chain({BITBO_URL: table([ROWS[1]], 'Totals')}), MORNING)
-    assert result['status'] == 'verified_reserve'
-    assert '(riserva)' in flow_card(result, MORNING.date())['change']
+def test_blocked_farside_never_falls_back_to_bitbo():
+    asked = []
+
+    def fetch(url):
+        asked.append(url)
+        raise requests.HTTPError('403')
+
+    result = fetch_flow(fetch, MORNING)
+    assert asked == [FARSIDE_URL, FARSIDE_ALL_URL] and result['status'] == 'unverified'
+
+
+def test_cached_reserve_values_are_rejected():
+    cached = {'status': 'verified_reserve', 'source': BITBO, 'unit': 'USD million',
+              'column': 'Totals', 'last_update': '2026-12-23', 'net_flow_usd_m': -325.4}
+    for value in (cached, dict(cached, status='verified_primary')):
+        assert flow_sentence(value, 'en', MORNING.date()) == ''
+        assert flow_card(value, MORNING.date())['value'] == 'N/A'
 
 
 def test_missing_total_column_conflicts_and_network_errors():
@@ -90,5 +102,5 @@ def test_missing_total_column_conflicts_and_network_errors():
     other = ('23 Dec 2026', '1.0', *['0.0'] * 7, '1.0')
     assert read_session(table([ROWS[1], other]), date(2026, 12, 23)) == (None, 'conflicting_rows')
     for error in (requests.Timeout(), requests.HTTPError('429')):
-        assert fetch_flow(chain({url: error for url in (FARSIDE_URL, FARSIDE_ALL_URL, BITBO_URL)}),
+        assert fetch_flow(chain({url: error for url in (FARSIDE_URL, FARSIDE_ALL_URL)}),
                           MORNING)['status'] == 'unverified'

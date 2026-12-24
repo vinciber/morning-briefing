@@ -8,7 +8,7 @@
 
 ## Correzione
 
-- Lettura della colonna esplicita Total dalla tabella Farside o Totals dalla tabella Bitbo di riserva, con data, unità e fonte. Righe incomplete, ambigue, future o oltre tre giorni feriali sono escluse. Il calendario delle festività di borsa non è disponibile. Il dato legacy senza provenienza viene omesso.
+- Lettura della colonna esplicita Total dalle tabelle Farside (Bitbo escluso dal 2026-12-24: righe coerenti ma diverse da Farside), con data, unità e fonte. Righe incomplete, ambigue, future o oltre tre giorni feriali sono escluse. Il calendario delle festività di borsa non è disponibile. Il dato legacy senza provenienza viene omesso.
 - Periodo di riferimento, pubblicazione, osservazione, riunione e decorrenza restano distinti. Le date passate non sono indicate come prossime. Le date di pubblicazione non documentate rimangono sconosciute.
 - Le variazioni hanno un periodo esplicito. Controlli su quantità tradotte e variazioni di singoli asset con periodo esplicito. La frase ETF deriva dal dato verificato per entrambe le lingue.
 - Controllo della notazione destinata alla sintesi vocale e test con voce finta. Nessuna prova di ascolto.

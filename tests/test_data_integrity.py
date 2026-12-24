@@ -117,15 +117,6 @@ def test_farside_multiline_header_and_placeholder():
     assert result['net_flow_usd_m'] == -13.2
 
 
-def test_bitbo_fallback_provenance():
-    from etf_flows import BITBO_URL
-    html = table([('Dec 18, 2026', '(13.2)', '(13.2)')], ('Date', 'IBIT', 'Totals'))
-    flow = latest_total(html, utc(20), BITBO_URL)
-    assert flow['source'] == BITBO_URL and flow['column'] == 'Totals'
-    assert verified_flow(flow, date(2026, 12, 21))
-    assert 'Bitbo' in flow_sentence(flow, 'en', date(2026, 12, 21))
-    assert not verified_flow(dict(flow, column='IBIT'), date(2026, 12, 21))
-
 def test_market_sentence_identity_direction_and_missing_data():
     from numeric_guard import clean_market_sentences, script_market_issues
     market = {'sp500': {'change': '-1.2%', 'change_period': 'vs_previous_close'},
