@@ -3,8 +3,15 @@ name: Morning Briefing
 
 on:
   schedule:
-    - cron: '47 5 * * *'      # UTC backup; primary trigger is the bounded Railway watchdog
-  workflow_dispatch:          # Esecuzione manuale da GitHub UI
+    # Backup of the Railway watchdog: 08:17 Rome in winter, 09:17 in summer.
+    # A late trigger is refused by the admission gate (07:40-09:30 Europe/Rome).
+    - cron: '17 7 * * *'
+  workflow_dispatch:          # Watchdog o esecuzione manuale da GitHub UI
+    inputs:
+      force_outside_window:
+        description: 'Manuale: genera anche fuori 07:40-09:30 (il limite di 3 tentativi resta)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,6 +31,7 @@ jobs:
     outputs:
       already_run: ${{ steps.check_run.outputs.already_run }}
       content_ready: ${{ steps.check_run.outputs.content_ready }}
+      published: ${{ steps.check_run.outputs.published }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,11 +45,33 @@ jobs:
         id: check_run
         run: pip install requests && python src/check_run.py
 
+  # Only gate to generation: counts the attempt before any fetch, AI or TTS.
+  admit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: check
+    if: needs.check.outputs.content_ready != 'true'
+    outputs:
+      admitted: ${{ steps.admission.outputs.admitted }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - id: admission
+        run: python src/admission.py admit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRIEFING_FORCE: ${{ inputs.force_outside_window }}
+
   briefing:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    needs: check
-    if: needs.check.outputs.content_ready != 'true'
+    needs: [check, admit]
+    if: needs.admit.outputs.admitted == 'true'
 
     steps:
       - name: Checkout
@@ -58,22 +88,26 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Verify this run attempt was admitted
+        run: |
+          pip install requests
+          python src/admission.py verify
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Install ffmpeg (for pydub)
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
       - name: STEP 1 — Fetch sources
-        if: needs.check.outputs.content_ready != 'true'
         run: python src/fetcher.py
 
       - name: STEP 1b — Fetch Market Data
-        if: needs.check.outputs.content_ready != 'true'
         run: python src/market_fetcher.py
         env:
           ALPHA_VANTAGE_KEY: ${{ secrets.ALPHA_VANTAGE_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
 
       - name: STEP 2 — AI Summarize
-        if: needs.check.outputs.content_ready != 'true'
         run: python src/summarizer.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -83,7 +117,6 @@ jobs:
           GROQ_API_KEY_NEWS_2: ${{ secrets.GROQ_API_KEY_NEWS_2 }}
 
       - name: STEP 3a — Generate Audio (Piper TTS)
-        if: needs.check.outputs.content_ready != 'true'
         run: |
           mkdir -p models
           # Download modelli da Hugging Face (Italiano + Inglese)
@@ -127,26 +160,47 @@ jobs:
         with:
           path: './docs'
 
+      - name: Record attempt outcome
+        if: always()
+        continue-on-error: true
+        run: python src/admission.py finish "${{ job.status }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Content committed but never verified as published: redeploy, no AI, no budget.
+  republish:
+    runs-on: ubuntu-latest
+    needs: check
+    if: needs.check.outputs.content_ready == 'true' && needs.check.outputs.published != 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: './docs'
+
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: [check, briefing]
+    needs: [check, briefing, republish]
     if: >-
-      needs.check.outputs.content_ready != 'true' &&
-      needs.briefing.result == 'success'
+      always() && (needs.briefing.result == 'success' ||
+      needs.republish.result == 'success')
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
 
   notify:
-    needs: [check, briefing, deploy]
+    needs: [check, briefing, republish, deploy]
     if: >-
       always() && needs.check.result == 'success' &&
-      (needs.check.outputs.content_ready == 'true' ||
-      (needs.briefing.result == 'success' && needs.deploy.result == 'success'))
+      (needs.deploy.result == 'success' ||
+      (needs.check.outputs.content_ready == 'true' &&
+      needs.check.outputs.published == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
