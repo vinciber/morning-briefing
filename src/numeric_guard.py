@@ -1,6 +1,6 @@
 """Compare explicit percentage and monetary quantities across translated chapters."""
 from collections import Counter
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 import re
 
 from text_normalize import normalize_text, split_sentences
@@ -53,13 +53,27 @@ PERIOD_PHRASES = {
     ('24h', 'it'): 'nelle 24 ore', ('24h', 'en'): 'over 24 hours',
 }
 FLAT_WORDS = r'\b(?:stabile|invariat\w+|steady|flat|unchanged)\b'
-DIRECTION_UP = r'\b(?:sale|salito|salita|rialzo|cresce|crescita|aumenta|up|rose|rises|rising|gains?|gained|higher)\b'
-DIRECTION_DOWN = r'\b(?:scende|sceso|scesa|calo|ribasso|diminuisce|down|fell|falls?|falling|loss|losses|lost|lower)\b'
+DIRECTION_UP = (r'\b(?:sale|salgono|salito|salita|rialzo|cresce|crescita|cresciut\w|aumenta|aumento|'
+                r'guadagna\w*|guadagno|avanza\w*|up|rose|rises?|rising|gains?|gained|gaining|higher|'
+                r'climb\w*|advanc\w+|rall(?:y|ies|ied))\b')
+DIRECTION_DOWN = (r'\b(?:scende|scendono|sceso|scesa|calo|cala|calano|calato|calata|ribasso|diminu\w+|'
+                  r'perde|perdono|perso|persa|perdita|cede|cedono|ceduto|arretra\w*|flessione|scivola\w*|'
+                  r'down|fell|falls?|falling|loss|losses|lost|lose[sd]?|lower|declin\w+|drop\w*|slip\w*|'
+                  r'shed\w*|slid\w*|retreat\w*|sank|sinks?|tumbl\w+)\b')
 
 
 def _assets(sentence):
     return [key for key, names in ASSET_ALIASES.items() if any(
         re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence, re.I) for name in names)]
+
+
+def _rounded(feed, narrated):
+    """Round the feed to the narrated precision (never coarser than one decimal).
+
+    A narrated "1%" may stand for a rounded "1.0", which the script cleanup strips.
+    """
+    places = max(1, -narrated.as_tuple().exponent)
+    return feed.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
 
 
 def _market_sentence_issue(sentence, market):
@@ -95,7 +109,7 @@ def _market_sentence_issue(sentence, market):
         number = -abs(number)
     elif up:
         number = abs(number)
-    if number != _decimal(change[1]):
+    if number != _rounded(_decimal(change[1]), number):
         return key + ':' + period
     return None
 

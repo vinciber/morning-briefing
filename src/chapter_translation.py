@@ -2,7 +2,7 @@
 import json
 
 from audio_chapters import TITLES, validate_narrative
-from claim_guard import claim_parity
+from claim_guard import claim_parity, drop_claim_sentences
 from numeric_guard import script_market_issues, translation_quantities_match
 
 MAX_CHAPTER_RETRIES = 3
@@ -12,8 +12,9 @@ class TranslationError(ValueError):
     """Carries a content-free fingerprint for the attempt ledger."""
 
     def __init__(self, problems):
-        # An unreadable response is a provider fault, not a rejected translation.
-        kind = 'transient' if 'unreadable' in problems.values() else 'semantic'
+        # An unreadable or partial response is a provider fault, not a rejected translation.
+        faults = {'unreadable', 'missing', 'empty', 'duplicate'}
+        kind = 'transient' if faults & set(problems.values()) else 'semantic'
         self.fingerprint = f'{kind}:translation:' + ','.join(
             f'{cid}={code}' for cid, code in sorted(problems.items()))
         super().__init__('English audio chapters are not conforming: ' + self.fingerprint)
@@ -45,8 +46,26 @@ def check_chapter(source, items, market):
     return dict(valid[0], title=TITLES[source['id']][1]), None
 
 
+def _without_claims(source, items, market):
+    """Last resort: drop rate statements from both languages, keep the rest."""
+    matches = [c for c in items or [] if c.get('id') == source['id']]
+    if len(matches) != 1 or not isinstance(matches[0].get('text'), str):
+        return None
+    italian = drop_claim_sentences(source['text'])
+    english = drop_claim_sentences(matches[0]['text'])
+    if not italian or not english:
+        return None
+    result, _ = check_chapter(dict(source, text=italian), [dict(matches[0], text=english)], market)
+    if result:
+        source['text'] = italian
+    return result
+
+
 def translate_chapters(call, source, market, logger=None):
-    """`call(chapters)` returns the parsed model JSON. Fail closed if incomplete."""
+    """`call(chapters)` returns the parsed model JSON. Fail closed if incomplete.
+
+    A source chapter may be shortened in place (see `_without_claims`).
+    """
     def attempt(chapters):
         try:
             items = _items(call(chapters))
@@ -57,8 +76,15 @@ def translate_chapters(call, source, market, logger=None):
                         [c['id'] for c in chapters], [c.get('id') for c in items or [] if c.get('id') in TITLES])
         return items
 
+    candidates = {}
+
     def check(chapter, items):
-        return (None, 'unreadable') if items is None else check_chapter(chapter, items, market)
+        if items is None:
+            return None, 'unreadable'
+        result, problem = check_chapter(chapter, items, market)
+        if problem == 'claims':
+            candidates[chapter['id']] = items
+        return result, problem
 
     done, problems = {}, {}
     items = attempt(source)
@@ -82,6 +108,12 @@ def translate_chapters(call, source, market, logger=None):
                 del problems[chapter['id']]
             else:
                 problems[chapter['id']] = problem
+    for chapter in source:
+        if problems.get(chapter['id']) == 'claims':
+            result = _without_claims(chapter, candidates.get(chapter['id']), market)
+            if result:
+                done[chapter['id']] = result
+                del problems[chapter['id']]
     if problems:
         raise TranslationError(problems)
     return [done[c['id']] for c in source]

@@ -38,8 +38,9 @@ def test_attributed_forecast_and_non_rate_statements_pass():
 
 
 def test_official_rate_cards_prove_a_decision_and_disprove_no_change():
-    market = {'macro_calendar_eu': {'ecb_rate': {'value': '2.75%', 'previous': '2.50%'}}}
-    supported = evidence([], market)
+    market = {'macro_calendar_eu': {'ecb_rate': {'value': '2.75%', 'previous': '2.50%',
+                                                'changed_on': '2026-12-23'}}}
+    supported = evidence([], market, date(2026, 12, 24))
     assert sentence_issue('La BCE ha alzato i tassi.', supported) is None
     assert sentence_issue('Tassi BCE senza variazioni recenti.', supported)
     assert sentence_issue('La BCE ha tagliato i tassi.', supported)
@@ -115,7 +116,7 @@ def test_incomplete_translation_never_passes_and_retries_are_bounded(response):
     with pytest.raises(TranslationError) as error:
         translate_chapters(lambda chapters: calls.append(1) or response, SOURCE, {})
     assert len(calls) == 4
-    assert error.value.fingerprint.startswith('semantic:translation:')
+    assert error.value.fingerprint.startswith('transient:translation:')
 
 
 def test_full_summary_run_with_fake_models(monkeypatch, tmp_path):

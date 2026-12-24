@@ -907,6 +907,14 @@ def get_macro_calendar_eu() -> dict:
                     'region': 'EU',
                     'is_main_rate': True
                 }
+                # First day of the current level, known only if an older level is in the data.
+                if prev_bce is not None:
+                    current = []
+                    for item in clean_obs:
+                        if float(item['value']) != val_bce:
+                            break
+                        current.append(item['date'])
+                    result['ecb_rate']['changed_on'] = current[-1]
                 if prev_bce is not None:
                     result['ecb_rate']['previous'] = f'{prev_bce:.2f}%'
                 logger.info(f'✅ EU Tasso BCE (Refi): {val_bce:.2f}% ({date_bce})')

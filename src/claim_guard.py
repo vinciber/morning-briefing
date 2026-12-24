@@ -5,6 +5,7 @@ must be supported by a source sentence (or an official policy value) with the
 same bank, direction and modality. Unsupported sentences are removed: this is a
 narrow guard against known failure modes, not a general fact checker.
 """
+from datetime import date, timedelta
 import re
 
 from text_normalize import normalize_text, split_sentences
@@ -20,16 +21,22 @@ BANKS = {
 }
 RATES = r'\b(?:tass[oi]|rates?|costo del denaro|borrowing costs?)\b'
 ACTIONS = {
-    'up': r'\b(?:alz\w+|aument\w+|rialz\w+|rais\w+|hik\w+|increas\w+|lift\w*)\b',
+    'up': r'\b(?:alz\w+|aument\w+|rialz\w+|rais\w+|hik\w+|increas\w+|lift\w*|rise[sn]?|rising|rose)\b',
     'down': r'\b(?:tagli\w*|abbass\w+|ridu\w+|cut\w*|lower\w*|reduc\w+)\b',
     'hold': r'\b(?:invariat\w+|fermi?|senza variazioni|manten\w+|mantien\w+|lasciat\w+|'
             r'hold\w*|held|unchanged|kept|keeps?|steady|pause\w*)\b',
 }
-FORECAST = (r'\b(?:attes[oaie]|attende\w*|aspettativ\w+|aspetta\w*|prevision\w+|preved\w+|scenario|'
-            r'potrebbe\w*|potrà|dovrebbe\w*|ipotesi|probabil\w+|stima\w*|scommett\w+|avrebbe|'
-            r'expect\w*|could|may|might|would|forecast\w*|seen|likely|bets?|pricing|'
-            r'(?:alzer|aumenter|taglier|abbasser|ridurr|manterr|lascer)\w*|will|'
-            r'to (?:raise|hike|cut|lower|hold|keep))(?!\w)')
+FORECAST = (r'\b(?:attes[oaie]|attende\w*|aspettativ\w+|aspetta\w*|prevision\w+|preved\w+|previst\w+|'
+            r'scenario|potrebbe\w*|potrà|dovrebbe\w*|ipotesi|probabil\w+|possibil\w+|stima\w*|scommett\w+|'
+            r'avrebbe|prezza\w*|prezzano|spera\w*|speranz\w+|deciderà|decideranno|'
+            r'expect\w*|could|may|might|would|whether|possible|forecast\w*|seen|likely|bets?|odds|hopes?|'
+            r'pricing|priced|'
+            r'(?:alzer|aumenter|taglier|abbasser|ridurr|manterr|lascer)\w*|will)(?!\w)')
+# "to raise" alone announces an intention; after "decided"/"decision" it reports one.
+INTENT = r'\bto (?:raise|hike|cut|lower|hold|keep)\b'
+DECIDED = r'\b(?:deciso|decis[aei]|decisione|decisioni|decide[ds]?|decision|voted|vote|agreed|votat\w+|approvat\w+)\b'
+RECENT_DECISION = timedelta(days=14)
+NEGATION = r"(?:\bnot\b|n['’]t\b|\bnon\b)(?:\s+(?:ha|hanno|to|yet|di))?\s+"
 ADVICE = (r'\b(?:consigliabile|consigliamo|vi consiglio|conviene (?:comprare|vendere|investire)|'
           r'è il momento di (?:comprare|vendere)|rivedere le (?:strategie|posizioni|allocazioni)|'
           r'it is advisable|we recommend|you should (?:buy|sell|review|consider)|'
@@ -44,7 +51,11 @@ def claims(sentence):
     if not banks or not re.search(RATES, sentence, re.I):
         return set()
     directions = [d for d, pattern in ACTIONS.items() if re.search(pattern, sentence, re.I)]
-    modality = 'forecast' if re.search(FORECAST, sentence, re.I) else 'decision'
+    # A denied move means rates were left where they were.
+    directions = sorted({'hold' if d != 'hold' and re.search(NEGATION + ACTIONS[d], sentence, re.I) else d
+                         for d in directions})
+    intent = re.search(INTENT, sentence, re.I) and not re.search(DECIDED, sentence, re.I)
+    modality = 'forecast' if intent or re.search(FORECAST, sentence, re.I) else 'decision'
     return {(bank, direction, modality) for bank in banks for direction in directions}
 
 
@@ -53,25 +64,30 @@ def _number(value):
     return float(match[0].replace(',', '.')) if match else None
 
 
-def official_claims(market):
-    """Decisions provable from the official policy rate cards."""
+def official_claims(market, today=None):
+    """Recent decisions provable from the dated official policy rate cards."""
+    today = today or date.today()
     supported = set()
     for bank, calendar, key in (('ecb', 'macro_calendar_eu', 'ecb_rate'),
                                 ('fed', 'macro_calendar', 'fed_funds')):
         card = (market.get(calendar) or {}).get(key) or {}
         value, previous = _number(card.get('value')), _number(card.get('previous'))
-        if value is not None and previous is not None and value != previous:
+        try:
+            changed = date.fromisoformat(str(card.get('changed_on')))
+        except ValueError:
+            continue  # an undated difference is no proof of a recent move
+        if value is not None and previous is not None and value != previous \
+                and timedelta(0) <= today - changed <= RECENT_DECISION:
             supported.add((bank, 'up' if value > previous else 'down', 'decision'))
     return supported
 
 
-def evidence(source_texts, market=None):
-    """Collect what the sources support; a decision also supports a forecast."""
-    supported = official_claims(market or {})
+def evidence(source_texts, market=None, today=None):
+    """Collect what the sources support. A decision never supports a forecast."""
+    supported = official_claims(market or {}, today)
     for text in source_texts:
         for sentence in split_sentences(text):
             supported |= claims(sentence)
-    supported |= {(b, d, 'forecast') for b, d, m in supported if m == 'decision'}
     return supported
 
 
@@ -98,6 +114,14 @@ def clean_claims(text, supported):
         if kept:
             paragraphs.append(' '.join(kept))
     return '\n\n'.join(paragraphs)
+
+
+def has_claim(sentence):
+    return bool(claims(sentence))
+
+
+def drop_claim_sentences(text):
+    return ' '.join(s for s in split_sentences(text) if not has_claim(s))
 
 
 def claim_parity(source, translated):

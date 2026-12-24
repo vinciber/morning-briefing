@@ -11,7 +11,7 @@ import sys
 import json
 import logging
 import re
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from dotenv import load_dotenv
 import time
@@ -22,6 +22,7 @@ from numeric_guard import script_market_issues, clean_market_sentences, label_ma
 from macro_time import future_date, policy_value, describe_indicator
 from etf_flows import verified_flow, flow_sentence, flow_card
 from admission import record_failure
+from chapter_completion import complete_chapters
 from chapter_translation import translate_chapters
 from claim_guard import (clean_article_claims, clean_briefing_claims, clean_claims,
                          evidence, sentence_issue)
@@ -86,6 +87,29 @@ FED_MEETINGS_2026 = ['2026-01-28', '2026-03-18', '2026-04-29', '2026-06-17',
 ECB_MEETINGS_2026 = ['2026-02-05', '2026-03-19', '2026-04-30', '2026-06-11', '2026-07-23',
                      '2026-09-10', '2026-10-29', '2026-12-17',
                      '2027-02-04', '2027-03-18', '2027-04-29', '2027-06-10']
+
+
+# Last day with a complete release calendar in market_fetcher: extend both together.
+MACRO_CALENDAR_END = date(2026, 12, 31)
+
+
+def macro_calendar_covered(day):
+    return day <= MACRO_CALENDAR_END
+
+
+def drop_no_release_sentences(text):
+    return ' '.join(s for s in split_sentences(text)
+                    if not re.search(r'\bnessun (?:dato|rilascio)\b|\bno (?:relevant |major )?(?:macro\w*|data)\b', s, re.I))
+
+
+def ensure_reasons(briefing):
+    """A sentiment reason emptied by the checks gets a neutral, factual line."""
+    sentiment = briefing.get('sentiment')
+    if isinstance(sentiment, dict):
+        for field, text in (('reason_it', 'Il quadro di oggi è descritto dai dati e dalle notizie riportati di seguito.'),
+                            ('reason_en', 'Today’s picture is described by the data and news reported below.')):
+            if not str(sentiment.get(field) or '').strip():
+                sentiment[field] = text
 
 
 class BriefingRejected(ValueError):
@@ -904,6 +928,8 @@ def run():
     macro_today_line = (
         f"\nMACRO OGGI ({today_iso}): {', '.join(releases_today)}\n"
         if releases_today else
+        f"\nMACRO OGGI ({today_iso}): calendario non disponibile (NON dire che non ci sono dati in uscita)\n"
+        if not macro_calendar_covered(datetime.now(timezone.utc).date()) else
         f"\nMACRO OGGI ({today_iso}): nessuno (NON inventare dati in uscita oggi)\n"
     )
 
@@ -1159,6 +1185,7 @@ def run():
         briefing = clean_briefing_market_fields(json.loads(raw_text), md)
         supported = evidence([f"{a['title']}. {a['snippet']}" for a in articles_slim], md)
         clean_briefing_claims(briefing, supported)
+        ensure_reasons(briefing)
 
         logger.info(
             '🤖 Chiamata 2: LLM Article Impacts (Groq NEWS → Gemini → NEWS_2) '
@@ -1344,9 +1371,14 @@ def run():
             chapter['text'] = clean_claims(clean_market_sentences(text, md), supported)
         # A chapter emptied by the checks is dropped, never translated or faked.
         chapters_it = [c for c in chapters_it if c['text'].strip()]
-        if not any(c['id'] not in ('intro', 'crypto', 'close') for c in chapters_it) \
-                or not any(c['id'] == 'crypto' for c in chapters_it):
-            raise BriefingRejected('semantic:narration:required_chapter_empty')
+        if not macro_calendar_covered(datetime.now(timezone.utc).date()):
+            for chapter in chapters_it:
+                chapter['text'] = drop_no_release_sentences(chapter['text'])
+            chapters_it = [c for c in chapters_it if c['text'].strip()]
+        # Required market chapters are completed from the feed, or nothing is published.
+        chapters_it, missing = complete_chapters(chapters_it, md, saturday=is_saturday, sunday=is_sunday)
+        if missing:
+            raise BriefingRejected('semantic:narration:required_chapter_empty=' + ','.join(missing))
         briefing['audio_narrative_it'] = chapters_it
         briefing['audio_script_it'] = "\n\n".join(c['text'] for c in chapters_it)
 
@@ -1380,6 +1412,8 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
             )
 
         chapters_en = translate_chapters(call_translation, chapters_it, md, logger)
+        # Translation may have removed a rate statement from both languages.
+        briefing['audio_script_it'] = '\n\n'.join(c['text'] for c in chapters_it)
         english_text = '\n\n'.join(c['text'] for c in chapters_en)
         # Last gate before anything is written, spoken or published.
         for chapter in chapters_it + chapters_en:
