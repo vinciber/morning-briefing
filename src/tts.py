@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json, logging, yaml, wave, io, os, re, hashlib
+from admission import record_failure
 from voice_text import prepare_voice_text, voice_issues
 from audio_chapters import sanitize_audio_text, validate_narrative
 from datetime import datetime, timezone
@@ -144,13 +145,13 @@ def normalize_for_tts(text: str) -> str:
         ("NIKKEI",                   "indice Nikkei"),
         ("VIX",                      "indice Vix"),
         ("DXY",                      "indice del dollaro"),
-        ("TLT",                      "ETF obbligazionario Treasury"),
+        ("TLT",                      "fondo obbligazionario Treasury"),
         ("BCE",                      "Banca Centrale Europea"),
         ("FOMC",                     "Comitato della Federal Reserve"),
         ("BOJ",                      "Banca del Giappone"),
         ("GDP",                      "PIL"),
         ("PCE",                      "indice PCE"),
-        ("CPI",                      "inflazione CPI"),
+        ("CPI",                      "inflazione al consumo"),
         ("NFP",                      "Non-Farm Payrolls"),
         ("QE",                       "quantitative easing"),
         ("QT",                       "quantitative tightening"),
@@ -438,7 +439,11 @@ def run():
             generated_files.append(str(output_mp3))
         except Exception as error:
             temporary.unlink(missing_ok=True)
-            logger.error('Audio %s generation failed: %s', lang, type(error).__name__)
+            # Speech notation labels are fixed strings, safe to log.
+            label = str(error) if str(error).startswith('Unsafe speech notation') else type(error).__name__
+            logger.error('Audio %s generation failed: %s', lang, label)
+            kind = 'semantic' if label.startswith('Unsafe speech notation') else 'transient'
+            record_failure(f'{kind}:tts:{lang}:{label}')
     temporary_json = INPUT_PATH.with_suffix('.tmp.json')
     temporary_json.write_text(json.dumps(briefing, ensure_ascii=False, indent=2), encoding='utf-8')
     temporary_json.replace(INPUT_PATH)

@@ -11,7 +11,8 @@ def check(root):
     except (OSError, ValueError):
         state = {}
     return {'already_run': str(content_ready and state.get('complete') is True).lower(),
-            'content_ready': str(content_ready).lower()}
+            'content_ready': str(content_ready).lower(),
+            'published': str(state.get('published') is True).lower()}
 
 
 if __name__ == '__main__':

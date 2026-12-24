@@ -1,11 +1,14 @@
 """Compare explicit percentage and monetary quantities across translated chapters."""
 from collections import Counter
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 import re
+from datetime import date
 
-PERCENT = re.compile(r'(?<![\w.,])([+\-−]?\d+(?:[.,]\d+)?)\s*(?:%|percent(?:o)?\b)', re.I)
+from text_normalize import normalize_text, split_sentences
+
+PERCENT = re.compile(r'(?<![\w.,%])([+\-−]?\d+(?:[.,]\d+)?)\s*(?:%|per\s?cento\b|percent\b)', re.I)
 MONEY = re.compile(
-    r'(?:\$\s*([+\-−]?\d+(?:[.,]\d+)?)\s*([MBK])\b|'
+    r'(?:\$\s*([+\-−]?\d+(?:[.,]\d+)?)\s*(million|billion|[MBK])\b|'
     r'([+\-−]?\d+(?:[.,]\d+)?)\s*(milioni|miliardi|million|billion)\s+(?:di\s+)?(?:dollari|dollars)\b)', re.I)
 SCALES = {'m': 1_000_000, 'million': 1_000_000, 'milioni': 1_000_000,
           'b': 1_000_000_000, 'billion': 1_000_000_000, 'miliardi': 1_000_000_000,
@@ -17,6 +20,7 @@ def _decimal(value):
 
 
 def quantities(text):
+    text = normalize_text(text)
     facts = [('percent', _decimal(m[1])) for m in PERCENT.finditer(text)]
     for m in MONEY.finditer(text):
         n, unit = (m[1], m[2]) if m[1] else (m[3], m[4])
@@ -34,21 +38,79 @@ ASSETS = {
     'stoxx_600': ('STOXX 600',), 'ftse_mib': ('FTSE MIB',),
     'nikkei': ('Nikkei',), 'shanghai': ('Shanghai',), 'hang_seng': ('Hang Seng',),
 }
+WEEKDAYS = (('lunedì', 'monday'), ('martedì', 'tuesday'), ('mercoledì', 'wednesday'),
+            ('giovedì', 'thursday'), ('venerdì', 'friday'))
+_DAY_IT = r'(?:luned|marted|mercoled|gioved|venerd)\w'
+_DAY_EN = r'(?:mon|tues|wednes|thurs|fri)day'
+# "seduta di venerdì" and its usual English renderings.
+NAMED_SESSION = (r'\b(?:seduta|chiusura) di ' + _DAY_IT + r'(?!\w)|'
+                 r'\b' + _DAY_EN + r'(?:[\'’]s)? (?:session|close|trading)\b|'
+                 r'\b(?:session|close|trading) (?:on|of) ' + _DAY_EN + r'\b|'
+                 r'\b(?:closed|ended|finished) (?:on )?' + _DAY_EN + r'\b')
+# A day on its own also dates the session, unless it names the comparison close.
+BARE_DAY = (r'(?<!\w)(?:luned|marted|mercoled|gioved|venerd)ì(?!\w)|\b(?:mon|tues|wednes|thurs|fri)day\b')
+COMPARISON = (r'(?:\brispetto a(?:lla|l)? (?:(?:chiusura|seduta) di )?|\b(?:versus|vs\.?|compared (?:with|to)|from|since)\s+(?:the\s+)?)'
+              r'(?:' + BARE_DAY + r')(?:[\'’]s)?(?: (?:session|close))?')
 PERIOD_WORDS = {
     '24h': r'\b(?:24\s*(?:ore|hours|h)|ventiquattro ore)\b',
     'weekly': r'\b(?:settiman\w*|settimana|weekly|week)\b',
-    'vs_previous_close': r'\b(?:seduta precedente|chiusura precedente|previous close|previous session|last close|daily|giornalier\w*)\b',
+    'vs_previous_close': r'\b(?:seduta precedente|chiusura precedente|chiusura passata|ultima seduta|'
+                         r'previous close|previous session|'
+                         r'last close|last session|daily|giornalier\w*)(?!\w)|' + NAMED_SESSION,
 }
 
 
-DIRECTION_UP = r'\b(?:sale|salito|salita|rialzo|cresce|crescita|aumenta|up|rose|rises|rising|gains?|gained|higher)\b'
-DIRECTION_DOWN = r'\b(?:scende|sceso|scesa|calo|ribasso|diminuisce|down|fell|falls?|falling|loss|losses|lost|lower)\b'
+ASSET_ALIASES = dict(ASSETS, BTC=('Bitcoin', 'BTC'), ETH=('Ethereum', 'ETH'), SOL=('Solana', 'SOL'))
+PERIOD_PHRASES = {
+    ('vs_previous_close', 'it'): 'rispetto alla chiusura precedente',
+    ('vs_previous_close', 'en'): 'versus the previous close',
+    ('24h', 'it'): 'nelle 24 ore', ('24h', 'en'): 'over 24 hours',
+}
+FLAT_WORDS = r'\b(?:stabile|invariat\w+|steady|flat|unchanged)\b'
+DIRECTION_UP = (r'\b(?:sale|salgono|salito|salita|rialzo|cresce|crescita|cresciut\w|aumenta|aumento|'
+                r'guadagna\w*|guadagno|avanza\w*|up|rose|rises?|rising|gains?|gained|gaining|higher|'
+                r'climb\w*|advanc\w+|rall(?:y|ies|ied)|increase[sd]?|surge[sd]?|jump\w*|soar\w*|balz\w+|recupera\w*)\b')
+DIRECTION_DOWN = (r'\b(?:scende|scendono|sceso|scesa|calo|cala|calano|calato|calata|ribasso|diminu\w+|'
+                  r'perde|perdono|perso|persa|perdita|cede|cedono|ceduto|arretra\w*|flessione|scivola\w*|'
+                  r'down|fell|falls?|falling|loss|losses|lost|lose[sd]?|lower|declin\w+|drop\w*|slip\w*|'
+                  r'shed\w*|slid\w*|retreat\w*|sank|sinks?|tumbl\w+|discesa|flett\w+|flett[eo]|crolla\w*|crollo|'
+                  r'decrease[sd]?|dips?|dipped|dipping|eased|eases|slump\w*|plung\w+)\b')
+# A verb in another clause ("... as the dollar slips") is about something else.
+CLAUSES = r'[,;:]\s+|\s+(?:mentre|while|whereas|as|but|ma)\s+'
 
 
-def _market_sentence_issue(sentence, market):
-    aliases = dict(ASSETS, BTC=('Bitcoin', 'BTC'), ETH=('Ethereum', 'ETH'), SOL=('Solana', 'SOL'))
-    matches = [key for key, names in aliases.items() if any(
+def _assets(sentence):
+    return [key for key, names in ASSET_ALIASES.items() if any(
         re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence, re.I) for name in names)]
+
+
+def _rounded(feed, narrated):
+    """Round the feed to the narrated precision (never coarser than one decimal).
+
+    A narrated "1%" may stand for a rounded "1.0", which the script cleanup strips.
+    """
+    places = max(1, -narrated.as_tuple().exponent)
+    return feed.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+
+
+def _named_day_mismatch(sentence, item):
+    """A weekday named for the session must be the one the feed reports."""
+    named = re.findall(BARE_DAY, re.sub(COMPARISON, '', sentence, flags=re.I), re.I)
+    try:
+        session = date.fromisoformat(str(item.get('session_date'))).weekday()
+    except ValueError:
+        return False
+    reported = WEEKDAYS[session] if session < 5 else ()
+    return any(day.lower() not in reported for day in named)
+
+
+def _market_sentence_issue(sentence, market, strict=False):
+    sentence = normalize_text(sentence)
+    # "Stable" is a claim too: without a feed change it cannot be said.
+    if re.search(r'\bBTP\b', sentence) and re.search(FLAT_WORDS, sentence, re.I) and \
+            not PERCENT.search(str((market.get('btp_10y') or {}).get('change', ''))):
+        return 'btp_10y: change not available'
+    matches = _assets(sentence)
     percentages = list(PERCENT.finditer(sentence))
     if not matches or not percentages:
         return None
@@ -65,31 +127,55 @@ def _market_sentence_issue(sentence, market):
     change = PERCENT.search(str(item.get('change', '')))
     if not change or item.get('change_period') != period:
         return key + ': missing feed period'
+    if period == 'vs_previous_close' and _named_day_mismatch(sentence, item):
+        return key + ': session day'
     number = _decimal(percentages[0][1])
-    up = bool(re.search(DIRECTION_UP, sentence, re.I))
-    down = bool(re.search(DIRECTION_DOWN, sentence, re.I))
+    clause = next((c for c in re.split(CLAUSES, sentence) if PERCENT.search(c)), sentence)
+    if not (re.search(DIRECTION_UP, clause, re.I) or re.search(DIRECTION_DOWN, clause, re.I)):
+        clause = sentence
+    up = bool(re.search(DIRECTION_UP, clause, re.I))
+    down = bool(re.search(DIRECTION_DOWN, clause, re.I))
     sign = percentages[0][1][0]
+    if (up or down) and number == 0:
+        return key + ': conflicting direction'
+    if strict and number and not (up or down) and sign not in '+-−':
+        return key + ': direction not stated'
     if (up and down) or (up and sign in '-−') or (down and sign == '+'):
         return key + ': conflicting direction'
     if down:
         number = -abs(number)
     elif up:
         number = abs(number)
-    if number != _decimal(change[1]):
+    if number != _rounded(_decimal(change[1]), number):
         return key + ':' + period
     return None
 
 
 def script_market_issues(text, market):
     """Validate asset, period, signed percentage and direction against the feed."""
-    return [issue for sentence in re.split(r'(?<=[.!?])\s+', text)
+    return [issue for sentence in split_sentences(text)
             if (issue := _market_sentence_issue(sentence, market))]
+
+
+def label_market_periods(text, market, language='it'):
+    """Name the feed period when a sentence omits it and its number matches it."""
+    result = []
+    for sentence in split_sentences(text):
+        matches = _assets(normalize_text(sentence))
+        if len(matches) == 1 and not any(re.search(p, sentence, re.I) for p in PERIOD_WORDS.values()):
+            period = '24h' if matches[0] in ('BTC', 'ETH', 'SOL') else 'vs_previous_close'
+            end = sentence[-1] if sentence[-1] in '.!?' else '.'
+            labelled = sentence.rstrip('.!?') + ', ' + PERIOD_PHRASES[period, language] + end
+            if PERCENT.search(sentence) and not _market_sentence_issue(labelled, market):
+                sentence = labelled
+        result.append(sentence)
+    return ' '.join(result)
 
 
 def clean_market_sentences(text, market):
     """Omit unverifiable market percentages before translation."""
     return ' '.join(sentence for sentence in re.split(r'(?<=[.!?])\s+', text)
-                    if not _market_sentence_issue(sentence, market))
+                    if not _market_sentence_issue(sentence, market, strict=True))
 
 
 def _without_market_percentages(text):

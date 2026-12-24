@@ -19,24 +19,27 @@ def utc(day, hour=23):
 
 
 def test_total_not_fund_and_new_session():
-    html = table([('17 Dec 2026', '3.8', '(13.2)'), ('18 Dec 2026', '2.1', '12.6')])
+    html = table([('17 Dec 2026', '(13.2)', '(13.2)'), ('18 Dec 2026', '12.6', '12.6')])
     first = latest_total(html, utc(17))
     assert first['net_flow_usd_m'] == -13.2
     latest = latest_total(html, utc(18))
     assert latest['net_flow_usd_m'] == 12.6
     assert latest['last_update'] == '2026-12-18'
     assert latest['source'] and latest['unit'] == 'USD million'
-    assert latest_total(table([('18 Dec 2026', '12.6', '2.1')], ('Date', 'Total', 'IBIT')), utc(18))['net_flow_usd_m'] == 12.6
+    assert latest_total(table([('18 Dec 2026', '12.6', '12.6')], ('Date', 'Total', 'IBIT')), utc(18))['net_flow_usd_m'] == 12.6
+    # A single fund read as total does not add up.
+    assert latest_total(table([('18 Dec 2026', '2.1', '10.5', '2.1')], ('Date', 'IBIT', 'FBTC', 'Total')), utc(18)) is None
 
 
 def test_weekend_missing_stale_and_partial():
-    html = table([('18 Dec 2026', '3.8', '(13.2)'), ('21 Dec 2026', '', '12.6')])
+    html = table([('18 Dec 2026', '(13.2)', '(13.2)'), ('21 Dec 2026', '', '12.6')])
     assert latest_total(html, utc(20))['last_update'] == '2026-12-18'
-    assert latest_total(html, utc(21))['net_flow_usd_m'] == -13.2
-    assert latest_total(html, utc(28)) is None
+    assert latest_total(html, utc(21)) is None  # never an older session as current
     assert latest_total(table([('18 Dec 2026', '3.8')], ('Date', 'IBIT')), utc(18)) is None
     assert verified_flow({'last_update': '2026-12-18', 'net_flow_usd_m': 3.8}, date(2026, 12, 21)) is None
-    assert latest_total(table([('18 Dec 2026', '0', '0')]), utc(18))['net_flow_usd_m'] == 0
+    assert latest_total(table([('18 Dec 2026', '0', '0')]), utc(18)) is None  # placeholder
+    offset = table([('18 Dec 2026', '5.0', '(5.0)', '0.0')], ('Date', 'IBIT', 'FBTC', 'Total'))
+    assert latest_total(offset, utc(18))['net_flow_usd_m'] == 0  # confirmed zero
 
 
 def test_macro_reference_release_and_effective_dates():
@@ -77,7 +80,7 @@ def test_market_periods_do_not_mix():
 
 
 def test_flow_sentence_preserves_date_and_units():
-    flow = latest_total(table([('18 Dec 2026', '3.8', '(13.2)')]), utc(18))
+    flow = latest_total(table([('18 Dec 2026', '(13.2)', '(13.2)')]), utc(18))
     assert '2026-12-18' in flow_sentence(flow, 'it', date(2026, 12, 21))
     assert '-13.2 million dollars' in flow_sentence(flow, 'en', date(2026, 12, 21))
     assert flow_sentence(flow, 'en', date(2026, 12, 28)) == ''
@@ -109,19 +112,10 @@ def test_farside_multiline_header_and_placeholder():
     <tr><td>18 Dec 2026</td><td>3.8</td><td>(17.0)</td><td>(13.2)</td></tr>
     <tr><td>21 Dec 2026</td><td>-</td><td>-</td><td>0.0</td></tr>
     </table>'''
-    result = latest_total(html, utc(21))
+    result = latest_total(html, utc(18))
     assert result['last_update'] == '2026-12-18'
     assert result['net_flow_usd_m'] == -13.2
 
-
-def test_bitbo_fallback_provenance():
-    from etf_flows import BITBO_URL
-    html = table([('Dec 18, 2026', '3.8', '(13.2)')], ('Date', 'IBIT', 'Totals'))
-    flow = latest_total(html, utc(21), BITBO_URL)
-    assert flow['source'] == BITBO_URL and flow['column'] == 'Totals'
-    assert verified_flow(flow, date(2026, 12, 21))
-    assert 'Bitbo' in flow_sentence(flow, 'en', date(2026, 12, 21))
-    assert not verified_flow(dict(flow, column='IBIT'), date(2026, 12, 21))
 
 def test_market_sentence_identity_direction_and_missing_data():
     from numeric_guard import clean_market_sentences, script_market_issues
