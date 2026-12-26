@@ -34,14 +34,20 @@ def prepare_voice_text(text, language):
     else:
         text = re.sub(r'(?<![\d.,])\d{1,3}(?:,\d{3})+(?!\d)', lambda m: m[0].replace(',', ''), text)
     # Currency sign can precede or follow the numeric sign.
-    pattern = r'(?<!\w)([+-]?)\$([+-]?)(\d+(?:[.,]\d+)?)([MBK])?\b'
+    pattern = (r'(?<!\w)([+-]?)(?:\$|USD\b)\s*([+-]?)(\d+(?:[.,]\d+)?)'
+               r'(?:\s*(million|billion|trillion|thousand|milioni|miliardi|bilioni|mila|mln|mld|mn|bn|tn|[MBKT])\b)?'
+               r'(?!\w|[.,]\d)')
     def money(m):
         sign = m[1] or m[2]
         n = m[3].replace('.', ' virgola ' if it else ' point ').replace(',', ' virgola ' if it else ' point ')
         prefix = ({'+': 'più ', '-': 'meno '} if it else {'+': 'plus ', '-': 'minus '}).get(sign, '')
-        units = {'M': 'milioni', 'B': 'miliardi', 'K': 'mila'} if it else {
-            'M': 'million', 'B': 'billion', 'K': 'thousand'}
-        unit = units.get((m[4] or '').upper())
+        units = {'M': 'milioni', 'B': 'miliardi', 'K': 'mila', 'T': 'bilioni'} if it else {
+            'M': 'million', 'B': 'billion', 'K': 'thousand', 'T': 'trillion'}
+        aliases = {'MILLION': 'M', 'MILIONI': 'M', 'MLN': 'M', 'MN': 'M',
+                   'BILLION': 'B', 'MILIARDI': 'B', 'MLD': 'B', 'BN': 'B',
+                   'THOUSAND': 'K', 'MILA': 'K', 'TRILLION': 'T', 'BILIONI': 'T', 'TN': 'T'}
+        raw_unit = (m[4] or '').upper()
+        unit = units.get(aliases.get(raw_unit, raw_unit))
         return prefix + n + (' ' + unit if unit else '') + (' di dollari' if it and unit else
                ' dollari' if it else ' dollars')
     text = re.sub(pattern, money, text, flags=re.IGNORECASE)

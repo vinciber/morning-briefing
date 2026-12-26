@@ -1412,7 +1412,10 @@ Preserve the exact array structure. Preserve each numerical period (previous clo
 NUMBER FORMATTING FOR EN TTS (critical):
 - Convert Italian decimal commas to EN dots ("4,32%" → "4.32%", "85,49 dollari" → "$85.49").
 - Use numeric form (e.g. "$4,703", "+0.41%"). Commas OK for thousands.
-- NEVER spell numbers in words unless it's a clean round threshold (e.g. "above eighty thousand dollars").
+- Keep every explicit numerical quantity in digits. Do not spell it out or round it.
+- Preserve currency and scale: "680 miliardi di dollari" means "$680 billion", not "$680 million".
+- Use full scale words (million, billion, thousand), not abbreviations.
+- For news chapters keep the order and number of sentences, one translated sentence per source sentence.
 - Preserve zero percentages explicitly.
 - Opening must be "Good morning, welcome to the Price Alert Morning Briefing."
 - Keep the transition "Let's pivot to the cryptocurrency markets..." where the Italian has "Passiamo ora al comparto degli asset digitali..."

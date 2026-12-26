@@ -7,29 +7,68 @@ from datetime import date
 from text_normalize import normalize_text, split_sentences
 
 PERCENT = re.compile(r'(?<![\w.,%])([+\-−]?\d+(?:[.,]\d+)?)\s*(?:%|per\s?cento\b|percent\b)', re.I)
+# Common financial shorthand, explicit USD amounts and locale-aware grouping.
+_MONEY_NUMBER = r'[+\-−]?\d+(?:[.,]\d+)*'
+_MONEY_SCALE = r'(?:miliardi|miliardo|milioni|milione|bilioni|bilione|migliaia|mila|thousand|million|billion|trillion|mld|mln|bn|mn|tn|[MBKT])'
 MONEY = re.compile(
-    r'(?:\$\s*([+\-−]?\d+(?:[.,]\d+)?)\s*(million|billion|[MBK])\b|'
-    r'([+\-−]?\d+(?:[.,]\d+)?)\s*(milioni|miliardi|million|billion)\s+(?:di\s+)?(?:dollari|dollars)\b)', re.I)
-SCALES = {'m': 1_000_000, 'million': 1_000_000, 'milioni': 1_000_000,
-          'b': 1_000_000_000, 'billion': 1_000_000_000, 'miliardi': 1_000_000_000,
-          'k': 1000}
+    r'(?<![\w.,])(?:(?P<sign>[+\-−]?)\s*(?:\$|USD\b)\s*(?P<prefix>' + _MONEY_NUMBER +
+    r')(?:\s*(?P<prefix_scale>' + _MONEY_SCALE + r')\b)?(?!\w|[.,]\d)|'
+    r'(?P<suffix>' + _MONEY_NUMBER + r')(?:\s*(?P<suffix_scale>' + _MONEY_SCALE + r')\b)?'
+    r'\s+(?:di\s+)?(?:US\s+)?(?:dollari|dollar[si]?|USD)\b)', re.I)
+SCALES = {'m': 1_000_000, 'mn': 1_000_000, 'mln': 1_000_000, 'million': 1_000_000,
+          'milioni': 1_000_000, 'milione': 1_000_000, 'b': 1_000_000_000,
+          'bn': 1_000_000_000, 'mld': 1_000_000_000, 'billion': 1_000_000_000,
+          'miliardi': 1_000_000_000, 'miliardo': 1_000_000_000, 'k': 1000,
+          'thousand': 1000, 'mila': 1000, 'migliaia': 1000,
+          'trillion': 1_000_000_000_000, 'tn': 1_000_000_000_000, 't': 1_000_000_000_000,
+          'bilioni': 1_000_000_000_000, 'bilione': 1_000_000_000_000}
 
 
 def _decimal(value):
     return Decimal(value.replace('−', '-').replace(',', '.'))
 
 
-def quantities(text):
+def _money_decimal(value, language):
+    """Interpret only valid digit grouping; never parse the tail of a bad amount."""
+    value = value.replace('−', '-')
+    # A mixed-separator value has an unambiguous decimal separator at the end.
+    if '.' in value and ',' in value:
+        decimal = '.' if value.rfind('.') > value.rfind(',') else ','
+    else:
+        decimal = ',' if language == 'it' else '.'
+    grouping = '.' if decimal == ',' else ','
+    # Preserve the old allowance for an unambiguous decimal in either language.
+    if grouping in value and decimal not in value and not re.fullmatch(
+            r'[+-]?\d{1,3}(?:' + re.escape(grouping) + r'\d{3})+', value):
+        decimal, grouping = grouping, decimal
+    pattern = (r'[+-]?(?:\d+|\d{1,3}(?:' + re.escape(grouping) + r'\d{3})+)'
+               r'(?:' + re.escape(decimal) + r'\d+)?')
+    if not re.fullmatch(pattern, value):
+        return None
+    return Decimal(value.replace(grouping, '').replace(decimal, '.'))
+
+
+def quantities(text, language='it'):
     text = normalize_text(text)
     facts = [('percent', _decimal(m[1])) for m in PERCENT.finditer(text)]
     for m in MONEY.finditer(text):
-        n, unit = (m[1], m[2]) if m[1] else (m[3], m[4])
-        facts.append(('USD', _decimal(n) * SCALES[unit.lower()]))
+        n = m['prefix'] or m['suffix']
+        unit = m['prefix_scale'] or m['suffix_scale']
+        sign = m['sign'] or ''
+        value = _money_decimal(n, language) if not (sign and n[0] in '+-−') else None
+        if value is None:
+            facts.append(('unparsed_money', m[0]))
+        else:
+            if sign in ('-', '−'):
+                value = -value
+            facts.append(('USD', value * SCALES.get((unit or '').lower(), 1)))
     return Counter(facts)
 
 
 def translation_quantities_match(source, translated):
-    return quantities(source) == quantities(translated)
+    italian, english = quantities(source, 'it'), quantities(translated, 'en')
+    return (not any(k[0] == 'unparsed_money' for k in italian | english)
+            and italian == english)
 
 
 ASSETS = {
