@@ -1,6 +1,7 @@
 """Translate narration chapters, retrying only the chapters that do not conform."""
 import json
 import logging
+import re
 
 from audio_chapters import TITLES, validate_narrative
 from claim_guard import claim_parity, drop_claim_sentences
@@ -65,6 +66,47 @@ def _log_cut(chapter_id, problem, before, after):
                 len(split_sentences(before)) - len(split_sentences(after)), len(split_sentences(before)))
 
 
+# An optional news chapter must not prevent the verified rest of the edition
+# from being published. If translation changes a quantity, remove potentially
+# quantitative statements symmetrically; if alignment is unclear, omit the
+# news narration explicitly. Do not copy model-generated replacement figures.
+_NEWS_QUANTITATIVE = re.compile(
+    r'\d|[%$€£]|\b(?:percent[oa]?|per cento|milion\w*|miliard\w*|bilion\w*|mila|migliaia|'
+    r'million\w*|billion\w*|thousand\w*|trillion\w*|dollar\w*|dollar[si]|euro|'
+    r'pounds?|punti|points?|USD|EUR|GBP)\b', re.I)
+_NEWS_PARTIAL = (
+    'Alcuni dettagli numerici delle notizie sono stati omessi perché non verificabili nella traduzione.',
+    'Some numerical details from the news were omitted because the translation could not be verified.',
+)
+_NEWS_OMITTED = (
+    'La sezione audio delle notizie non ha superato la verifica dei dati numerici. '
+    'Gli articoli sono disponibili nella sezione Storie in Primo Piano.',
+    'The news audio segment did not pass the numerical verification. '
+    'The articles are available in the Top Stories section.',
+)
+
+
+def _recover_news_quantities(source, candidate, market):
+    pairs = list(zip(split_sentences(source['text']), split_sentences(candidate['text'])))
+    # Only retain aligned non-quantitative pairs, never just one language.
+    kept = []
+    if len(split_sentences(source['text'])) == len(split_sentences(candidate['text'])):
+        kept = [(it, en) for it, en in pairs if not _NEWS_QUANTITATIVE.search(it)
+                and not _NEWS_QUANTITATIVE.search(en)
+                and translation_quantities_match(it, en) and claim_parity(it, en)
+                and not script_market_issues(it, market) and not script_market_issues(en, market)]
+    italian, english = ((' '.join(p[0] for p in kept) + ' ' + _NEWS_PARTIAL[0],
+                         ' '.join(p[1] for p in kept) + ' ' + _NEWS_PARTIAL[1])
+                        if kept else _NEWS_OMITTED)
+    result, problem = check_chapter(dict(source, text=italian), [dict(candidate, text=english)], market)
+    if not result:
+        return None
+    LOG.warning('Briefing news quantity fallback: retained_pairs=%d of %d', len(kept),
+                len(split_sentences(source['text'])))
+    source['text'] = italian
+    return result
+
+
 def _last_resort(source, items, problem, market):
     """Drop the offending statements from both languages and keep the rest.
 
@@ -73,6 +115,8 @@ def _last_resort(source, items, problem, market):
     matches = [c for c in items or [] if c.get('id') == source['id']]
     if len(matches) != 1 or not isinstance(matches[0].get('text'), str):
         return None
+    if source['id'] == 'notizie' and problem == 'quantities':
+        return _recover_news_quantities(source, matches[0], market)
     italian, english = source['text'], matches[0]['text']
     tried, reason = set(), problem
     while problem in RECOVERABLE:
