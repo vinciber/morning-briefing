@@ -91,9 +91,21 @@ def build_market_strip(market_data, lang='it'):
         else:
             val = item.get('value', 'N/A')
             chg = item.get('change', 'N/A')
-        wk_chg = (weekly.get(key) or {}).get('change')
-        if wk_chg and wk_chg != 'N/A':
-            chg = f'{wk_chg}{wk_suffix}'
+        if key in weekly:
+            week = weekly[key] or {}
+            wk_chg = week.get('change')
+            if week.get('status') == 'available' and wk_chg not in (None, '', 'N/A'):
+                # The weekly change and the displayed price must refer to the
+                # same completed close (particularly for BTC on Sunday).
+                val = week.get('value', val)
+                chg = f'{wk_chg}{wk_suffix}'
+            elif week.get('status') == 'unavailable':
+                # Never show a daily percentage as a substitute for missing
+                # weekly history; leave the last known level visible.
+                chg = 'n/d sett.' if lang == 'it' else 'n/a wk'
+            elif wk_chg and wk_chg != 'N/A':
+                # Historical archives predate the explicit session metadata.
+                chg = f'{wk_chg}{wk_suffix}'
         if val and val != 'N/A':
             # Per BTC ETF e simili, il segno è nel valore (es. $+10.2M$ o $-5.0M$)
             # Per gli altri è nel change (es. $+0.5\%$)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, logging, os, requests
+import json, logging, math, os, requests
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -215,11 +215,154 @@ def get_yahoo_finance(symbol):
         logger.error(f'Yahoo {symbol}: {e}')
         return 'N/A', 'N/A'
 
-def get_yahoo_weekly(symbol):
+# Yahoo daily bars are timestamped in the exchange's local trading date.
+# IANA zones also handle DST: a fixed current UTC offset is not historical.
+WEEKLY_TIMEZONES = {
+    '^GSPC': 'America/New_York', '^IXIC': 'America/New_York',
+    '^DJI': 'America/New_York', '^VIX': 'America/Chicago',
+    '^TNX': 'America/New_York', 'EXSA.DE': 'Europe/Berlin',
+    'FTSEMIB.MI': 'Europe/Rome', '^N225': 'Asia/Tokyo',
+    '000001.SS': 'Asia/Shanghai', '^HSI': 'Asia/Hong_Kong',
+    'GC=F': 'America/New_York', 'BZ=F': 'America/New_York',
+    'BTC-USD': 'UTC',
+}
+NYSE_WEEKLY = {'^GSPC', '^IXIC', '^DJI'}
+
+
+def _weekly_unavailable(symbol, reason, **metadata):
+    return {'status': 'unavailable', 'value': 'N/A', 'change': 'N/A',
+            'change_period': 'weekly', 'source': 'Yahoo Finance',
+            'source_symbol': symbol, 'reason': reason, **metadata}
+
+
+def _weekly_quote(result, symbol, now):
+    """Compare two *calendar weeks*, not two bars about seven days apart.
+
+    Traditional instruments: last observed completed trading session within
+    each Monday-Friday exchange-local week. A Thursday close on Christmas
+    week is compared with the preceding week's Friday, not Thursday.
+    For NYSE indices validate the expected session against the existing
+    calendar; elsewhere record the observed source sessions explicitly.
+    BTC: exactly seven completed UTC daily closes, never Sunday's live bar.
     """
-    Variazione SETTIMANALE (ultima chiusura vs ~7 giorni prima, venerdì su venerdì).
-    Usata la domenica per il recap settimanale del briefing.
-    """
+    if now.tzinfo is None:
+        return _weekly_unavailable(symbol, 'naive_clock')
+    if symbol not in WEEKLY_TIMEZONES:
+        return _weekly_unavailable(symbol, 'unknown_exchange')
+    meta = result.get('meta') or {}
+    if meta.get('symbol') and meta['symbol'] != symbol:
+        return _weekly_unavailable(symbol, 'source_symbol_mismatch')
+    zone_name = ('UTC' if symbol == 'BTC-USD'
+                 else (meta.get('exchangeTimezoneName') or WEEKLY_TIMEZONES[symbol]))
+    try:
+        zone = ZoneInfo(zone_name)
+    except (ValueError, KeyError):
+        return _weekly_unavailable(symbol, 'unknown_exchange_timezone')
+    local_day = now.astimezone(zone).date()
+    base = {'source_timezone': zone_name}
+    crypto = symbol == 'BTC-USD'
+    if crypto:
+        end = local_day - timedelta(days=1)
+        start = end - timedelta(days=7)
+        base.update(comparison_method='completed_utc_7d',
+                    period_start=start.isoformat(), period_end=end.isoformat())
+    else:
+        if local_day.weekday() < 5:
+            return _weekly_unavailable(symbol, 'week_not_completed', **base)
+        monday = local_day - timedelta(days=local_day.weekday())
+        previous_monday = monday - timedelta(days=7)
+        friday = monday + timedelta(days=4)
+        previous_friday = previous_monday + timedelta(days=4)
+        base.update(comparison_method='last_session_each_calendar_week',
+                    period_start=previous_monday.isoformat(), period_end=friday.isoformat(),
+                    previous_week_start=previous_monday.isoformat(),
+                    previous_week_end=previous_friday.isoformat(),
+                    current_week_start=monday.isoformat(),
+                    current_week_end=friday.isoformat())
+
+    timestamps = result.get('timestamp') or []
+    quotes = (result.get('indicators') or {}).get('quote') or []
+    closes = quotes[0].get('close') if quotes else None
+    if not isinstance(closes, list) or len(timestamps) != len(closes):
+        return _weekly_unavailable(symbol, 'malformed_daily_bars', **base)
+    bars = {}
+    for stamp, close in zip(timestamps, closes):
+        if close is None:
+            continue
+        if not (isinstance(stamp, (int, float)) and math.isfinite(stamp)
+                and isinstance(close, (int, float)) and not isinstance(close, bool)
+                and math.isfinite(close) and close > 0):
+            return _weekly_unavailable(symbol, 'invalid_daily_bar', **base)
+        at = datetime.fromtimestamp(stamp, timezone.utc)
+        day = at.astimezone(zone).date()
+        if at >= now or day >= local_day:
+            continue  # never compare a partial or future candle
+        if day in bars and bars[day] != close:
+            return _weekly_unavailable(symbol, 'conflicting_daily_bars', **base)
+        bars[day] = close
+
+    if crypto:
+        if start not in bars or end not in bars:
+            return _weekly_unavailable(symbol, 'missing_exact_utc_close', **base)
+        verification = 'exact_completed_utc_dates'
+    else:
+        prior = [d for d in bars if previous_monday <= d <= previous_friday]
+        current = [d for d in bars if monday <= d <= friday]
+        if not prior or not current:
+            return _weekly_unavailable(symbol, 'missing_calendar_week', **base)
+        start, end = max(prior), max(current)
+        # Reuse the already maintained NYSE calendar without changing its ETF
+        # logic. Missing expected dates on an ordinary week are not holidays.
+        if symbol in NYSE_WEEKLY:
+            from etf_flows import is_session, CALENDAR_YEARS
+            if previous_monday.year not in CALENDAR_YEARS or friday.year not in CALENDAR_YEARS:
+                return _weekly_unavailable(symbol, 'calendar_not_available', **base)
+            expected_start = next((previous_friday - timedelta(days=i) for i in range(5)
+                                   if is_session(previous_friday - timedelta(days=i))), None)
+            expected_end = next((friday - timedelta(days=i) for i in range(5)
+                                 if is_session(friday - timedelta(days=i))), None)
+            if (start, end) != (expected_start, expected_end):
+                return _weekly_unavailable(symbol, 'expected_session_missing', **base)
+            verification = 'nyse_calendar'
+        else:
+            verification = 'source_observed_sessions'
+            # The source's latest regular market timestamp is a second
+            # completeness check, where it identifies a closed weekday in
+            # this week. Reject missing bars and suspicious later forward-filled
+            # bars rather than silently treating either as a trading session.
+            market_time = meta.get('regularMarketTime')
+            if isinstance(market_time, (int, float)) and math.isfinite(market_time):
+                latest = datetime.fromtimestamp(market_time, timezone.utc).astimezone(zone).date()
+                if monday <= latest <= friday and latest < local_day and latest != end:
+                    return _weekly_unavailable(symbol, 'latest_source_session_mismatch', **base)
+
+    prev_close, last_close = bars[start], bars[end]
+    change_pct = (last_close / prev_close - 1) * 100
+    if last_close > 10000:
+        val = f'{last_close:,.0f}'
+    elif last_close > 100:
+        val = f'{last_close:.2f}'
+    elif last_close > 1:
+        val = f'{last_close:.4f}'
+    else:
+        val = f'{last_close:.6f}'
+    value = _format_market_value(val)
+    if symbol == '^TNX':
+        value += '%'
+    elif symbol == 'GC=F':
+        value = f'${value}/oz'
+    elif symbol in ('BTC-USD', 'BZ=F'):
+        value = f'${value}'
+    return {'status': 'available', 'value': value, 'change': f'{change_pct:+.2f}%',
+            'change_period': 'weekly', 'source': 'Yahoo Finance', 'source_symbol': symbol,
+            'session_start': start.isoformat(), 'session_end': end.isoformat(),
+            'previous_close': prev_close, 'last_close': last_close,
+            'session_verification': verification, **base}
+
+
+def get_yahoo_weekly(symbol, now=None):
+    """Sunday recap based only on dated source bars from the two target weeks."""
+    now = now or datetime.now(timezone.utc)
     try:
         url = (f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}'
                f'?interval=1d&range=1mo')
@@ -228,40 +371,15 @@ def get_yahoo_weekly(symbol):
             'Accept': 'application/json',
         }
         r = requests.get(url, headers=headers, timeout=15)
-        data = r.json()
-        result = data.get('chart', {}).get('result', [])
+        r.raise_for_status()
+        result = r.json().get('chart', {}).get('result', [])
         if not result:
-            return 'N/A', 'N/A'
-
-        ts = result[0].get('timestamp', [])
-        quote = result[0].get('indicators', {}).get('quote', [{}])[0]
-        closes = quote.get('close', [])
-        pairs = [(t, c) for t, c in zip(ts, closes) if c is not None]
-        if len(pairs) < 2:
-            return 'N/A', 'N/A'
-
-        last_ts, last_close = pairs[-1]
-        # Ultima chiusura con timestamp <= 6.5 giorni prima dell'ultima barra
-        # (venerdì precedente anche in presenza di festività infrasettimanali)
-        target = last_ts - int(6.5 * 86400)
-        prev_closes = [c for t, c in pairs if t <= target]
-        if not prev_closes:
-            return 'N/A', 'N/A'
-        prev_close = prev_closes[-1]
-        change_pct = ((last_close - prev_close) / prev_close) * 100
-
-        if last_close > 10000:
-            val = f'{last_close:,.0f}'
-        elif last_close > 100:
-            val = f'{last_close:.2f}'
-        elif last_close > 1:
-            val = f'{last_close:.4f}'
-        else:
-            val = f'{last_close:.6f}'
-        return val, f'{change_pct:+.2f}%'
+            return _weekly_unavailable(symbol, 'source_unavailable')
+        return _weekly_quote(result[0], symbol, now)
     except Exception as e:
         logger.error(f'Yahoo weekly {symbol}: {e}')
-        return 'N/A', 'N/A'
+        return _weekly_unavailable(symbol, 'source_error')
+
 
 # Simboli per il recap settimanale della domenica (chiave → ticker Yahoo)
 WEEKLY_SYMBOLS = {
@@ -1113,13 +1231,16 @@ def run():
             results[key]['session_date'] = SESSION_DATES[symbol]
 
     # Performance settimanale — solo la domenica, alimenta il recap settimanale
-    if datetime.now(timezone.utc).weekday() == 6:
-        logger.info('📆 Domenica: calcolo performance settimanali (venerdì su venerdì)...')
+    weekly_now = datetime.now(timezone.utc)
+    if weekly_now.astimezone(ZoneInfo('Europe/Rome')).weekday() == 6:
+        logger.info('📆 Domenica: confronto ultime sedute delle due settimane di calendario...')
         weekly = {}
         for key, sym in WEEKLY_SYMBOLS.items():
-            w_val, w_chg = get_yahoo_weekly(sym)
-            weekly[key] = {'value': _format_market_value(w_val), 'change': w_chg, 'change_period': 'weekly'}
-            logger.info(f'  Weekly {key}: {w_val} ({w_chg})')
+            item = get_yahoo_weekly(sym, now=weekly_now)
+            weekly[key] = item
+            logger.info(f"  Weekly {key}: {item['value']} ({item['change']}); "
+                        f"{item.get('session_start')} → {item.get('session_end')}; "
+                        f"{item.get('reason') or item.get('session_verification')}")
         results['weekly'] = weekly
 
         results['fred_week_ahead'] = get_fred_release_calendar()

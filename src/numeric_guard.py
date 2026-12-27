@@ -99,6 +99,19 @@ PERIOD_WORDS = {
 }
 
 
+# Preserve the instrument, not just the number. A ten-year yield is not a
+# cumulative return over ten years or since the start of a decade.
+US_10Y = (
+    r"\b(?:US\s+10Y(?:\s+yield)?|(?:U\.?S\.?|US|USA|United States)\s+"
+    r"(?:10|ten)[- ]year\s+(?:Treasury\s+)?(?:bond\s+)?yield|"
+    r"(?:10|ten)[- ]year\s+(?:U\.?S\.?\s+)?Treasury\s+(?:bond\s+)?yield|"
+    r"yield\s+on\s+(?:the\s+)?(?:U\.?S\.?\s+)?(?:10|ten)[- ]year\s+Treasur\w+|"
+    r"rendiment\w*\s+(?:del\s+)?(?:titolo\s+)?(?:decennal\w+|a dieci anni|a 10 anni)\s+(?:USA|US)|"
+    r"rendiment\w*\s+(?:del\s+)?(?:Treasury|titolo USA|titoli USA)\s+(?:a dieci anni|a 10 anni|decennal\w+)|"
+    r"(?:Treasury|titolo USA|titoli USA)\s+(?:decennal\w+|a dieci anni|a 10 anni))\b"
+)
+FALSE_YIELD = r"\b(?:decade[- ]to[- ]date|(?:ten|10)[- ]year (?:total |cumulative )?return|return since the start of the decade)\b"
+
 ASSET_ALIASES = dict(ASSETS, BTC=('Bitcoin', 'BTC'), ETH=('Ethereum', 'ETH'), SOL=('Solana', 'SOL'))
 PERIOD_PHRASES = {
     ('vs_previous_close', 'it'): 'rispetto alla chiusura precedente',
@@ -119,8 +132,32 @@ CLAUSES = r'[,;:]\s+|\s+(?:mentre|while|whereas|as|but|ma)\s+'
 
 
 def _assets(sentence):
-    return [key for key, names in ASSET_ALIASES.items() if any(
+    matches = [key for key, names in ASSET_ALIASES.items() if any(
         re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence, re.I) for name in names)]
+    if re.search(US_10Y, sentence, re.I):
+        matches.append('us_10y')
+    return matches
+
+
+def market_subject_parity(source, translated):
+    """Compare instrument, numeric value and period of recognised market claims.
+
+    Generic narrative without numeric market subjects is not a financial claim.
+    The signatures associate numbers with instruments instead of comparing an
+    unlabelled bag of numbers (which would accept swapped asset names).
+    """
+    def signatures(text):
+        result = Counter()
+        for sentence in split_sentences(normalize_text(text)):
+            subjects = tuple(sorted(_assets(sentence)))
+            percentages = tuple(_decimal(m[1]) for m in PERCENT.finditer(sentence))
+            periods = tuple(p for p, pattern in PERIOD_WORDS.items()
+                            if re.search(pattern, sentence, re.I))
+            if subjects and (percentages or 'us_10y' in subjects):
+                result[(subjects, percentages, periods)] += 1
+        return result
+    return (not (re.search(US_10Y, source, re.I) and re.search(FALSE_YIELD, translated, re.I))
+            and signatures(source) == signatures(translated))
 
 
 def _rounded(feed, narrated):
@@ -218,11 +255,10 @@ def clean_market_sentences(text, market):
 
 
 def _without_market_percentages(text):
-    aliases = [name for names in ASSETS.values() for name in names] + ['Bitcoin', 'BTC', 'Ethereum', 'ETH', 'Solana', 'SOL']
-    return ' '.join(sentence for sentence in re.split(r'(?<=[.!?])\s+', text)
-                    if not (PERCENT.search(sentence) and any(
-                        re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence, re.I)
-                        for name in aliases)))
+    return ' '.join(sentence for sentence in split_sentences(text)
+                    if not (re.search(FALSE_YIELD, sentence, re.I) or
+                            ('us_10y' in _assets(normalize_text(sentence))) or
+                            (PERCENT.search(sentence) and _assets(normalize_text(sentence)))))
 
 
 def clean_briefing_market_fields(briefing, market):
@@ -236,7 +272,8 @@ def clean_briefing_market_fields(briefing, market):
             if isinstance(data.get(field), str):
                 data[field] = clean_market_sentences(data[field], market)
         if all(isinstance(data.get(field), str) for field in fields):
-            if not translation_quantities_match(data[fields[0]], data[fields[1]]):
+            if (not translation_quantities_match(data[fields[0]], data[fields[1]])
+                    or not market_subject_parity(data[fields[0]], data[fields[1]])):
                 for field in fields:
                     data[field] = _without_market_percentages(data[field])
     return briefing

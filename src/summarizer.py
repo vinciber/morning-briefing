@@ -23,6 +23,7 @@ from macro_time import future_date, policy_value, describe_indicator
 from etf_flows import verified_flow, flow_sentence, flow_card
 from admission import record_failure
 from chapter_completion import complete_chapters
+from article_quantity_guard import guard_article_quantities
 from chapter_translation import translate_chapters
 from claim_guard import (clean_article_claims, clean_briefing_claims, clean_claims,
                          evidence, sentence_issue)
@@ -377,7 +378,7 @@ STRUTTURA:
 6. LA SETTIMANA IN ARRIVO (60 parole): elenca i dati macro in calendario dalla lista "SETTIMANA IN ARRIVO" (giorno + dato). Se la lista è vuota, di' che non ci sono release di primo piano in agenda.
 
 REGOLE CHIAVE:
-- Usa le variazioni SETTIMANALI, non quelle giornaliere. Specifica sempre "nella settimana" / "in settimana" / "da venerdì a venerdì".
+- Usa le variazioni SETTIMANALI, non quelle giornaliere. Specifica sempre "nella settimana" / "in settimana". Le date effettive delle due sedute possono essere diverse da venerdì per festività; non inventare una seduta.
 - MAI "ieri". MAI proiezioni di apertura per oggi: le borse sono chiuse, riaprono lunedì.
 - Prezzi assoluti SOLO alle soglie psicologiche vere.
 
@@ -1105,13 +1106,18 @@ def run():
         wk_rows = []
         for k, label in wk_labels.items():
             item = wk.get(k, {})
-            if item.get('value') and item.get('value') != 'N/A':
-                wk_rows.append(f"  {label}: {item['value']} ({item.get('change', 'N/A')} nella settimana)")
+            if (item.get('status') == 'available' and item.get('change_period') == 'weekly'
+                    and item.get('value') not in (None, '', 'N/A')
+                    and item.get('change') not in (None, '', 'N/A')
+                    and item.get('session_start') and item.get('session_end')):
+                wk_rows.append(f"  {label}: {item['value']} ({item['change']} nella settimana; "
+                               f"sedute {item['session_start']} → {item['session_end']})")
         if wk_rows:
-            sunday_lines.append("PERFORMANCE SETTIMANALE (venerdì su venerdì):\n" + "\n".join(wk_rows))
+            sunday_lines.append("PERFORMANCE SETTIMANALE (ultime sedute delle due settimane di calendario; "
+                                "Bitcoin: sette chiusure giornaliere UTC completate):\n" + "\n".join(wk_rows))
         else:
             # Safety: senza dati weekly il LLM NON deve spacciare le variazioni giornaliere per settimanali
-            sunday_lines.append("PERFORMANCE SETTIMANALE: NON DISPONIBILE — riporta solo i livelli di chiusura di venerdì SENZA citare variazioni percentuali settimanali.")
+            sunday_lines.append("PERFORMANCE SETTIMANALE: NON DISPONIBILE — riporta solo livelli delle ultime sedute verificate SENZA citare variazioni percentuali settimanali.")
 
         week_news = _load_weekly_impact_news()
         if week_news:
@@ -1407,6 +1413,7 @@ def run():
         translate_prompt = """You are a professional financial radio translator. Translate the JSON array of Italian podcast chapters to English.
 Preserve the exact array structure. Preserve each numerical period (previous close, 24 hours, week, reference month, release or effective date). For each object in the array, keep the 'id' identical, translate the 'title' and the 'text' to English preserving:
 - All numbers, percentages, and tickers exactly as in the source
+- Preserve the exact financial instrument and measure: "rendimento decennale USA" means "US ten-year Treasury yield", never "decade-to-date return". Never exchange two instruments or their periods.
 - Same narrative tone (concise, directional)
 
 NUMBER FORMATTING FOR EN TTS (critical):
@@ -1464,8 +1471,8 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
 
         # Merge article_impacts negli articoli raw
         article_impacts = briefing.pop('article_impacts', [])
-        articles_with_impact = clean_article_claims(
-            _merge_article_impacts(articles, article_impacts), md)
+        articles_with_impact = guard_article_quantities(clean_article_claims(
+            _merge_article_impacts(articles, article_impacts), md))
 
         # Costruisci briefing finale canonico
         briefing['date'] = briefing_date()
