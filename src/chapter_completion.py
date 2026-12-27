@@ -20,6 +20,7 @@ NAMES = {key: (names[0], names[0]) for key, names in ASSETS.items()}
 # The feed figure is the EXSA ETF, not the index.
 NAMES['stoxx_600'] = ('Il proxy EXSA dello STOXX 600', 'The EXSA proxy for STOXX 600')
 NAMES['BTC'] = ('Bitcoin', 'Bitcoin')
+NAMES['us_10y'] = ('Il rendimento del Treasury a dieci anni', 'The US ten-year Treasury yield')
 
 
 def _required(chapters, saturday, sunday):
@@ -97,5 +98,17 @@ def complete_chapters(italian, english, market, *, saturday=False, sunday=False)
                 chapters[chapter_id]['text'] = f"{chapters[chapter_id]['text']} {text}".strip()
             else:
                 chapters[chapter_id] = {'id': chapter_id, 'title': TITLES[chapter_id][index], 'text': text}
+    # A weekly US yield change belongs in Wall Street, explicitly distinguished
+    # from the percentage yield level or a bond's total return. The sentence
+    # is bilingual and deterministic even if the translated yield was rejected.
+    if sunday and 'wall_street' in by_it and 'wall_street' in by_en:
+        item = (market.get('weekly') or {}).get('us_10y')
+        pair = _sentences('us_10y', item, 'weekly')
+        if pair:
+            for index, chapters in enumerate((by_it, by_en)):
+                chapter = chapters['wall_street']
+                kept = [sentence for sentence in split_sentences(chapter['text'])
+                        if 'us_10y' not in _assets(normalize_text(sentence))]
+                chapter['text'] = ' '.join(kept + [pair[index]])
     ordered = lambda chapters: sorted(chapters.values(), key=lambda c: ORDER.index(c['id']))
     return ordered(by_it), ordered(by_en), sorted(missing)
