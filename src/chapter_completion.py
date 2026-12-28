@@ -6,10 +6,12 @@ depend on the translator. Every daily figure names its session date. When the
 feed cannot fill a required chapter, the edition is refused.
 """
 from datetime import date
+import re
 
 from audio_chapters import MONTHS_EN, MONTHS_IT, TITLES
 from numeric_guard import ASSETS, PERCENT, _assets, _decimal
 from text_normalize import normalize_text, split_sentences
+from spoken_markets import render_groups, notable_crypto
 
 ALL = ('sp500', 'nasdaq', 'dow', 'stoxx_600', 'ftse_mib', 'nikkei', 'shanghai', 'hang_seng')
 ASIA = ('nikkei', 'shanghai', 'hang_seng')
@@ -62,20 +64,51 @@ def _sentences(key, item, period):
 
 
 def _fallback(chapter_id, keys, market, sunday):
-    if chapter_id == 'crypto':
-        item = ((market.get('crypto') or {}).get('prices') or {}).get('BTC')
-        pairs = [_sentences('BTC', item, '24h')]
-    else:
-        source = (market.get('weekly') or {}) if sunday else market
-        period = 'weekly' if sunday else 'vs_previous_close'
-        pairs = [_sentences(key, source.get(key), period) for key in keys]
-    pairs = [p for p in pairs if p]
-    return tuple(' '.join(p[i] for p in pairs) for i in (0, 1))
+    period = '24h' if chapter_id == 'crypto' else 'weekly' if sunday else 'vs_previous_close'
+    return render_groups(keys, market, period)
 
 
 def _has_figure(text, keys):
     return any(set(_assets(s)) & set(keys) and PERCENT.search(s)
                for s in split_sentences(normalize_text(text)))
+
+
+def _unsupported_altcoin_absence(sentence):
+    # Broad no-movement claims are unnecessary, and may be false when the
+    # model overlooks a coin or its data is absent. Only remove the stock phrase.
+    return bool(re.search(r'\baltcoins?\b', sentence, re.I) and re.search(
+        r'\b(?:nessun\w*|non\s+(?:si\s+)?(?:sono|hanno|registr\w+|osserv\w+)|no)\b.*?'
+        r'\b(?:moviment\w*|movement\w*|moves?|variation\w*|variazion\w*)\b', sentence, re.I))
+
+
+# These are the provider's recurring filler templates, not a general NLP rewrite.
+_STOCK_SENTIMENT = re.compile(r'^(?:Il sentiment di mercato (?:è marcato|è caratterizzato) da un valore|Market sentiment is (?:marked|characterized) by a value)\b', re.I)
+_FEAR_CLASSES = {'extreme fear': ('paura estrema', 'extreme fear'), 'fear': ('paura', 'fear'),
+                 'neutral': ('neutralità', 'neutral'), 'greed': ('avidità', 'greed'),
+                 'extreme greed': ('avidità estrema', 'extreme greed')}
+
+
+def _shorten_stock_sentiment(italian, english, market):
+    if not italian or not english:
+        return
+    sentiment = (market.get('crypto') or {}).get('fear_greed') or {}
+    value = str(sentiment.get('value', ''))
+    label = _FEAR_CLASSES.get(str(sentiment.get('class', '')).lower())
+    if not re.fullmatch(r'\d{1,3}', value) or not 0 <= int(value) <= 100 or not label:
+        return  # do not manufacture a sentiment reading
+    parts = [split_sentences(c['text']) for c in (italian, english)]
+    matches = [[i for i, sentence in enumerate(sentences) if _STOCK_SENTIMENT.match(sentence)] for sentences in parts]
+    if any(len(indices) != 1 for indices in matches):
+        return
+    # Only replace when both languages express this reading, not a different fact.
+    if any(not re.search(r'(?<!\d)' + re.escape(value) + r'(?!\d)', sentences[indices[0]])
+           for sentences, indices in zip(parts, matches)):
+        return
+    replacements = (f'L’indice di paura e avidità è a {value}, in zona di {label[0]}.',
+                    f'The Fear and Greed Index is at {value}, in the {label[1]} range.')
+    for c, sentences, indices, replacement in zip((italian, english), parts, matches, replacements):
+        sentences[indices[0]] = replacement
+        c['text'] = ' '.join(sentences)
 
 
 def complete_chapters(italian, english, market, *, saturday=False, sunday=False):
@@ -85,17 +118,45 @@ def complete_chapters(italian, english, market, *, saturday=False, sunday=False)
     missing = []
     for chapter_id, keys in _required(italian, saturday, sunday).items():
         chapter = by_it.get(chapter_id)
-        if chapter and _has_figure(chapter['text'], keys):
+        if chapter_id == 'crypto':
+            _shorten_stock_sentiment(by_it.get(chapter_id), by_en.get(chapter_id), market)
+            # Report all material 24h moves from the structured feed, not a
+            # generic "no notable moves" from the model. Preserve other prose.
+            for chapters in (by_it, by_en):
+                if chapter_id in chapters:
+                    current = chapters[chapter_id]
+                    current['text'] = ' '.join(sentence for sentence in split_sentences(current['text'])
+                                               if not _unsupported_altcoin_absence(sentence))
+            if not (chapter and _has_figure(chapter['text'], ('BTC', 'ETH', 'SOL', 'BNB'))) and not render_groups(('BTC',), market, '24h')[0]:
+                missing.append(chapter_id)
+                continue
+            keys = ('BTC',) + notable_crypto(market)
+            if chapter and chapter['text']:
+                keys = tuple(key for key in keys if not _has_figure(chapter['text'], (key,)))
+            if not keys:
+                continue
+        elif chapter and _has_figure(chapter['text'], keys):
             continue
         extra = _fallback(chapter_id, keys, market, sunday)
         if not extra[0]:
+            # A pre-existing verified crypto figure is enough when other rows
+            # are unavailable. Do not invent missing data.
+            if chapter_id == 'crypto' and chapter and _has_figure(chapter['text'], ('BTC', 'ETH', 'SOL', 'BNB')):
+                continue
             # The Sunday recap may stand on its narrative when weekly data is absent.
             if not (chapter and sunday and chapter_id != 'crypto'):
                 missing.append(chapter_id)
             continue
         for index, (chapters, text) in enumerate(zip((by_it, by_en), extra)):
             if chapter_id in chapters:
-                chapters[chapter_id]['text'] = f"{chapters[chapter_id]['text']} {text}".strip()
+                if chapter_id == 'crypto':
+                    sentences = split_sentences(chapters[chapter_id]['text'])
+                    position = next((i for i, sentence in enumerate(sentences) if re.search(
+                        r'\b(?:sentiment|fear|paura)\b', sentence, re.I)), len(sentences))
+                    sentences.insert(position, text)
+                    chapters[chapter_id]['text'] = ' '.join(sentences).strip()
+                else:
+                    chapters[chapter_id]['text'] = f"{chapters[chapter_id]['text']} {text}".strip()
             else:
                 chapters[chapter_id] = {'id': chapter_id, 'title': TITLES[chapter_id][index], 'text': text}
     # A weekly US yield change belongs in Wall Street, explicitly distinguished

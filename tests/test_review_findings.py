@@ -7,6 +7,7 @@ from chapter_completion import complete_chapters
 from chapter_translation import TranslationError, translate_chapters
 from claim_guard import claim_parity, claims, clean_claims, evidence, official_claims
 from numeric_guard import clean_market_sentences, script_market_issues
+from spoken_markets import final_market_issues
 
 FT = 'Bank of England to raise rates in February, markets expect.'
 FEED = {key: {'change': change, 'change_period': 'vs_previous_close'} for key, change in (
@@ -80,11 +81,12 @@ def test_missing_market_chapters_are_built_from_the_feed_in_both_languages():
     assert not missing
     assert [c['id'] for c in it] == [c['id'] for c in en] == ['asia', 'occidente', 'macro', 'crypto']
     for item in it:
-        assert script_market_issues(item['text'], dated(FEED)) == []
-    assert 'Nikkei in rialzo, +1,46% rispetto alla chiusura precedente, nella seduta del 23 dicembre.' in it[0]['text']
-    assert 'Nikkei up, +1.46% versus the previous close, in the December 23 session.' in en[0]['text']
-    assert 'Bitcoin in calo, -2,53% nelle 24 ore.' in it[3]['text']
-    assert 'Bitcoin down, -2.53% over 24 hours.' in en[3]['text']
+        assert final_market_issues(item['text'], dated(FEED)) == []
+    assert 'Nella seduta del 23 dicembre, rispetto alla chiusura precedente: Il Nikkei guadagna l’1,46%' in it[0]['text']
+    assert it[0]['text'].count('chiusura precedente') == 1
+    assert 'In the session on December 23, versus the previous close: The Nikkei gains 1.46%' in en[0]['text']
+    assert 'Nelle ultime 24 ore: Bitcoin perde il 2,53%.' in it[3]['text']
+    assert 'Over the past 24 hours: Bitcoin falls 2.53%.' in en[3]['text']
 
 
 def test_a_close_without_a_session_date_is_not_narrated():
@@ -95,8 +97,8 @@ def test_a_close_without_a_session_date_is_not_narrated():
 def test_stoxx_600_is_named_as_the_exsa_proxy():
     feed = {'stoxx_600': {'change': '+0.20%', 'change_period': 'vs_previous_close', 'session_date': '2026-12-23'}}
     it, en, _ = complete_chapters([], [], feed)
-    assert it[0]['text'].startswith('Il proxy EXSA dello STOXX 600 in rialzo')
-    assert en[0]['text'].startswith('The EXSA proxy for STOXX 600 up')
+    assert 'L’ETF EXSA che replica lo STOXX 600 guadagna' in it[0]['text']
+    assert 'The EXSA ETF tracking the STOXX 600 gains' in en[0]['text']
 
 
 def test_an_edition_without_data_for_a_required_chapter_is_refused_even_if_narrated():
@@ -255,7 +257,7 @@ def test_an_unforeseen_english_period_drops_the_figure_and_the_feed_rebuilds_it(
     it, en, missing = complete_chapters(source, english, SATURDAY, saturday=True)
     assert not missing
     assert [c['id'] for c in it] == [c['id'] for c in en] == ['chiusure', 'crypto']
-    assert 'seduta del 18 dicembre' in it[0]['text'] and 'December 18 session' in en[0]['text']
+    assert 'seduta del 18 dicembre' in it[0]['text'] and 'session on December 18' in en[0]['text']
 
 
 def test_a_sunday_edition_uses_the_weekly_figures():
@@ -263,7 +265,7 @@ def test_a_sunday_edition_uses_the_weekly_figures():
               'crypto': SATURDAY['crypto']}
     it, en, missing = complete_chapters([], [], weekly, sunday=True)
     assert not missing and [c['id'] for c in it] == ['wall_street', 'europa', 'asia', 'crypto']
-    assert 'nella settimana' in it[0]['text'] and 'over the week' in en[0]['text']
+    assert 'bilancio della settimana' in it[0]['text'] and 'weekly recap' in en[0]['text']
 
 
 def test_friday_is_refused_when_the_last_session_was_thursday():
