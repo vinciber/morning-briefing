@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json, logging, yaml, wave, io, os, re, hashlib
 from admission import record_failure
+from editorial_policy import MAX_AUDIO_MS
 from voice_text import prepare_voice_text, voice_issues
 from audio_chapters import sanitize_audio_text, validate_narrative
 from datetime import datetime, timezone
@@ -390,6 +391,12 @@ def assemble_audio(voice, sections, lang):
     return combined, markers
 
 
+def enforce_duration_limit(duration_ms):
+    """Never cut content or speed up speech to meet the hard audio limit."""
+    if duration_ms > MAX_AUDIO_MS:
+        raise ValueError('Audio duration exceeds four minutes')
+
+
 def run():
     if not INPUT_PATH.exists():
         raise FileNotFoundError(INPUT_PATH)
@@ -418,6 +425,7 @@ def run():
             if not model_path.exists() or not sections_for_audio:
                 raise ValueError('Missing voice model or narration')
             combined, markers = assemble_audio(PiperVoice.load(str(model_path)), sections_for_audio, lang)
+            enforce_duration_limit(len(combined))
             combined.export(str(temporary), format='mp3', bitrate='128k')
             if temporary.stat().st_size == 0:
                 raise ValueError('Empty MP3 export')
@@ -425,6 +433,7 @@ def run():
             duration_ms = len(AudioSegment.from_mp3(str(temporary)))
             if duration_ms <= 0 or abs(duration_ms - len(combined)) > 500:
                 raise ValueError('MP3 duration does not match assembled audio')
+            enforce_duration_limit(duration_ms)
             if markers:
                 markers[-1]['end_ms'] = min(markers[-1]['end_ms'], duration_ms)
                 if any(m['start_ms'] >= m['end_ms'] or m['end_ms'] > duration_ms for m in markers):
@@ -440,9 +449,10 @@ def run():
         except Exception as error:
             temporary.unlink(missing_ok=True)
             # Speech notation labels are fixed strings, safe to log.
-            label = str(error) if str(error).startswith('Unsafe speech notation') else type(error).__name__
+            semantic = str(error).startswith('Unsafe speech notation') or str(error) == 'Audio duration exceeds four minutes'
+            label = str(error) if semantic else type(error).__name__
             logger.error('Audio %s generation failed: %s', lang, label)
-            kind = 'semantic' if label.startswith('Unsafe speech notation') else 'transient'
+            kind = 'semantic' if semantic else 'transient'
             record_failure(f'{kind}:tts:{lang}:{label}')
     temporary_json = INPUT_PATH.with_suffix('.tmp.json')
     temporary_json.write_text(json.dumps(briefing, ensure_ascii=False, indent=2), encoding='utf-8')

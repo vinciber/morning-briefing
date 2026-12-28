@@ -110,7 +110,7 @@ def sentence_issue(sentence, supported):
     if not found:
         return None
     banks = {b for b, _, _ in found}
-    if banks == {'boi'}:
+    if 'boi' in banks:
         return 'Bank of Italy does not set policy rates'
     if any(claim not in supported for claim in found if claim[0] != 'boi'):
         return 'unsupported central bank claim'

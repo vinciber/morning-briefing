@@ -131,7 +131,9 @@ def test_calendar_end_forbids_the_no_release_statement():
 def test_a_figure_written_with_special_spaces_is_not_repeated():
     text = 'Il S&P\u202f500 è in rialzo dello 0,8\u202f% rispetto alla chiusura precedente.'
     it, _, _ = complete_chapters([chapter('occidente', text)], [chapter('occidente', 'S&P.')], dated(FEED))
-    assert next(c for c in it if c['id'] == 'occidente')['text'] == text
+    actual = next(c for c in it if c['id'] == 'occidente')['text']
+    assert actual.startswith(text) and actual.count('S&P') == 1
+    assert 'Nasdaq perde lo 0,8%' in actual
 
 
 @pytest.mark.parametrize('title', [
