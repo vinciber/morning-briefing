@@ -19,6 +19,10 @@ NAMES = {
     'hang_seng': ('L’indice Hang Seng', 'The Hang Seng'),
     'stoxx_600': ('L’ETF EXSA che replica lo STOXX 600', 'The EXSA ETF tracking the STOXX 600'),
     'ftse_mib': ('Il FTSE MIB', 'The FTSE MIB'),
+    'vix': ('Il VIX', 'The VIX'), 'gold': ('L’oro', 'Gold'), 'oil_brent': ('Il Brent', 'Brent'),
+    'dxy': ('L’indice del dollaro DXY', 'The Dollar Index DXY'), 'eur_usd': ('Il cambio EUR/USD', 'EUR/USD'),
+    'us_10y': ('Il rendimento del Treasury a dieci anni', 'The US ten-year Treasury yield'),
+    'btp_10y': ('Il rendimento del BTP decennale', 'The Italian ten-year BTP yield'),
     'BTC': ('Bitcoin', 'Bitcoin'), 'ETH': ('Ethereum', 'Ethereum'),
     'SOL': ('Solana', 'Solana'), 'BNB': ('BNB', 'BNB'),
 }
@@ -32,6 +36,8 @@ def _row(market, key, period):
         item = ((market.get('crypto') or {}).get('prices') or {}).get(key) or {}
     elif period == 'weekly':
         item = (market.get('weekly') or {}).get(key) or {}
+        if item.get('status') not in (None, 'available'):
+            return None
     else:
         item = market.get(key) or {}
     if item.get('change_period') != period:
@@ -72,11 +78,11 @@ def _clause(key, value, lang, index):
             article = 'dello ' if abs(value) < 1 else 'dell’' if int(abs(value)) in (1, 8, 11) else 'del '
         else:
             article = 'lo ' if abs(value) < 1 else 'l’' if int(abs(value)) in (1, 8, 11) else 'il '
-        return f'{name} {verb} {article}{number}%'
+        return f'{name} {verb} {article}{number}%' + (' in termini relativi' if key in ('us_10y', 'btp_10y') else '')
     if not value:
         return f'{name} is unchanged at 0%'
     verb = (('gains', 'rises', 'advances') if value > 0 else ('falls', 'loses', 'declines'))[index % 3]
-    return f'{name} {verb} {number}%'
+    return f'{name} {verb} {number}%' + (' in relative terms' if key in ('us_10y', 'btp_10y') else '')
 
 
 def render_groups(keys, market, period):

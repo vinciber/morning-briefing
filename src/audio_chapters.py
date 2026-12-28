@@ -104,8 +104,8 @@ def make_it_chapters(finance, crypto, close, *, saturday=False, sunday=False):
     finance = finance.get('chapters_it', finance) if isinstance(finance, dict) else finance
     keys = ['apertura']
     keys += (['chiusure', 'notizie'] if saturday else
-             ['wall_street', 'europa', 'asia', 'commodities'] if sunday else
-             ['asia', 'occidente', 'geopolitica'])
+             ['wall_street', 'europa', 'asia', 'commodities', 'notizie'] if sunday else
+             ['asia', 'occidente', 'geopolitica', 'notizie'])
     keys += ['macro']
     chapters = []
     def add(cid, text):

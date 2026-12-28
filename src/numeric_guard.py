@@ -74,6 +74,8 @@ def translation_quantities_match(source, translated):
 ASSETS = {
     'sp500': ('S&P 500',), 'nasdaq': ('Nasdaq',), 'dow': ('Dow Jones',),
     'vix': ('VIX',), 'gold': ('oro', 'gold'), 'oil_brent': ('Brent',),
+    'dxy': ('DXY', 'Dollar Index', 'indice del dollaro'), 'eur_usd': ('EUR/USD', 'euro-dollaro', 'euro-dollar'),
+    'btp_10y': ('BTP decennale', 'BTP 10Y', 'BTP a dieci anni', 'Italian ten-year BTP', 'ten-year Italian bond yield'),
     'stoxx_600': ('STOXX 600',), 'ftse_mib': ('FTSE MIB',),
     'nikkei': ('Nikkei',), 'shanghai': ('Shanghai',), 'hang_seng': ('Hang Seng',),
 }
@@ -180,6 +182,24 @@ def _named_day_mismatch(sentence, item):
     return any(day.lower() not in reported for day in named)
 
 
+_MONTHS_IT = 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split()
+_MONTHS_EN = 'january february march april may june july august september october november december'.split()
+_IT_SESSION_DATE = re.compile(r'\b(?:seduta|chiusura) del (\d{1,2}) (' + '|'.join(_MONTHS_IT) + r')\b', re.I)
+_EN_SESSION_DATE = re.compile(r'\b(?:session|close|trading) (?:on|of|in the) (' + '|'.join(_MONTHS_EN) + r') (\d{1,2})\b|\b(' + '|'.join(_MONTHS_EN) + r') (\d{1,2}) (?:session|close|trading)\b', re.I)
+
+
+def _explicit_session_date_mismatch(sentence, item):
+    try:
+        day = date.fromisoformat(str(item.get('session_date')))
+    except ValueError:
+        day = None
+    claims = [(int(n), _MONTHS_IT.index(m.lower()) + 1) for n, m in _IT_SESSION_DATE.findall(sentence)]
+    for match in _EN_SESSION_DATE.finditer(sentence):
+        month, n = (match[1], match[2]) if match[1] else (match[3], match[4])
+        claims.append((int(n), _MONTHS_EN.index(month.lower()) + 1))
+    return bool(claims) and (not day or any((day.day, day.month) != c for c in claims))
+
+
 def _market_sentence_issue(sentence, market, strict=False):
     sentence = normalize_text(sentence)
     # "Stable" is a claim too: without a feed change it cannot be said.
@@ -187,6 +207,10 @@ def _market_sentence_issue(sentence, market, strict=False):
             not PERCENT.search(str((market.get('btp_10y') or {}).get('change', ''))):
         return 'btp_10y: change not available'
     matches = _assets(sentence)
+    # Feed changes are relative percentages, never an asserted number of basis
+    # points or percentage points. A yield level/delta requires separate data.
+    if set(matches) & {'us_10y', 'btp_10y'} and re.search(r'\b(?:basis points?|percentage points?|punti base|punti percentuali|bps?|pb)\b', sentence, re.I):
+        return 'yield: unsupported change unit'
     percentages = list(PERCENT.finditer(sentence))
     if not matches or not percentages:
         return None
@@ -203,7 +227,7 @@ def _market_sentence_issue(sentence, market, strict=False):
     change = PERCENT.search(str(item.get('change', '')))
     if not change or item.get('change_period') != period:
         return key + ': missing feed period'
-    if period == 'vs_previous_close' and _named_day_mismatch(sentence, item):
+    if period == 'vs_previous_close' and (_named_day_mismatch(sentence, item) or _explicit_session_date_mismatch(sentence, item)):
         return key + ': session day'
     number = _decimal(percentages[0][1])
     clause = next((c for c in re.split(CLAUSES, sentence) if PERCENT.search(c)), sentence)

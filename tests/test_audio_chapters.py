@@ -114,3 +114,37 @@ def test_actual_text_before_synthesis(tts):
         assert all(part in spoken for part in expected)
         from voice_text import voice_issues
         assert not voice_issues(spoken, lang)
+
+
+def test_duration_limit_boundary(tts):
+    tts.enforce_duration_limit(240_000)
+    with pytest.raises(ValueError, match='Audio duration exceeds four minutes'):
+        tts.enforce_duration_limit(240_001)
+
+
+def test_overlong_assembled_episode_never_exports_or_publishes_manifest(tts, monkeypatch):
+    failures = []
+    monkeypatch.setattr(tts, 'record_failure', failures.append)
+    monkeypatch.setattr(tts, 'assemble_audio', lambda *args: (tts.AudioSegment.silent(duration=240_001), []))
+    def fail_if_exported(*args, **kwargs):
+        pytest.fail('overlong audio must not be exported')
+    monkeypatch.setattr(tts.AudioSegment, 'export', fail_if_exported)
+    assert tts.run() == []
+    result = json.loads(tts.INPUT_PATH.read_text())
+    assert 'audio_manifest_it' not in result and 'audio_manifest_en' not in result
+    assert result['audio_narrative_it'][0]['text'] == 'BTC +2%'
+    assert failures == ['semantic:tts:it:Audio duration exceeds four minutes',
+                        'semantic:tts:en:Audio duration exceeds four minutes']
+
+
+def test_mp3_padding_cannot_exceed_duration_limit(tts, monkeypatch):
+    failures = []
+    monkeypatch.setattr(tts, 'record_failure', failures.append)
+    monkeypatch.setattr(tts, 'assemble_audio', lambda *args: (tts.AudioSegment.silent(duration=240_000), []))
+    monkeypatch.setattr(tts.AudioSegment, 'export', lambda self, path, **kwargs: Path(path).write_bytes(b'synthetic'))
+    monkeypatch.setattr(tts.AudioSegment, 'from_mp3', lambda *args: tts.AudioSegment.silent(duration=240_001))
+    assert tts.run() == []
+    result = json.loads(tts.INPUT_PATH.read_text())
+    assert 'audio_manifest_it' not in result and 'audio_manifest_en' not in result
+    assert not list(tts.OUTPUT_DIR.glob('*.mp3'))
+    assert len(failures) == 2 and all('duration exceeds four minutes' in f for f in failures)

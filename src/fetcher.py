@@ -14,6 +14,8 @@ import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from difflib import SequenceMatcher
+from urllib.parse import urlsplit
+from editorial_policy import INSTITUTIONAL, canonical_url, eligible_story, strict_datetime, qualified_report_content
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -91,6 +93,8 @@ WEBFETCH_NAV_BLACKLIST = [
     'local websites', 'regional sites', 'change region', 'global home',
     'rss feed', 'follow us', 'social media', 'help & support', 'help center',
     'accessibility', 'disclaimer', 'modern slavery', 'do not sell',
+    'our approach to sustainability', 'global investment research', 'investing & trading education',
+    'wealth management insights',
 ]
 
 TIER_SCORE = {1: 1.0, 2: 0.75, 3: 0.5, 4: 0.3}
@@ -289,7 +293,8 @@ def fetch_rss_feed(source: dict, tier: int) -> list[dict]:
             logger.warning(f'Feed RSS non valido o vuoto: {name} ({url})')
             return []
 
-        cutoff = datetime.now(timezone.utc) - timedelta(hours=36)
+        now = datetime.now(timezone.utc)
+        cutoff = now - (timedelta(days=7) if source.get('frequency') == 'weekly' else timedelta(hours=36))
         articles = []
 
         for entry in feed.entries[:30]:  # Max 30 entries per feed
@@ -311,13 +316,13 @@ def fetch_rss_feed(source: dict, tier: int) -> list[dict]:
             link = getattr(entry, 'link', url)
             date_str = parse_date(entry)
 
-            # Filtro per data (ultime 36 ore — margine generoso)
-            try:
-                article_dt = datetime.fromisoformat(date_str.replace('Z', '+00:00'))
-                if article_dt < cutoff:
-                    continue
-            except Exception:
-                pass  # Se non riusciamo a parsare la data, includiamo l'articolo
+            # Do not present future event dates or undated pages as fresh news.
+            article_dt = strict_datetime(date_str)
+            if article_dt and article_dt < cutoff:
+                continue
+            event_date = date_str if article_dt and article_dt > now else None
+            if event_date:
+                date_str = ''
 
             # Fallback snippet (Problem 3)
             if not snippet:
@@ -333,6 +338,8 @@ def fetch_rss_feed(source: dict, tier: int) -> list[dict]:
                 'category': normalize_category(source.get('category', 'mercati')), # Normalize here (Problem 2)
                 'snippet': snippet,
                 'date': date_str,
+                'date_status': 'published' if date_str and article_dt else 'unverified',
+                **({'event_date': event_date} if event_date else {}),
                 'relevance_score': round(score, 3),
             })
 
@@ -431,6 +438,91 @@ def fetch_webfetch_source(source: dict, tier: int = 3) -> list[dict]:
         return []
 
 
+
+def _article_metadata(html, expected_url):
+    """Return only datePublished + meaningful description from a matching article page.
+
+    Never treat listing dates, dateModified, event startDate, or fetch time as publication.
+    """
+    soup = BeautifulSoup(html, 'html.parser')
+    canonical = soup.find('link', rel='canonical')
+    if canonical and canonical_url(canonical.get('href')) != canonical_url(expected_url):
+        return None
+    nodes = []
+    for tag in soup.find_all('script', type='application/ld+json'):
+        try:
+            value = json.loads(tag.string or tag.get_text())
+        except (ValueError, TypeError):
+            continue
+        values = value if isinstance(value, list) else [value]
+        for item in values:
+            if isinstance(item, dict):
+                nodes.extend(item.get('@graph', []) if isinstance(item.get('@graph'), list) else [])
+                nodes.append(item)
+    types = {'Article', 'NewsArticle', 'BlogPosting', 'Report', 'AnalysisNewsArticle'}
+    for node in nodes:
+        if not isinstance(node, dict):
+            continue
+        kinds = node.get('@type', [])
+        kinds = [kinds] if isinstance(kinds, str) else kinds
+        if not isinstance(kinds, list) or not any(k in types for k in kinds):
+            continue
+        url = node.get('url') or node.get('mainEntityOfPage') or node.get('@id')
+        if isinstance(url, dict): url = url.get('@id')
+        if not url or canonical_url(url) != canonical_url(expected_url):
+            continue
+        title = clean_html(str(node.get('headline') or ''))
+        description = clean_html(str(node.get('description') or ''))
+        published = strict_datetime(node.get('datePublished'))
+        if title and description and published and title.casefold() != description.casefold():
+            return {'title': title[:240], 'snippet': description[:500], 'date': published.isoformat(),
+                    'document_type': next(k for k in kinds if k in types)}
+    return None
+
+
+def verify_institutional_reports(source, candidates, now, fetch=None):
+    """At most 3 candidate document reads per source, 2 reports, no redirect or new provider."""
+    selected, attempted = [], 0
+    origin = urlsplit(source['url']).hostname
+    seen = set()
+    # Prefer plausible document titles/path details before the bounded reads.
+    candidates = sorted(candidates, key=lambda a: (float(a.get('relevance_score') or 0), len(urlsplit(str(a.get('url') or '')).path)), reverse=True)
+    for candidate in candidates:
+        if len(selected) >= 2:
+            break
+        url = canonical_url(candidate.get('url'))
+        if not url or urlsplit(url).hostname != origin or url in seen:
+            continue
+        seen.add(url)
+        art = dict(candidate, url=url)
+        art.pop('editorial_report', None)
+        if source.get('type') == 'rss':
+            art['document_type'] = 'rss_analysis'
+            if qualified_report_content(art):
+                art['editorial_report'] = True
+                if eligible_story(art, now, institutional=True): selected.append(art)
+            continue
+        if attempted >= 3:
+            break
+        attempted += 1
+        try:
+            if fetch is None:
+                resp = requests.get(url, headers={'User-Agent': USER_AGENT}, timeout=8, allow_redirects=False)
+                if resp.status_code != 200: continue
+                html = resp.text
+            else:
+                html = fetch(url)
+            metadata = _article_metadata(html, url)
+        except Exception:
+            continue
+        if metadata:
+            art.update(metadata)
+            art['date_status'] = 'published'
+            if qualified_report_content(art):
+                art['editorial_report'] = True
+                if eligible_story(art, now, institutional=True): selected.append(art)
+    return selected
+
 # ---------------------------------------------------------------------------
 # Pipeline
 # ---------------------------------------------------------------------------
@@ -466,7 +558,8 @@ def smart_select(articles):
     if is_monday:
         for art in articles:
             if art.get('source') in weekly_sources:
-                weekly_protected.append(art)
+                if eligible_story(art, datetime.now(timezone.utc), institutional=True):
+                    weekly_protected.append(art)
             else:
                 regular_articles.append(art)
         logger.info(f'📅 Lunedì: {len(weekly_protected)} articoli settimanali protetti '
@@ -575,11 +668,17 @@ def run():
             continue
         stype = source.get('type', 'rss')
         if stype == 'rss':
-            all_articles.extend(fetch_rss_feed(source, tier=2))
+            candidates = fetch_rss_feed(source, tier=2)
         elif stype == 'scraper':
-            all_articles.extend(_fetch_pimco(source, tier=2))
+            candidates = _fetch_pimco(source, tier=2)
         else:
-            all_articles.extend(fetch_webfetch_source(source, tier=2))
+            candidates = fetch_webfetch_source(source, tier=2)
+        if source.get('name') in INSTITUTIONAL:
+            verified = verify_institutional_reports(source, candidates, datetime.now(timezone.utc))
+            logger.info(f'Editorial institutional: {source["name"]} {len(verified)}/{len(candidates)} verified publication candidates')
+            all_articles.extend(verified)
+        else:
+            all_articles.extend(candidates)
             
     # Task 4: Cross-Reference Scoring
     _calculate_cross_reference_score(all_articles)
@@ -608,7 +707,7 @@ def run():
         src = a.get('source', '')
         score = a.get('relevance_score', 0)
         if src in PROTECTED_SOURCES:
-            return True
+            return eligible_story(a, datetime.now(timezone.utc), institutional=True)
         if src in GENERAL_SOURCES:
             return score >= 0.5
         return score >= 0.3

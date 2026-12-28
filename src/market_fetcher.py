@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import json, logging, math, os, requests
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from macro_time import reference_period
@@ -145,7 +145,7 @@ def get_europe_futures_signal(now=None):
 
 # Exchange date of the last close returned for each symbol.
 SESSION_DATES = {}
-FEED_SYMBOLS = {'vix': '^VIX', 'gold': 'GC=F', 'oil_brent': 'BZ=F', 'sp500': '^GSPC', 'nasdaq': '^IXIC', 'dow': '^DJI', 'stoxx_600': 'EXSA.DE',
+FEED_SYMBOLS = {'dxy': 'DX-Y.NYB', 'eur_usd': 'EURUSD=X', 'us_10y': '^TNX', 'btp_10y': '10YITY.B', 'vix': '^VIX', 'gold': 'GC=F', 'oil_brent': 'BZ=F', 'sp500': '^GSPC', 'nasdaq': '^IXIC', 'dow': '^DJI', 'stoxx_600': 'EXSA.DE',
                 'ftse_mib': 'FTSEMIB.MI', 'nikkei': '^N225', 'shanghai': '000001.SS', 'hang_seng': '^HSI'}
 
 
@@ -170,6 +170,7 @@ def get_yahoo_finance(symbol):
     Symbols: ^GSPC, ^VIX, GC=F (gold), BZ=F (brent), ^TNX (US10Y),
              TLT, DX-Y.NYB (DXY), ^STOXX600, ^N225, 000001.SS, BTC-USD
     """
+    SESSION_DATES.pop(symbol, None)
     try:
         url = (f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}'
                f'?interval=1d&range=5d')
@@ -182,7 +183,10 @@ def get_yahoo_finance(symbol):
         result = data.get('chart', {}).get('result', [])
         if not result:
             return 'N/A', 'N/A'
-        
+        reported_symbol = (result[0].get('meta') or {}).get('symbol')
+        if reported_symbol and reported_symbol != symbol:
+            return 'N/A', 'N/A'
+
         indicators = result[0].get('indicators', {})
         quote = indicators.get('quote', [{}])[0]
         closes = quote.get('close', [])
@@ -399,6 +403,7 @@ WEEKLY_SYMBOLS = {
 }
 
 def get_stooq(symbol):
+    SESSION_DATES.pop(symbol, None)
     try:
         url = f'https://stooq.com/q/d/l/?s={symbol}&i=d'
         r = requests.get(url, timeout=15, headers={'User-Agent': 'Mozilla/5.0'})
@@ -422,6 +427,10 @@ def get_stooq(symbol):
             
         close = float(last[4])
         prev_close = float(prev[4])
+        last_day, prev_day = date.fromisoformat(last[0]), date.fromisoformat(prev[0])
+        if last_day <= prev_day or not math.isfinite(close) or not math.isfinite(prev_close) or prev_close == 0:
+            return 'N/A', 'N/A'
+        SESSION_DATES[symbol] = last_day.isoformat()
         change_pct = ((close - prev_close) / prev_close) * 100
         
         if close > 1000:
@@ -438,6 +447,7 @@ def get_stooq(symbol):
 def get_btp_10y_yield():
     """Recupera il rendimento del BTP 10Y. Prova Stooq, fallback su FRED."""
     # 1. Prova Stooq (Daily)
+    SESSION_DATES.pop('10YITY.B', None)
     val, chg = get_stooq('10YITY.B')
     if val != 'N/A':
         return val, chg
@@ -701,18 +711,18 @@ def get_macro_calendar() -> dict:
     # Fonte: https://www.bls.gov/schedule/ e https://www.federalreserve.gov/
     RELEASE_SCHEDULE = {
         'cpi':         ['2026-01-14', '2026-02-12', '2026-03-12', '2026-04-10', '2026-05-13', '2026-06-10',
-                        '2026-07-14', '2026-08-12', '2026-09-11', '2026-10-13', '2026-11-12', '2026-12-10'],
+                        '2026-07-14', '2026-08-12', '2026-09-11', '2026-10-13', '2026-11-12', '2026-12-10', '2027-01-13'],
         'core_cpi':    ['2026-01-14', '2026-02-12', '2026-03-12', '2026-04-10', '2026-05-13', '2026-06-10',
-                        '2026-07-14', '2026-08-12', '2026-09-11', '2026-10-13', '2026-11-12', '2026-12-10'],
+                        '2026-07-14', '2026-08-12', '2026-09-11', '2026-10-13', '2026-11-12', '2026-12-10', '2027-01-13'],
         'nfp':         ['2026-01-09', '2026-02-06', '2026-03-06', '2026-04-03', '2026-05-08', '2026-06-05',
-                        '2026-07-02', '2026-08-07', '2026-09-04', '2026-10-02', '2026-11-06', '2026-12-04'],
+                        '2026-07-02', '2026-08-07', '2026-09-04', '2026-10-02', '2026-11-06', '2026-12-04', '2027-01-08'],
         'unemployment':['2026-01-09', '2026-02-06', '2026-03-06', '2026-04-03', '2026-05-08', '2026-06-05',
-                        '2026-07-02', '2026-08-07', '2026-09-04', '2026-10-02', '2026-11-06', '2026-12-04'],
+                        '2026-07-02', '2026-08-07', '2026-09-04', '2026-10-02', '2026-11-06', '2026-12-04', '2027-01-08'],
         'pce_core':    ['2026-01-30', '2026-02-27', '2026-03-28', '2026-04-30', '2026-05-29', '2026-06-26',
-                        '2026-07-31', '2026-08-28', '2026-09-25', '2026-10-30', '2026-11-25', '2026-12-23'],
+                        '2026-07-31', '2026-08-28', '2026-09-25', '2026-10-30', '2026-11-25', '2026-12-23', '2027-01-28'],
         'fed_funds':   ['2026-01-28', '2026-03-18', '2026-04-29', '2026-06-17', '2026-07-29', '2026-09-16',
                         '2026-10-28', '2026-12-09', '2027-01-27', '2027-03-17'],
-        'gdp':         ['2026-01-29', '2026-04-29', '2026-07-29', '2026-10-29', '2026-12-23'],
+        'gdp':         ['2026-01-29', '2026-04-29', '2026-07-29', '2026-10-29', '2026-12-23', '2027-01-28'],
     }
 
     def _next_release_for(key):
@@ -922,7 +932,7 @@ def get_macro_calendar_eu() -> dict:
         'ecb_rate':        ['2026-01-30', '2026-03-06', '2026-04-02', '2026-04-30', '2026-06-05', '2026-07-17',
                             '2026-09-10', '2026-10-29', '2026-12-17', '2027-02-04', '2027-03-18'],
         'cpi_eu':          ['2026-01-07', '2026-02-03', '2026-03-03', '2026-04-02', '2026-04-30', '2026-06-03',
-                            '2026-07-01', '2026-07-31', '2026-09-01', '2026-10-01', '2026-10-30', '2026-12-01'],
+                            '2026-07-01', '2026-07-31', '2026-09-01', '2026-10-01', '2026-10-30', '2026-12-01', '2027-01-06'],
         'gdp_eu':          ['2026-01-30', '2026-04-30', '2026-07-31', '2026-10-30'],
         'unemployment_eu': ['2026-01-09', '2026-02-03', '2026-03-03', '2026-04-01', '2026-04-30', '2026-06-03',
                             '2026-07-01', '2026-07-31', '2026-09-01', '2026-10-01', '2026-10-30', '2026-12-01'],
@@ -1229,6 +1239,8 @@ def run():
     for key, symbol in FEED_SYMBOLS.items():
         if key in results and SESSION_DATES.get(symbol):
             results[key]['session_date'] = SESSION_DATES[symbol]
+            results[key]['source_symbol'] = symbol
+            results[key]['source'] = 'Stooq' if key == 'btp_10y' else 'Yahoo Finance'
 
     # Performance settimanale — solo la domenica, alimenta il recap settimanale
     weekly_now = datetime.now(timezone.utc)
