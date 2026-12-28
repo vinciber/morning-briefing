@@ -65,6 +65,9 @@ def prepare_voice_text(text, language):
                   lambda m: ({'+': 'più ', '-': 'meno '} if it else {'+': 'plus ', '-': 'minus '})[m[1]], text)
     text = re.sub(r'(?<![\w.,])(\d+)[.,](\d+)(?!\w|[.,]\d)',
                   lambda m: m[1] + (' virgola ' if it else ' point ') + m[2], text)
+    # The Italian article must agree with the expanded spoken noun.
+    if it:
+        text = re.sub(r"\b([Ll])['’]\s*ETF\b", lambda m: ('Il' if m[1] == 'L' else 'il') + ' fondo negoziato in borsa', text)
     for acronym, spoken in ACRONYMS[language].items():
         text = re.sub(r'\b' + acronym + r'\b', spoken, text)
     return text

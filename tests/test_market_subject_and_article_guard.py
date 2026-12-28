@@ -4,6 +4,7 @@ from article_quantity_guard import guard_article_quantities
 from chapter_completion import complete_chapters
 from chapter_translation import check_chapter, translate_chapters
 from numeric_guard import market_subject_parity, script_market_issues
+from spoken_markets import final_market_issues
 
 def chapter(cid, text):
     return {'id': cid, 'title': cid, 'text': text}
@@ -46,8 +47,8 @@ def test_actual_yield_mistranslation_retries_then_rebuilds_both_languages():
     assert 'ten-year Treasury yield' in wall_en
     assert 'decade-to-date' not in wall_en
     assert '+1,15%' in wall_it and '+1.15%' in wall_en
-    assert not script_market_issues(wall_it, MARKET)
-    assert not script_market_issues(wall_en, MARKET)
+    assert not final_market_issues(wall_it, MARKET, language="it")
+    assert not final_market_issues(wall_en, MARKET, language="en")
     assert market_subject_parity(wall_it, wall_en)
 
 @pytest.mark.parametrize('bad_title', [

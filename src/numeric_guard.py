@@ -112,7 +112,7 @@ US_10Y = (
 )
 FALSE_YIELD = r"\b(?:decade[- ]to[- ]date|(?:ten|10)[- ]year (?:total |cumulative )?return|return since the start of the decade)\b"
 
-ASSET_ALIASES = dict(ASSETS, BTC=('Bitcoin', 'BTC'), ETH=('Ethereum', 'ETH'), SOL=('Solana', 'SOL'))
+ASSET_ALIASES = dict(ASSETS, BTC=('Bitcoin', 'BTC'), ETH=('Ethereum', 'ETH'), SOL=('Solana', 'SOL'), BNB=('BNB',))
 PERIOD_PHRASES = {
     ('vs_previous_close', 'it'): 'rispetto alla chiusura precedente',
     ('vs_previous_close', 'en'): 'versus the previous close',
@@ -196,7 +196,7 @@ def _market_sentence_issue(sentence, market, strict=False):
     key, period = matches[0], periods[0]
     if period == 'weekly':
         item = (market.get('weekly') or {}).get('btcusd' if key == 'BTC' else key, {})
-    elif key in ('BTC', 'ETH', 'SOL'):
+    elif key in ('BTC', 'ETH', 'SOL', 'BNB'):
         item = ((market.get('crypto') or {}).get('prices') or {}).get(key, {}) if period == '24h' else {}
     else:
         item = market.get(key, {}) if period == 'vs_previous_close' else {}
@@ -239,7 +239,7 @@ def label_market_periods(text, market, language='it'):
     for sentence in split_sentences(text):
         matches = _assets(normalize_text(sentence))
         if len(matches) == 1 and not any(re.search(p, sentence, re.I) for p in PERIOD_WORDS.values()):
-            period = '24h' if matches[0] in ('BTC', 'ETH', 'SOL') else 'vs_previous_close'
+            period = '24h' if matches[0] in ('BTC', 'ETH', 'SOL', 'BNB') else 'vs_previous_close'
             end = sentence[-1] if sentence[-1] in '.!?' else '.'
             labelled = sentence.rstrip('.!?') + ', ' + PERIOD_PHRASES[period, language] + end
             if PERCENT.search(sentence) and not _market_sentence_issue(labelled, market):

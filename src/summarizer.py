@@ -19,6 +19,7 @@ import time
 load_dotenv()
 
 from numeric_guard import script_market_issues, clean_market_sentences, label_market_periods, clean_briefing_market_fields
+from spoken_markets import final_market_issues
 from macro_time import future_date, policy_value, describe_indicator
 from etf_flows import verified_flow, flow_sentence, flow_card
 from admission import record_failure
@@ -411,14 +412,14 @@ LUNGHEZZA: 200-300 parole (preferisci brevità. Se non ci sono movimenti signifi
 
 FORMATO OUTPUT OBBLIGATORIO: restituisci un oggetto JSON con un'unica chiave "crypto" contenente SOLO il testo narrativo della sezione. Niente liste o dizionari annidati.
 
-TRANSITION OBBLIGATORIA (prima frase): "Passiamo ora al comparto degli asset digitali..."
+TRANSITION OBBLIGATORIA (prima frase): "Passiamo ora alle criptovalute..."
 
 STRUTTURA (scrivi come testo narrativo continuo, non come lista):
 1. BITCOIN (80 parole): Direzione e variazione %. Non citare flussi ETF. Aggiungi una frase di contesto SOLO se un driver reale è nelle notizie fornite; altrimenti riporta solo il movimento.
    Cita il prezzo solo per soglie psicologiche (es. "Bitcoin si mantiene sopra gli ottantamila dollari").
    USA SOLO I VALORI FORNITI nel contesto. NON citare massimi/minimi intraday, livelli "toccati" o qualsiasi numero non presente nei dati (es. NON dire "ha toccato 59.000 dollari" se nei dati c'è solo il prezzo corrente).
 2. ALTCOINS (80 parole): Ethereum, Solana, BNB — solo se ci sono movimenti rilevanti (>2%).
-3. SENTIMENT (50 parole): Fear & Greed valore, classe, e 1 frase di interpretazione ("suggerisce cautela sugli investitori").
+3. SENTIMENT (50 parole): Fear & Greed valore, classe, e 1 frase di interpretazione ("invita alla prudenza").
 
 REGOLE:
 - MAI l'articolo determinativo davanti a Bitcoin.
@@ -476,7 +477,7 @@ AUDIO_CRYPTO_PROMPT_EN = """You are a concise digital assets analyst.
 Write the audio script for the CRYPTO section of the podcast.
 LENGTH: 200-300 words (prefer brevity).
 
-TRANSITION: "Let's pivot to the cryptocurrency markets..."
+TRANSITION: "Now to cryptocurrencies..."
 
 STRUCTURE:
 1. BITCOIN (80 words): Direction and % change. Do not mention ETF flows. Mention price only at key thresholds.
@@ -756,7 +757,9 @@ def _set_policy_rate_cards(md, *, ecb_deposit, ecb_refi, fed_rate_range,
 NARRATION_RULES = """
 
 REGOLE DI VERIFICA (le frasi non conformi vengono eliminate):
-- Una frase, un solo strumento e una sola percentuale, sempre con il periodo: "rispetto alla chiusura precedente", "nelle 24 ore" (crypto) oppure "nella settimana".
+- Scrivi per chi ascolta: verbi naturali (sale, perde, cede, guadagna), frasi brevi, niente linguaggio da tabella. Non usare segno più/meno se il verbo esprime già la direzione. Evita ripetizioni e formule burocratiche.
+- Per la verifica automatica conserva una frase, un solo strumento e una sola percentuale, con un periodo esplicito: "rispetto alla chiusura precedente", "nelle 24 ore" (crypto) o "nella settimana". Varia la costruzione senza togliere il periodo o la data verificata; il raggruppamento di riserva avviene dal feed dopo la verifica. Non trasformare rilevazioni intraday in chiusure.
+- In italiano usa "paura estrema" per Extreme Fear, "invita alla prudenza"; non dire che le altcoin non si muovono se un movimento assoluto sulle 24 ore supera il 2%.
 - Non dire "stabile" o "invariato" se la variazione è N/A.
 - Scrivi "rendimento decennale USA" e "BTP decennale". Il dato STOXX 600 viene da un replicante: di' "il proxy EXSA dello STOXX 600".
 - Decisioni delle banche centrali solo se le fonti le danno per prese; le previsioni restano previsioni attribuite alla fonte.
@@ -1387,6 +1390,9 @@ def run():
         for chapter in chapters_it:
             sentences = split_sentences(chapter['text'])
             text = ' '.join(s for s in sentences if not re.search(r'\bETF\b', s, re.I))
+            if chapter['id'] == 'crypto':
+                text = re.sub(r'\bExtreme Fear\b', 'paura estrema', text, flags=re.I)
+                text = re.sub(r'cautela sugli investitori', 'cautela agli investitori', text, flags=re.I)
             if not is_sunday:
                 text = label_market_periods(text, md, 'it')
             kept = clean_market_sentences(text, md)
@@ -1414,7 +1420,7 @@ def run():
 Preserve the exact array structure. Preserve each numerical period (previous close, 24 hours, week, reference month, release or effective date). For each object in the array, keep the 'id' identical, translate the 'title' and the 'text' to English preserving:
 - All numbers, percentages, and tickers exactly as in the source
 - Preserve the exact financial instrument and measure: "rendimento decennale USA" means "US ten-year Treasury yield", never "decade-to-date return". Never exchange two instruments or their periods.
-- Same narrative tone (concise, directional)
+- Natural spoken English with active verbs; preserve every explicit numeric sign as written and every period/reference date.
 
 NUMBER FORMATTING FOR EN TTS (critical):
 - Convert Italian decimal commas to EN dots ("4,32%" → "4.32%", "85,49 dollari" → "$85.49").
@@ -1425,7 +1431,7 @@ NUMBER FORMATTING FOR EN TTS (critical):
 - For news chapters keep the order and number of sentences, one translated sentence per source sentence.
 - Preserve zero percentages explicitly.
 - Opening must be "Good morning, welcome to the Price Alert Morning Briefing."
-- Keep the transition "Let's pivot to the cryptocurrency markets..." where the Italian has "Passiamo ora al comparto degli asset digitali..."
+- Keep the transition "Now to cryptocurrencies..." where the Italian has "Passiamo ora alle criptovalute..."
 - Dates must use the month name, never slash notation: "September 16", not "16/09".
 
 FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "audio_chapters_en" contenente l'array di oggetti JSON tradotti. Niente liste nidificate fuori da quella chiave."""
@@ -1450,12 +1456,24 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
                 raise BriefingRejected('semantic:narration:market_period=' + chapter['id'])
             if any(sentence_issue(s, supported) for s in split_sentences(chapter['text'])):
                 raise BriefingRejected('semantic:narration:claim=' + chapter['id'])
+        # Earlier model prose already passed all gates; remember it so the special
+        # output grammar cannot mistakenly reject a legitimate original sentence.
+        checked_original = {lang: {(c['id'], sentence) for c in chapters for sentence in split_sentences(c['text'])}
+                            for lang, chapters in (('it', chapters_it), ('en', chapters_en))}
         # Required market chapters are completed from the feed in both languages,
         # or nothing is published.
         chapters_it, chapters_en, missing = complete_chapters(
             chapters_it, chapters_en, md, saturday=is_saturday, sunday=is_sunday)
         if missing:
             raise BriefingRejected('transient:narration:required_chapter_empty=' + ','.join(missing))
+        # The generated groups are a narrower, deterministic output grammar;
+        # independently validate each value and reference against the feed.
+        for lang, chapters in (('it', chapters_it), ('en', chapters_en)):
+            for chapter in chapters:
+                added = ' '.join(sentence for sentence in split_sentences(chapter['text'])
+                                 if (chapter['id'], sentence) not in checked_original[lang])
+                if final_market_issues(added, md, language=lang):
+                    raise BriefingRejected('semantic:narration:completed_market=' + chapter['id'])
         briefing['audio_narrative_it'] = chapters_it
         briefing['audio_script_it'] = '\n\n'.join(c['text'] for c in chapters_it)
         english_text = '\n\n'.join(c['text'] for c in chapters_en)
