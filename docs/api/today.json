@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "sentiment": {
-    "label": "risk_on",
-    "score": 3,
-    "reason_it": "Il DXY è in lieve rialzo (+0,17%) ma non è ancora a livelli di forza decisiva. L'inflazione eurozona è scesa al 3,7% (vs 4,0% precedente) e il CPI USA a 3,7% (vs 4,1% precedente), riducendo la pressione rialzista sui tassi. Questi dati, insieme a un M2 globale in espansione, supportano un bias risk‑on nonostante la leggera pressione del dollaro.",
-    "reason_en": "The DXY is modestly higher (+0.17%) but not yet at a decisive strength level. Eurozone inflation fell to 3.7% (down from 4.0%) and US CPI to 3.7% (down from 4.1%), easing upward pressure on rates. Combined with expanding global M2, these data underpin a risk‑on bias despite a slight dollar drag."
+    "label": "risk_off",
+    "score": 2,
+    "reason_it": "Il VIX è a 15,43 (+4,12% vs chiusura precedente), segnale di mercato difensivo ma ancora sotto i 18. Questi dati, combinati con un VIX contenuto, suggeriscono un sentiment di cautela (risk‑off) non ancora in modalità panico.",
+    "reason_en": "The VIX stands at 15.43 (+4.12% versus the previous close), indicating a defensive market but still below 18. These figures, together with a modest VIX, point to a cautious (risk‑off) sentiment that has not yet turned panic."
   },
   "market_impact_summary": {
-    "it": "Fixed income: TLT 20Y -0,28% e BTP 10Y a 4,68% indicano pressione sui rendimenti, in linea con il DXY +0,17% che penalizza gli asset risk‑on. FX: EUR/USD +0,22% contro un dollaro in lieve rialzo. Le note settimanali di BlackRock e Goldman Sachs sottolineano una visione di crescita moderata ma resiliente per le azioni globali, rafforzando il bias risk‑on.",
-    "en": "Fixed income: 20Y TLT -0.28% and Italy 10Y at 4.68% show yield pressure, consistent with a DXY +0.17% that weighs on risk assets. FX: EUR/USD +0.22% against a slightly stronger dollar. Weekly BlackRock and Goldman Sachs notes highlight a moderate but resilient global equity outlook, reinforcing the risk‑on stance."
+    "it": "Il VIX in lieve aumento (15,43) mantiene il mercato in zona difensiva; il dollaro (DXY 106,45) resta stabile con un leggero rialzo, penalizzando le commodity. Il TLT 20Y è in calo dello 0,28% a 79,67, segnale di tassi in rialzo.",
+    "en": "VIX’s modest rise to 15.43 keeps the market in a defensive zone; the dollar (DXY 106.45) remains flat with a slight uptick, pressuring commodities. The 20‑year TLT slipped 0.28% to 79.67, signaling higher rates."
   },
   "audio_narrative_it": [
     {
@@ -19,35 +19,40 @@
     {
       "id": "asia",
       "title": "Mercati Asiatici",
-      "text": "I futures sull’EURO STOXX 50 indicano un avvio europeo positivo. Nikkei in calo, -0,49% rispetto alla chiusura precedente, nella seduta del 28 dicembre. Shanghai in calo, -0,25% rispetto alla chiusura precedente, nella seduta del 28 dicembre. Hang Seng in calo, -1,18% rispetto alla chiusura precedente, nella seduta del 28 dicembre."
+      "text": "Nella seduta del 29 dicembre, rispetto alla chiusura precedente: Il Nikkei guadagna l’1,27%; Shanghai sale dello 0,35%; L’indice Hang Seng avanza dello 0,98%."
     },
     {
       "id": "occidente",
       "title": "Mercati Occidentali",
-      "text": "S&P 500 in rialzo, +0,71% rispetto alla chiusura precedente, nella seduta del 24 dicembre. Nasdaq in rialzo, +0,63% rispetto alla chiusura precedente, nella seduta del 24 dicembre. Il proxy EXSA dello STOXX 600 in rialzo, +0,93% rispetto alla chiusura precedente, nella seduta del 23 dicembre. FTSE MIB in rialzo, +1,10% rispetto alla chiusura precedente, nella seduta del 23 dicembre."
+      "text": "Il rendimento decennale USA è in rialzo dello 0,16 %, rispetto alla chiusura precedente. Nella seduta del 28 dicembre, rispetto alla chiusura precedente: L’indice S&P 500 perde lo 0,16%; Il Nasdaq cede lo 0,38%; L’ETF EXSA che replica lo STOXX 600 avanza dello 0,88%; Il FTSE MIB guadagna lo 0,4%; Il Dow Jones cede lo 0,11%; Il VIX avanza del 4,12%. Nella seduta del 29 dicembre, rispetto alla chiusura precedente: L’indice del dollaro DXY guadagna lo 0,05%; Il cambio EUR/USD cede lo 0,28%; L’oro avanza dello 0,75%; Il Brent perde l’1,77%."
     },
     {
       "id": "geopolitica",
       "title": "Geopolitica",
-      "text": "Il nuovo presidente della BCE affronta la pressione sul debito pubblico e sull’inflazione, mentre l’aumento dei prezzi delle importazioni cinesi minaccia il dividendo dei beni europei."
+      "text": "L’aumento dei prezzi delle importazioni cinesi in Europa, al 10 % annuo, potrebbe erodere i margini dei produttori europei, secondo il Financial Times."
+    },
+    {
+      "id": "notizie",
+      "title": "Notizie e Outlook",
+      "text": "Secondo il Financial Times, le importazioni europee da Cina sono aumentate del 10 % annuo per quattro mesi consecutivi. War on the Rocks evidenzia come l’Ucraina stia innovando la medicina di campo, combinando droni e IA. Project Syndicate sostiene che l’Europa debba adottare una strategia globale per la democrazia."
     },
     {
       "id": "macro",
       "title": "Macro ed Economia",
-      "text": "Nessun dato macro rilevante in uscita oggi."
+      "text": "Nessun dato macro rilevante in uscita oggi. Tra gli appuntamenti indicati dai calendari disponibili: 5 gennaio, posti vacanti USA."
     },
     {
       "id": "crypto",
       "title": "Criptovalute",
-      "text": "Passiamo ora al comparto degli asset digitali. Nessun movimento rilevante è stato osservato su altre altcoin. Il sentiment di mercato è marcato da un valore di 13, classificato come Extreme Fear, suggerendo cautela sugli investitori. Bitcoin in calo, -2,20% nelle 24 ore."
+      "text": "Passiamo ora alle criptovalute. Il malware cinese può minare più di 30 criptovalute e rubare credenziali di sviluppatori AI. Nelle ultime 24 ore: Bitcoin guadagna l’1,44%. Fear & Greed è 12, paura estrema, invita alla prudenza."
     },
     {
       "id": "close",
       "title": "Chiusura",
-      "text": "Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert"
+      "text": "Per approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Grazie per l'attenzione e a domani"
     }
   ],
-  "audio_script_it": "Buongiorno, benvenuti al Morning Briefing di Price Alert.\n\nI futures sull’EURO STOXX 50 indicano un avvio europeo positivo. Nikkei in calo, -0,49% rispetto alla chiusura precedente, nella seduta del 28 dicembre. Shanghai in calo, -0,25% rispetto alla chiusura precedente, nella seduta del 28 dicembre. Hang Seng in calo, -1,18% rispetto alla chiusura precedente, nella seduta del 28 dicembre.\n\nS&P 500 in rialzo, +0,71% rispetto alla chiusura precedente, nella seduta del 24 dicembre. Nasdaq in rialzo, +0,63% rispetto alla chiusura precedente, nella seduta del 24 dicembre. Il proxy EXSA dello STOXX 600 in rialzo, +0,93% rispetto alla chiusura precedente, nella seduta del 23 dicembre. FTSE MIB in rialzo, +1,10% rispetto alla chiusura precedente, nella seduta del 23 dicembre.\n\nIl nuovo presidente della BCE affronta la pressione sul debito pubblico e sull’inflazione, mentre l’aumento dei prezzi delle importazioni cinesi minaccia il dividendo dei beni europei.\n\nNessun dato macro rilevante in uscita oggi.\n\nPassiamo ora al comparto degli asset digitali. Nessun movimento rilevante è stato osservato su altre altcoin. Il sentiment di mercato è marcato da un valore di 13, classificato come Extreme Fear, suggerendo cautela sugli investitori. Bitcoin in calo, -2,20% nelle 24 ore.\n\nPer approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Un saluto da Price Alert",
+  "audio_script_it": "Buongiorno, benvenuti al Morning Briefing di Price Alert.\n\nNella seduta del 29 dicembre, rispetto alla chiusura precedente: Il Nikkei guadagna l’1,27%; Shanghai sale dello 0,35%; L’indice Hang Seng avanza dello 0,98%.\n\nIl rendimento decennale USA è in rialzo dello 0,16 %, rispetto alla chiusura precedente. Nella seduta del 28 dicembre, rispetto alla chiusura precedente: L’indice S&P 500 perde lo 0,16%; Il Nasdaq cede lo 0,38%; L’ETF EXSA che replica lo STOXX 600 avanza dello 0,88%; Il FTSE MIB guadagna lo 0,4%; Il Dow Jones cede lo 0,11%; Il VIX avanza del 4,12%. Nella seduta del 29 dicembre, rispetto alla chiusura precedente: L’indice del dollaro DXY guadagna lo 0,05%; Il cambio EUR/USD cede lo 0,28%; L’oro avanza dello 0,75%; Il Brent perde l’1,77%.\n\nL’aumento dei prezzi delle importazioni cinesi in Europa, al 10 % annuo, potrebbe erodere i margini dei produttori europei, secondo il Financial Times.\n\nSecondo il Financial Times, le importazioni europee da Cina sono aumentate del 10 % annuo per quattro mesi consecutivi. War on the Rocks evidenzia come l’Ucraina stia innovando la medicina di campo, combinando droni e IA. Project Syndicate sostiene che l’Europa debba adottare una strategia globale per la democrazia.\n\nNessun dato macro rilevante in uscita oggi. Tra gli appuntamenti indicati dai calendari disponibili: 5 gennaio, posti vacanti USA.\n\nPassiamo ora alle criptovalute. Il malware cinese può minare più di 30 criptovalute e rubare credenziali di sviluppatori AI. Nelle ultime 24 ore: Bitcoin guadagna l’1,44%. Fear & Greed è 12, paura estrema, invita alla prudenza.\n\nPer approfondire i temi di oggi, sulla nostra piattaforma trovate gli articoli completi nella sezione Storie in Primo Piano. Grazie per l'attenzione e a domani",
   "audio_narrative_en": [
     {
       "id": "intro",
@@ -57,69 +62,88 @@
     {
       "id": "asia",
       "title": "Asian Markets",
-      "text": "EURO STOXX 50 futures indicate a positive European start. Nikkei down, -0.49% versus the previous close, in the December 28 session. Shanghai down, -0.25% versus the previous close, in the December 28 session. Hang Seng down, -1.18% versus the previous close, in the December 28 session."
+      "text": "In the session on December 29, versus the previous close: The Nikkei gains 1.27%; Shanghai rises 0.35%; The Hang Seng advances 0.98%."
     },
     {
       "id": "occidente",
       "title": "Western Markets",
-      "text": "S&P 500 up, +0.71% versus the previous close, in the December 24 session. Nasdaq up, +0.63% versus the previous close, in the December 24 session. The EXSA proxy for STOXX 600 up, +0.93% versus the previous close, in the December 23 session. FTSE MIB up, +1.10% versus the previous close, in the December 23 session."
+      "text": "US ten-year Treasury yield is up 0.16% versus the previous close. In the session on December 28, versus the previous close: The S&P 500 falls 0.16%; The Nasdaq loses 0.38%; The EXSA ETF tracking the STOXX 600 advances 0.88%; The FTSE MIB gains 0.4%; The Dow Jones loses 0.11%; The VIX advances 4.12%. In the session on December 29, versus the previous close: The Dollar Index DXY gains 0.05%; EUR/USD loses 0.28%; Gold advances 0.75%; Brent falls 1.77%."
     },
     {
       "id": "geopolitica",
       "title": "Geopolitics",
-      "text": "The new ECB president faces pressure on public debt and inflation, while rising Chinese import prices threaten the dividend of European goods."
+      "text": "The rise in Chinese import prices in Europe, at 10% annual, could erode European manufacturers' margins, according to the Financial Times."
+    },
+    {
+      "id": "notizie",
+      "title": "News and Outlook",
+      "text": "According to the Financial Times, European imports from China have risen 10% annual for four consecutive months. War on the Rocks highlights how Ukraine is innovating field medicine, combining drones and AI. Project Syndicate argues that Europe must adopt a global strategy for democracy."
     },
     {
       "id": "macro",
       "title": "Macroeconomics",
-      "text": "No significant macro data is coming out today."
+      "text": "No relevant macro data released today. Among the events listed in the available calendars: January 5, US job openings."
     },
     {
       "id": "crypto",
       "title": "Cryptocurrencies",
-      "text": "Let's pivot to the cryptocurrency markets. No significant movement has been observed on other altcoins. Market sentiment is marked by a value of 13, classified as Extreme Fear, suggesting caution among investors. Bitcoin down, -2.20% over 24 hours."
+      "text": "Now to cryptocurrencies... Chinese malware can mine more than 30 cryptocurrencies and steal AI developer credentials. Over the past 24 hours: Bitcoin gains 1.44%. Fear & Greed is 12, extreme fear, urging caution."
     },
     {
       "id": "close",
       "title": "Closing",
-      "text": "For deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. A greeting from Price Alert"
+      "text": "To dive deeper into today's topics, on our platform you find the full articles in the Featured Stories section. Thank you for listening and see you tomorrow."
     }
   ],
-  "audio_script_en": "Good morning, welcome to the Price Alert Morning Briefing.\n\nEURO STOXX 50 futures indicate a positive European start. Nikkei down, -0.49% versus the previous close, in the December 28 session. Shanghai down, -0.25% versus the previous close, in the December 28 session. Hang Seng down, -1.18% versus the previous close, in the December 28 session.\n\nS&P 500 up, +0.71% versus the previous close, in the December 24 session. Nasdaq up, +0.63% versus the previous close, in the December 24 session. The EXSA proxy for STOXX 600 up, +0.93% versus the previous close, in the December 23 session. FTSE MIB up, +1.10% versus the previous close, in the December 23 session.\n\nThe new ECB president faces pressure on public debt and inflation, while rising Chinese import prices threaten the dividend of European goods.\n\nNo significant macro data is coming out today.\n\nLet's pivot to the cryptocurrency markets. No significant movement has been observed on other altcoins. Market sentiment is marked by a value of 13, classified as Extreme Fear, suggesting caution among investors. Bitcoin down, -2.20% over 24 hours.\n\nFor deeper coverage of today’s topics, find the full articles in the Spotlight Stories section on our platform. A greeting from Price Alert",
+  "audio_script_en": "Good morning, welcome to the Price Alert Morning Briefing.\n\nIn the session on December 29, versus the previous close: The Nikkei gains 1.27%; Shanghai rises 0.35%; The Hang Seng advances 0.98%.\n\nUS ten-year Treasury yield is up 0.16% versus the previous close. In the session on December 28, versus the previous close: The S&P 500 falls 0.16%; The Nasdaq loses 0.38%; The EXSA ETF tracking the STOXX 600 advances 0.88%; The FTSE MIB gains 0.4%; The Dow Jones loses 0.11%; The VIX advances 4.12%. In the session on December 29, versus the previous close: The Dollar Index DXY gains 0.05%; EUR/USD loses 0.28%; Gold advances 0.75%; Brent falls 1.77%.\n\nThe rise in Chinese import prices in Europe, at 10% annual, could erode European manufacturers' margins, according to the Financial Times.\n\nAccording to the Financial Times, European imports from China have risen 10% annual for four consecutive months. War on the Rocks highlights how Ukraine is innovating field medicine, combining drones and AI. Project Syndicate argues that Europe must adopt a global strategy for democracy.\n\nNo relevant macro data released today. Among the events listed in the available calendars: January 5, US job openings.\n\nNow to cryptocurrencies... Chinese malware can mine more than 30 cryptocurrencies and steal AI developer credentials. Over the past 24 hours: Bitcoin gains 1.44%. Fear & Greed is 12, extreme fear, urging caution.\n\nTo dive deeper into today's topics, on our platform you find the full articles in the Featured Stories section. Thank you for listening and see you tomorrow.",
   "market_data_raw": {
     "dxy": {
-      "value": "106.24",
-      "change": "+0.17%",
-      "change_period": "vs_previous_close"
+      "value": "106.45",
+      "change": "+0.05%",
+      "change_period": "vs_previous_close",
+      "session_date": "2026-12-29",
+      "source_symbol": "DX-Y.NYB",
+      "source": "Yahoo Finance"
     },
     "eur_usd": {
       "value": "1.06",
-      "change": "+0.22%",
-      "change_period": "vs_previous_close"
+      "change": "-0.28%",
+      "change_period": "vs_previous_close",
+      "session_date": "2026-12-29",
+      "source_symbol": "EURUSD=X",
+      "source": "Yahoo Finance"
     },
     "sp500": {
-      "value": "7430.93",
-      "change": "+0.71%",
+      "value": "7418.97",
+      "change": "-0.16%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-24"
+      "session_date": "2026-12-28",
+      "source_symbol": "^GSPC",
+      "source": "Yahoo Finance"
     },
     "nasdaq": {
-      "value": "25,187",
-      "change": "+0.63%",
+      "value": "25,091",
+      "change": "-0.38%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-24"
+      "session_date": "2026-12-28",
+      "source_symbol": "^IXIC",
+      "source": "Yahoo Finance"
     },
     "dow": {
-      "value": "50,539",
-      "change": "+0.86%",
+      "value": "50,482",
+      "change": "-0.11%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-24"
+      "session_date": "2026-12-28",
+      "source_symbol": "^DJI",
+      "source": "Yahoo Finance"
     },
     "vix": {
-      "value": "14.82",
-      "change": "-5.48%",
+      "value": "15.43",
+      "change": "+4.12%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-24"
+      "session_date": "2026-12-28",
+      "source_symbol": "^VIX",
+      "source": "Yahoo Finance"
     },
     "tlt": {
       "value": "79.67",
@@ -127,66 +151,83 @@
       "change_period": "vs_previous_close"
     },
     "us_10y": {
-      "value": "5.02%",
-      "change": "+0.34%",
-      "change_period": "vs_previous_close"
+      "value": "5.03%",
+      "change": "+0.16%",
+      "change_period": "vs_previous_close",
+      "session_date": "2026-12-28",
+      "source_symbol": "^TNX",
+      "source": "Yahoo Finance"
     },
     "gold": {
-      "value": "$3618.40/oz",
-      "change": "-0.78%",
+      "value": "$3630.30/oz",
+      "change": "+0.75%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-28"
+      "session_date": "2026-12-29",
+      "source_symbol": "GC=F",
+      "source": "Yahoo Finance"
     },
     "btcusd": {
-      "value": "$48,290",
-      "change": "-2.04%",
+      "value": "$48,951",
+      "change": "-0.58%",
       "change_period": "vs_previous_close"
     },
     "oil_brent": {
-      "value": "$88.42",
-      "change": "-2.62%",
+      "value": "$88.55",
+      "change": "-1.77%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-28"
+      "session_date": "2026-12-29",
+      "source_symbol": "BZ=F",
+      "source": "Yahoo Finance"
     },
     "stoxx_600": {
-      "value": "65.10",
-      "change": "+0.93%",
+      "value": "65.67",
+      "change": "+0.88%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-23"
+      "session_date": "2026-12-28",
+      "source_symbol": "EXSA.DE",
+      "source": "Yahoo Finance"
     },
     "ftse_mib": {
-      "value": "51,193",
-      "change": "+1.10%",
+      "value": "51,397",
+      "change": "+0.40%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-23"
+      "session_date": "2026-12-28",
+      "source_symbol": "FTSEMIB.MI",
+      "source": "Yahoo Finance"
     },
     "nikkei": {
-      "value": "59,947",
-      "change": "-0.49%",
+      "value": "60,708",
+      "change": "+1.27%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-28"
+      "session_date": "2026-12-29",
+      "source_symbol": "^N225",
+      "source": "Yahoo Finance"
     },
     "shanghai": {
-      "value": "3548.99",
-      "change": "-0.25%",
+      "value": "3566.04",
+      "change": "+0.35%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-28"
+      "session_date": "2026-12-29",
+      "source_symbol": "000001.SS",
+      "source": "Yahoo Finance"
     },
     "hang_seng": {
-      "value": "22,429",
-      "change": "-1.18%",
+      "value": "22,602",
+      "change": "+0.98%",
       "change_period": "vs_previous_close",
-      "session_date": "2026-12-28"
+      "session_date": "2026-12-29",
+      "source_symbol": "^HSI",
+      "source": "Yahoo Finance"
     },
     "europe_futures": {
       "status": "available",
       "instrument": "EURO STOXX 50 Futures Roll Index",
       "source": "Yahoo Finance",
       "source_symbol": "03V9.Z",
-      "price": 2114.483,
-      "previous_close": 2085.59,
-      "change_pct": 1.385,
-      "quote_time_utc": "2026-12-28T06:32:10+00:00",
+      "price": 2122.208,
+      "previous_close": 2107.765,
+      "change_pct": 0.685,
+      "quote_time_utc": "2026-12-29T06:29:07+00:00",
       "age_minutes": 15.0,
       "delayed_by_minutes": null,
       "summary_it": "I futures sull’EURO STOXX 50 indicano un avvio europeo positivo."
@@ -210,34 +251,34 @@
     },
     "crypto": {
       "fear_greed": {
-        "value": "13",
+        "value": "12",
         "class": "Extreme Fear",
         "tone": "bad"
       },
       "prices": {
         "BTC": {
-          "value": "$48,218",
-          "change": "-2.20%",
+          "value": "$48,950",
+          "change": "+1.44%",
           "change_period": "24h",
-          "tone": "bad"
+          "tone": "good"
         },
         "ETH": {
-          "value": "$1,545",
-          "change": "-2.24%",
+          "value": "$1,572",
+          "change": "+1.35%",
           "change_period": "24h",
-          "tone": "bad"
+          "tone": "good"
         },
         "SOL": {
-          "value": "$58.92",
-          "change": "-1.86%",
+          "value": "$60.12",
+          "change": "+1.98%",
           "change_period": "24h",
-          "tone": "bad"
+          "tone": "good"
         },
         "BNB": {
-          "value": "$457.28",
-          "change": "-2.43%",
+          "value": "$462.69",
+          "change": "+1.12%",
           "change_period": "24h",
-          "tone": "bad"
+          "tone": "good"
         }
       }
     },
@@ -250,7 +291,7 @@
         "previous": "4.1%",
         "reference_period": "2026-11",
         "status": "released",
-        "next_release": null,
+        "next_release": "2027-01-13",
         "tone": "good"
       },
       "core_cpi": {
@@ -261,7 +302,7 @@
         "previous": "2.9%",
         "reference_period": "2026-11",
         "status": "released",
-        "next_release": null
+        "next_release": "2027-01-13"
       },
       "nfp": {
         "label": "Non-Farm Payrolls",
@@ -271,7 +312,7 @@
         "previous": "+144K",
         "reference_period": "2026-11",
         "status": "released",
-        "next_release": null,
+        "next_release": "2027-01-08",
         "tone": "bad"
       },
       "unemployment": {
@@ -282,7 +323,7 @@
         "previous": "4.1%",
         "reference_period": "2026-11",
         "status": "released",
-        "next_release": null,
+        "next_release": "2027-01-08",
         "tone": "good"
       },
       "pce_core": {
@@ -293,7 +334,7 @@
         "previous": "3.3%",
         "reference_period": "2026-11",
         "status": "released",
-        "next_release": null,
+        "next_release": "2027-01-28",
         "tone": "bad"
       },
       "fed_funds": {
@@ -302,7 +343,7 @@
         "label_en": "Fed Funds Rate",
         "value": "4.00% - 4.25%",
         "last_meeting_date": "2026-12-09",
-        "observed_on": "2026-12-27",
+        "observed_on": "2026-12-28",
         "status": "released",
         "next_meeting": "2027-01-27",
         "previous": "3.75% - 4.00%"
@@ -315,7 +356,7 @@
         "previous": "2.2%",
         "reference_period": "2026-Q3",
         "status": "released",
-        "next_release": null,
+        "next_release": "2027-01-28",
         "tone": "good"
       }
     },
@@ -340,7 +381,7 @@
         "previous": "4.0%",
         "reference_period": "2026-11",
         "status": "released",
-        "next_release": null,
+        "next_release": "2027-01-06",
         "region": "EU",
         "tone": "good"
       },
@@ -361,7 +402,7 @@
         "label_en": "ECB Rate (Deposit)",
         "value": "2.75%",
         "last_meeting_date": "2026-12-17",
-        "observed_on": "2026-12-23",
+        "observed_on": "2026-12-28",
         "announcement": null,
         "status": "released",
         "next_meeting": "2027-02-04",
@@ -381,13 +422,13 @@
     },
     "fed_target_range": {
       "value": "4.00% - 4.25%",
-      "release_date": "2026-12-27",
+      "release_date": "2026-12-28",
       "previous": "3.75% - 4.00%"
     },
     "btc_etf_status": {
       "status": "unverified",
-      "session_date": "2026-12-24",
-      "fetched_at": "2026-12-28T06:47:12+00:00",
+      "session_date": "2026-12-28",
+      "fetched_at": "2026-12-29T06:44:11+00:00",
       "fallbacks": [
         {
           "source": "https://farside.co.uk/btc/",
@@ -409,11 +450,13 @@
       "category": "macro_economia",
       "snippet": "Eurozone goods import prices from China have risen at an annual rate of about 10 per cent for four consecutive months",
       "date": "2026-12-28T05:00:02+00:00",
+      "date_status": "published",
       "relevance_score": 0.8,
       "title_it": "L'aumento dei prezzi delle importazioni cinesi minaccia il dividendo dei beni a basso costo in Europa",
       "title_en": "Rising Chinese import prices threaten Europe’s cheap goods dividend",
-      "summary_it": "L'aumento costante dei prezzi delle importazioni cinesi nell'Eurozona rischia di alimentare l'inflazione e ridurre il potere d'acquisto.",
-      "summary_en": "Rising Chinese import prices in the Eurozone threaten to fuel inflation and reduce consumer purchasing power significantly.",
+      "summary_it": "L'aumento dei prezzi delle importazioni cinesi in Eurozona minaccia la stabilità dei costi dei beni di consumo.",
+      "summary_en": "Rising Chinese import prices in the Eurozone threaten the stability of consumer goods costs for European markets.",
+      "source_evidence": "Eurozone goods import prices from China have risen at an annual rate of about 10 per cent",
       "market_impact": {
         "direction": "bearish",
         "magnitude": "medium",
@@ -424,24 +467,26 @@
       }
     },
     {
-      "title": "New ECB president faces ‘baptism of fire’ over public debt and inflation",
-      "url": "https://www.ft.com/content/b309b210-a415-445e-aaf2-13923d47ec46?syn-25a6b1a6=1",
-      "source": "Financial Times (Global Economy)",
-      "tier": 1,
-      "category": "macro_economia",
-      "snippet": "Economists polled by the FT cite a potential sovereign debt crisis among Pablo Hernández de Cos’s biggest challenges when he takes the helm in February",
-      "date": "2026-12-27T05:00:20+00:00",
+      "title": "What Europe’s Far Right Shift Means for Ukraine, the EU and Collective Security",
+      "url": "https://www.crisisgroup.org/pod/europe/european-union/what-europes-far-right-shift-means-ukraine-eu-and-collective-security",
+      "source": "International Crisis Group",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "This week on War & Peace , guest host Fabienne Hara speaks with Rosa Balfour, director of Carnegie Europe, about what the rise of Europe’s far right could mean for support for Ukraine and EU foreign and security policy ahead of a major election year.",
+      "date": "",
+      "date_status": "unverified",
       "relevance_score": 0.8,
-      "title_it": "Il nuovo presidente della BCE affronta una prova del fuoco su debito pubblico e inflazione",
-      "title_en": "New ECB president faces ‘baptism of fire’ over public debt and inflation",
-      "summary_it": "Il nuovo vertice della BCE dovrà gestire sfide critiche legate al debito sovrano e alla stabilità dei prezzi.",
-      "summary_en": "The new ECB leadership faces critical challenges regarding sovereign debt management and maintaining long-term price stability.",
+      "title_it": "Cosa significa la svolta dell'estrema destra europea per l'Ucraina, l'UE e la sicurezza collettiva",
+      "title_en": "What Europe’s Far Right Shift Means for Ukraine, the EU and Collective Security",
+      "summary_it": "L'ascesa dell'estrema destra in Europa solleva incertezze sul futuro del sostegno all'Ucraina e sulla sicurezza continentale.",
+      "summary_en": "The rise of the far right in Europe raises uncertainties regarding future support for Ukraine and continental security.",
+      "source_evidence": "what the rise of Europe’s far right could mean for support for Ukra",
       "market_impact": {
         "direction": "bearish",
-        "magnitude": "high",
+        "magnitude": "medium",
         "assets_affected": [
-          "BTP",
-          "Euro Stoxx 50"
+          "Euro Stoxx 50",
+          "EUR/USD"
         ]
       }
     },
@@ -453,17 +498,66 @@
       "category": "geopolitica",
       "snippet": "The United Arab Emirates has exited the Quad, a group of countries that the U.S. convened to find a way to end Sudan’s civil war. In this Q&A, Crisis Group experts Alan Boswell and Yasmine Farouk analyse the decision and its implications for peacemaking initiatives.",
       "date": "",
+      "date_status": "unverified",
       "relevance_score": 0.8,
-      "title_it": "Dopo il Quad: quali prospettive per gli sforzi di pace in Sudan?",
+      "title_it": "Dopo il Quad: cosa succede per gli sforzi di pace in Sudan?",
       "title_en": "After the Quad: What’s Next for Peace Efforts in Sudan?",
-      "summary_it": "L'uscita degli Emirati Arabi Uniti dal Quad complica ulteriormente la risoluzione del conflitto civile in Sudan.",
-      "summary_en": "The UAE's exit from the Quad further complicates efforts to resolve the ongoing civil conflict in Sudan.",
+      "summary_it": "L'uscita degli Emirati Arabi Uniti dal Quad complica gli sforzi internazionali per porre fine alla guerra civile sudanese.",
+      "summary_en": "The UAE's exit from the Quad complicates international efforts to end the civil war in Sudan.",
+      "source_evidence": "The United Arab Emirates has exited the Quad",
       "market_impact": {
         "direction": "bearish",
         "magnitude": "low",
         "assets_affected": [
           "Brent",
           "Gold"
+        ]
+      }
+    },
+    {
+      "title": "Ukraine’s Medics Are Innovating on the Battlefield While U.S. Military Medicine Is Missing in Action",
+      "url": "https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/",
+      "source": "War on the Rocks",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "Over four years of total war, Ukraine has become the world’s most compelling and consequential test bed for battlefield medicine. Old-school military tactics have merged with drones and AI to increase battlefield lethality, while attacks on military medics, civilian hospitals, and population centers have compounded the strain on Ukraine’s medical infrastructure. This existential crisis forced Ukraine’s military and civilian healthcare systems to collaborate closely, ultimately spurring dramatic innovation. The battlefields of Gaza, Lebanon, and Israel reinforce the extraordinary demands modern conflict places on healthcare. Yet U.S. military medical engagement in these conflicts has been peripheral just when medical readiness has become The post Ukraine’s Medics Are Innovating on the Battl",
+      "date": "2026-12-28T08:30:11+00:00",
+      "date_status": "published",
+      "relevance_score": 0.8,
+      "title_it": "I medici ucraini innovano sul campo mentre la medicina militare statunitense è assente",
+      "title_en": "Ukraine’s Medics Are Innovating on the Battlefield While U.S. Military Medicine Is Missing in Action",
+      "summary_it": "L'Ucraina diventa un banco di prova per la medicina da campo, evidenziando lacune nelle tattiche militari tradizionali.",
+      "summary_en": "Ukraine becomes a testing ground for battlefield medicine, highlighting gaps in traditional military tactics and medical readiness.",
+      "source_evidence": "Ukraine has become the world’s most compelling and consequential test bed for battlefield medicine",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "low",
+        "assets_affected": [
+          "Defense Stocks"
+        ]
+      }
+    },
+    {
+      "title": "Europe Must Act Geopolitically to Help Itself Economically",
+      "url": "https://www.project-syndicate.org/commentary/made-in-europe-rules-and-protectionist-policies-are-hampering-eu-ability-to-act-strategically-by-daniel-gros-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+      "source": "Project Syndicate",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Instead of embracing a “Made in Europe” principle that is economically costly and geopolitically self-defeating, the EU needs a coherent grand strategy for realizing Ursula von der Leyen’s vision of “global coalitions for democracy.” At the heart of such a strategy should be a Compact for Open and Resilient Economies.",
+      "date": "2026-12-28T13:24:16+00:00",
+      "date_status": "published",
+      "relevance_score": 0.8,
+      "title_it": "L'Europa deve agire geopoliticamente per aiutare se stessa economicamente",
+      "title_en": "Europe Must Act Geopolitically to Help Itself Economically",
+      "summary_it": "L'UE necessita di una strategia coerente invece di politiche protezionistiche costose e controproducenti per la crescita economica.",
+      "summary_en": "The EU requires a coherent strategy rather than costly and counterproductive protectionist policies to foster economic growth.",
+      "source_evidence": "Instead of embracing a “Made in Europe” principle that is economically costly and geopolitically self-defeating",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Euro Stoxx 50",
+          "EUR/USD"
         ]
       }
     },
@@ -474,12 +568,15 @@
       "tier": 2,
       "category": "macro_economia",
       "snippet": "After decades of deflation and low growth, Japan appears to be entering a new economic era. Wages, prices, and interest rates are moving again, and the Takaichi administration is pursuing a new growth strategy and a fundamental shift in fiscal policy. But escaping deflation is only part of the challenge. Can Japan translate this economic transition into stronger productivity growth, higher living standards, and sustained private investment? How should Japan rethink its economic and fiscal policies in a world of higher interest rates and shifting geopolitical and economic realities? Masazumi…",
-      "date": "2027-01-06T14:00:00+00:00",
+      "date": "",
+      "date_status": "unverified",
+      "event_date": "2027-01-06T14:00:00+00:00",
       "relevance_score": 0.8,
-      "title_it": "Giappone oltre la deflazione? Una nuova agenda di politica economica",
+      "title_it": "Il Giappone oltre la deflazione? Una nuova agenda di politica economica",
       "title_en": "Japan beyond deflation? A new economic policy agenda",
-      "summary_it": "Il Giappone entra in una nuova era economica caratterizzata da crescita dei salari, prezzi e tassi d'interesse.",
-      "summary_en": "Japan enters a new economic era marked by rising wages, prices, and interest rates after decades of stagnation.",
+      "summary_it": "Il Giappone entra in una nuova era economica con salari e prezzi in crescita, superando decenni di deflazione.",
+      "summary_en": "Japan enters a new economic era with rising wages and prices, moving beyond decades of stagnation and deflation.",
+      "source_evidence": "Wages, prices, and interest rates are moving again",
       "market_impact": {
         "direction": "bullish",
         "magnitude": "medium",
@@ -490,64 +587,117 @@
       }
     },
     {
-      "title": "China's local SOE bond yields near two-year high",
-      "url": "https://asia.nikkei.com/business/markets/china-debt-crunch/china-s-local-soe-bond-yields-near-two-year-high",
-      "source": "Nikkei Asia",
-      "tier": 2,
-      "category": "geopolitica",
-      "snippet": "China's local SOE bond yields near two-year high",
-      "date": "",
-      "relevance_score": 0.6000000000000001,
-      "title_it": "I rendimenti obbligazionari delle SOE locali cinesi vicini ai massimi di due anni",
-      "title_en": "China's local SOE bond yields near two-year high",
-      "summary_it": "L'aumento dei rendimenti obbligazionari delle imprese statali cinesi segnala crescenti tensioni nel mercato del credito locale.",
-      "summary_en": "Rising bond yields for Chinese state-owned enterprises signal increasing stress within the local credit market.",
+      "title": "FirstFT: Trump set for showdown with US Congress over Cuba strikes",
+      "url": "https://www.ft.com/content/1035e3b4-ccd9-4142-8207-c4dd5ef2b038?syn-25a6b1a6=1",
+      "source": "Financial Times (Global Economy)",
+      "tier": 1,
+      "category": "macro_economia",
+      "snippet": "Also in today’s newsletter: European IPOs and Shell’s court cases",
+      "date": "2026-12-29T05:31:17+00:00",
+      "date_status": "published",
+      "relevance_score": 0.4,
+      "title_it": "FirstFT: Trump pronto allo scontro con il Congresso USA sugli attacchi a Cuba",
+      "title_en": "FirstFT: Trump set for showdown with US Congress over Cuba strikes",
+      "summary_it": "Le tensioni politiche tra Trump e il Congresso riguardo agli attacchi a Cuba creano incertezza sui mercati.",
+      "summary_en": "Political tensions between Trump and Congress regarding strikes on Cuba create uncertainty across financial markets.",
+      "source_evidence": "Trump set for showdown with US Congress over Cuba strikes",
       "market_impact": {
         "direction": "bearish",
         "magnitude": "medium",
         "assets_affected": [
-          "Shanghai Composite",
-          "USD/CNY"
+          "S&P 500",
+          "USD"
         ]
       }
     },
     {
-      "title": "Strong dollar, rising rates, AI concerns set to shape Asian markets in 2027",
-      "url": "https://asia.nikkei.com/business/markets/trading-asia/strong-dollar-rising-rates-ai-concerns-set-to-shape-asian-markets-in-2027",
-      "source": "Nikkei Asia",
+      "title": "The Warsh Way Is Right for Today",
+      "url": "https://www.project-syndicate.org/commentary/kevin-warsh-ending-forward-guidance-appropriate-for-heightened-uncertainty-by-desmond-lachman-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+      "source": "Project Syndicate",
       "tier": 2,
-      "category": "geopolitica",
-      "snippet": "Strong dollar, rising rates, AI concerns set to shape Asian markets in 2027",
-      "date": "",
+      "category": "macro_economia",
+      "snippet": "If there were ever a time for the US Federal Reserve to be humble, it is now. By committing to bring inflation back to the Fed’s 2% target while also recognizing the futility of offering forward guidance, Fed Chair Kevin Warsh has adopted the right approach for an era of heightened economic and political uncertainty.",
+      "date": "2026-12-28T10:17:27+00:00",
+      "date_status": "published",
       "relevance_score": 0.6,
-      "title_it": "Dollaro forte, tassi in aumento e AI plasmeranno i mercati asiatici nel 2027",
-      "title_en": "Strong dollar, rising rates, AI concerns set to shape Asian markets in 2027",
-      "summary_it": "Le dinamiche macroeconomiche globali e l'intelligenza artificiale saranno i driver principali per i mercati asiatici nel 2027.",
-      "summary_en": "Global macroeconomic dynamics and artificial intelligence will be the primary drivers for Asian markets throughout 2027.",
+      "title_it": "Il metodo Warsh è quello giusto per oggi",
+      "title_en": "The Warsh Way Is Right for Today",
+      "summary_it": "La Federal Reserve dovrebbe adottare un approccio umile per raggiungere l'obiettivo di inflazione al 2%.",
+      "summary_en": "The Federal Reserve should adopt a humble approach to successfully achieve its 2% inflation target.",
+      "source_evidence": "committing to bring inflation back to the Fed’s 2% target",
       "market_impact": {
-        "direction": "bearish",
+        "direction": "bullish",
         "magnitude": "medium",
         "assets_affected": [
-          "MSCI Asia Pacific",
-          "USD/JPY"
+          "S&P 500",
+          "Treasuries"
         ]
       }
     },
     {
-      "title": "La settimana finanziaria. Pochi scambi sui mercati per le festività, ultimi giorni per la Manovra",
-      "url": "https://www.repubblica.it/economia/2026/12/27/news/la_settimana_finanziaria_borse_manovra_capodanno_mercati-425828353/?rss",
+      "title": "Can data assets rescue China's cash-strapped local governments?",
+      "url": "https://www.piie.com/blogs/realtime-economics/2026/can-data-assets-rescue-chinas-cash-strapped-local-governments",
+      "source": "PIIE",
+      "tier": 2,
+      "category": "macro_economia",
+      "snippet": "Strapped for cash in recent years, China's local governments and local state firms have been enthusiastically exploring ways to make money from selling public data. Data collected in the provision of public services, such as public transit and water supply, are increasingly being recorded explicitly as assets and used to generate revenue and secure financing in an effort to repair local public sector balance sheets damaged by the housing bust. But this rush to turn data into assets could do more harm than good. It risks inflating a new asset bubble, overstating localities' balance sheet…",
+      "date": "2026-12-28T14:00:00+00:00",
+      "date_status": "published",
+      "relevance_score": 0.6000000000000001,
+      "title_it": "Gli asset di dati possono salvare i governi locali cinesi a corto di liquidità?",
+      "title_en": "Can data assets rescue China's cash-strapped local governments?",
+      "summary_it": "I governi locali cinesi cercano di monetizzare i dati pubblici per affrontare la grave crisi di liquidità.",
+      "summary_en": "Chinese local governments are attempting to monetize public data to address their severe liquidity crisis.",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Hang Seng",
+          "CNY"
+        ]
+      }
+    },
+    {
+      "title": "China Vanke shares hit record low on $1.9bn debt restructuring plan",
+      "url": "https://asia.nikkei.com/business/markets/china-debt-crunch/china-vanke-shares-hit-record-low-on-1.9bn-debt-restructuring-plan",
+      "source": "Nikkei Asia",
+      "tier": 2,
+      "category": "geopolitica",
+      "snippet": "China Vanke shares hit record low on $1.9bn debt restructuring plan",
+      "date": "",
+      "date_status": "unverified",
+      "relevance_score": 0.6000000000000001,
+      "title_it": "Le azioni di China Vanke toccano il minimo storico sul piano di ristrutturazione del debito da 1,9 miliardi",
+      "title_en": "China Vanke shares hit record low on $1.9bn debt restructuring plan",
+      "summary_it": "Il crollo delle azioni di China Vanke riflette le persistenti difficoltà del settore immobiliare cinese.",
+      "summary_en": "The collapse of China Vanke shares reflects the persistent difficulties within the Chinese real estate sector.",
+      "source_evidence": "China Vanke shares hit record low on $1.9bn debt restructuring plan",
+      "market_impact": {
+        "direction": "bearish",
+        "magnitude": "high",
+        "assets_affected": [
+          "Hang Seng",
+          "China Real Estate Stocks"
+        ]
+      }
+    },
+    {
+      "title": "Viesti sul Pnrr: “Senza altri investimenti quei progetti non partiranno”",
+      "url": "https://www.repubblica.it/economia/2026/12/29/news/viesti_intervista_investimenti_pnrr-425831673/?rss",
       "source": "Repubblica Economia",
       "tier": 2,
       "category": "macro_economia",
-      "snippet": "Martedì il voto in Senato sulla legge di Bilancio 2027. Quotazioni ferme sulle grandi piazze europee tra San Silvestro e Capodanno",
-      "date": "2026-12-27T14:30:27+00:00",
+      "snippet": "La Commissione europea ha versato a Roma i 28,4 miliardi della decima e ultima rata del Piano. Il docente di Economia all’Università di Bari: “Le case di comunità hanno bisogno di medici e infermieri, gli asili di maestre e personale. Come pagarli?”",
+      "date": "2026-12-29T00:00:00+00:00",
+      "date_status": "published",
       "relevance_score": 0.6,
-      "title_it": "La settimana finanziaria: scambi ridotti per le festività e attesa per la Manovra",
-      "title_en": "The financial week: low trading volumes for holidays and focus on the Budget Law",
-      "summary_it": "I mercati europei rallentano durante le festività, in attesa del voto parlamentare sulla legge di Bilancio 2027.",
-      "summary_en": "European markets slow down during the holiday season, awaiting the parliamentary vote on the 2027 Budget Law.",
+      "title_it": "Viesti sul Pnrr: “Senza altri investimenti quei progetti non partiranno”",
+      "title_en": "News on Pnrr: “Without further investment those projects will not start”",
+      "summary_it": "Nonostante l'erogazione dei fondi Pnrr, esperti avvertono che mancano investimenti necessari per avviare i progetti.",
+      "summary_en": "Despite the disbursement of Pnrr funds, experts warn that necessary investments are missing to launch the projects.",
+      "source_evidence": "Senza altri investimenti quei progetti non partiranno",
       "market_impact": {
-        "direction": "mixed",
+        "direction": "bearish",
         "magnitude": "low",
         "assets_affected": [
           "FTSE MIB",
@@ -556,378 +706,495 @@
       }
     },
     {
-      "title": "Trump, l’anatra zoppa: insiste su dazi e spese per la Nato",
-      "url": "https://www.repubblica.it/economia/2026/12/27/news/trump_l_anatra_zoppa_insiste_su_dazi_e_spese_per_la_nato-425820802/?rss",
-      "source": "Repubblica Economia",
-      "tier": 2,
-      "category": "macro_economia",
-      "snippet": "Il presidente americano è uscito indebolito dalle elezioni di midterm e con il nuovo Congresso in mano ai democratici potrebbero cambiare anche i rapporti con l’Europa",
-      "date": "2026-12-27T09:00:00+00:00",
-      "relevance_score": 0.6,
-      "title_it": "Trump, l'anatra zoppa: insiste su dazi e spese per la Nato",
-      "title_en": "Trump, the lame duck: insisting on tariffs and NATO spending",
-      "summary_it": "L'indebolimento politico di Trump potrebbe alterare le relazioni transatlantiche e le politiche commerciali con l'Europa.",
-      "summary_en": "Trump's political weakening could alter transatlantic relations and trade policies with Europe in the coming months.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "medium",
-        "assets_affected": [
-          "S&P 500",
-          "EUR/USD"
-        ]
-      }
-    },
-    {
-      "title": "Army Killings of Militia Members Deepen Tensions in Northern Mozambique",
-      "url": "https://www.crisisgroup.org/anb/africa/mozambique/army-killings-militia-members-deepen-tensions-northern-mozambique",
-      "source": "International Crisis Group",
-      "tier": 2,
-      "category": "geopolitica",
-      "snippet": "Crisis Group experts examine the killing of Naparama militia members by Mozambican soldiers, which has drawn widespread condemnation",
-      "date": "",
-      "relevance_score": 0.4,
-      "title_it": "Le uccisioni di miliziani da parte dell'esercito aumentano le tensioni nel Mozambico settentrionale",
-      "title_en": "Army Killings of Militia Members Deepen Tensions in Northern Mozambique",
-      "summary_it": "L'escalation di violenza in Mozambico solleva preoccupazioni per la stabilità regionale e la sicurezza degli investimenti.",
-      "summary_en": "Escalating violence in Mozambique raises concerns regarding regional stability and the security of local investments.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "low",
-        "assets_affected": [
-          "Brent",
-          "Gold"
-        ]
-      }
-    },
-    {
-      "title": "Oil Prices Hold Steady as US Pushes for Direct Talks With Iran",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Hold-Steady-as-US-Pushes-for-Direct-Talks-With-Iran.html",
+      "title": "Where Investors Are Turning in 2027 as Easy AI Profits Dry Up",
+      "url": "https://oilprice.com/Energy/Energy-General/Where-Investors-Are-Turning-in-2027-as-Easy-AI-Profits-Dry-Up.html",
       "source": "OilPrice",
       "tier": 4,
       "category": "energia",
-      "snippet": "Crude oil prices were little changed on Monday following a Reuters report citing an Iranian government official as saying U.S. Vice President JD Vance had proposed restarting direct peace talks. At the time of writing, Brent crude was trading at $90.75 per barrel, down 0.06%, while West Texas Intermediate was changing hands for $81.05 per barrel, up 0.15%, with both benchmarks on track for substantial annual gains. Brent crude alone is set for its biggest yearly gain since 2021, Bloomberg noted in a report earlier today. According to Reuters, the…",
-      "date": "2026-12-28T05:55:00+00:00",
-      "relevance_score": 0.6,
-      "title_it": "Prezzi del petrolio stabili mentre gli USA spingono per colloqui diretti con l'Iran",
-      "title_en": "Oil Prices Hold Steady as US Pushes for Direct Talks With Iran",
-      "summary_it": "I prezzi del greggio rimangono invariati in attesa di sviluppi diplomatici tra Stati Uniti e Iran.",
-      "summary_en": "Crude oil prices remain steady as markets await diplomatic developments between the United States and Iran.",
-      "market_impact": {
-        "direction": "bullish",
-        "magnitude": "low",
-        "assets_affected": [
-          "Brent",
-          "WTI"
-        ]
-      }
-    },
-    {
-      "title": "Inside The U.S. Oil Play Unlocking Iraq’s 12 Million Bpd Megafield Reset",
-      "url": "https://oilprice.com/Energy/Crude-Oil/Inside-The-US-Oil-Play-Unlocking-Iraqs-12-Million-Bpd-Megafield-Reset.html",
-      "source": "OilPrice",
-      "tier": 4,
-      "category": "energia",
-      "snippet": "As Iraq pushes OPEC+ to raise its quota to 5.9 million barrels per day (bpd) while pursuing a long-term domestic capacity target of 10 million bpd by 2030–2032, Baghdad last week signed deals with U.S. majors ExxonMobil and Chevron to respectively develop the supergiant Majnoon and West Qurna 2 oilfields. ExxonMobil’s contract for Majnoon targets a production capacity of 970,000 bpd and -- crucially -- also covers the second phase of the Common Seawater Supply Project (CSSP), with a capacity of 2.5 million bpd. Meanwhile, Chevron’s…",
-      "date": "2026-12-27T00:00:00+00:00",
-      "relevance_score": 0.4,
-      "title_it": "Iraq: Prospettive della produzione petrolifera",
-      "title_en": "Iraq: Oil production outlook",
-      "summary_it": "L'Iraq punta ad aumentare significativamente la capacità produttiva petrolifera entro il 2032 con supporto tecnologico USA.",
-      "summary_en": "Iraq aims to significantly increase oil production capacity by 2032 with the support of U.S. technology.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "low",
-        "assets_affected": [
-          "Brent",
-          "OPEC Basket"
-        ]
-      }
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "tier": 4,
-      "category": "crypto",
-      "snippet": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "date": "2026-12-28T06:00:00+00:00",
-      "relevance_score": 0.4,
-      "title_it": "Cosa è successo oggi nel mondo delle criptovalute",
-      "title_en": "What happened in crypto today",
-      "summary_it": "Rassegna quotidiana sulle tendenze di mercato e le normative che influenzano Bitcoin e l'ecosistema DeFi.",
-      "summary_en": "Daily review of market trends and regulations impacting Bitcoin and the broader DeFi ecosystem.",
-      "market_impact": {
-        "direction": "bullish",
-        "magnitude": "low",
-        "assets_affected": [
-          "Bitcoin",
-          "Ethereum"
-        ]
-      }
-    },
-    {
-      "title": "The $10B question: Where is crypto safe after 2026?",
-      "url": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "tier": 4,
-      "category": "crypto",
-      "snippet": "A record year of crypto thefts exposed vulnerabilities in exchanges and hardware wallets, while advances in AI are changing both attacks and defenses.",
-      "date": "2026-12-27T18:00:00+00:00",
-      "relevance_score": 0.4,
-      "title_it": "La domanda da 10 miliardi di dollari: dove sono al sicuro le criptovalute dopo il 2026?",
-      "title_en": "The $10B question: Where is crypto safe after 2026?",
-      "summary_it": "L'aumento dei furti crypto e l'evoluzione dell'IA richiedono nuove strategie di difesa per gli investitori digitali.",
-      "summary_en": "Rising crypto thefts and AI advancements necessitate new defense strategies for digital asset investors.",
-      "market_impact": {
-        "direction": "bearish",
-        "magnitude": "medium",
-        "assets_affected": [
-          "Bitcoin",
-          "Ethereum"
-        ]
-      }
-    },
-    {
-      "title": "The MarketsOil, Gold, and Copper: The Impact of Geopolitics and AIPodcast|Dec 18, 2026",
-      "url": "https://www.goldmansachs.com/insights/the-markets/oil-gold-and-copper-the-impact-of-geopolitics-and-ai",
-      "source": "Goldman Sachs Insights",
-      "tier": 2,
-      "category": "mercati",
-      "snippet": "",
-      "date": "",
-      "fetched_at": "2026-12-28T06:47:02.855155+00:00",
-      "relevance_score": 0.4,
-      "title_it": "Mercati: petrolio, oro e rame, l'impatto della geopolitica e dell'IA",
-      "title_en": "The Markets: Oil, Gold, and Copper: The Impact of Geopolitics and AI",
-      "summary_it": "Analisi sull'influenza dei fattori geopolitici e dell'intelligenza artificiale sulle principali materie prime globali.",
-      "summary_en": "Analysis on the influence of geopolitical factors and artificial intelligence on major global commodities.",
+      "snippet": "For retail investors, the past two years have been dominated by a global bet on America’s mega-cap technology stocks. But leading fund managers have a different message for 2027. The AI boom may continue, but the era of easy money is over. Rather than chasing overvalued hyperscalers and tech infrastructure, investors are rotating towards AI beneficiaries and eyeing Europe as the winning diversifier. Meanwhile, high yields are drawing them back into bonds. Railways and airplanes Laurence Hulse, founder of investment trust Onward Opportunities,…",
+      "date": "2026-12-28T19:00:00+00:00",
+      "date_status": "published",
+      "relevance_score": 1.0,
+      "title_it": "Dove si rivolgono gli investitori nel 2027 mentre i facili profitti dell'IA si esauriscono",
+      "title_en": "Where Investors Are Turning in 2027 as Easy AI Profits Dry Up",
+      "summary_it": "Gli investitori cercano nuove opportunità oltre le mega-cap tecnologiche, poiché i guadagni facili dall'IA diminuiscono.",
+      "summary_en": "Investors are seeking new opportunities beyond mega-cap tech stocks as easy gains from AI begin to fade.",
+      "source_evidence": "leading fund managers have a different message for 2027",
       "market_impact": {
         "direction": "mixed",
-        "magnitude": "low",
-        "assets_affected": [
-          "Gold",
-          "Copper",
-          "Brent"
-        ]
-      }
-    },
-    {
-      "title": "Our approach to sustainability",
-      "url": "https://www.blackrock.com/corporate/insights/thought-leadership/our-approach-to-sustainability",
-      "source": "BlackRock Investment Institute",
-      "tier": 2,
-      "category": "mercati",
-      "snippet": "",
-      "date": "",
-      "fetched_at": "2026-12-28T06:47:02.625337+00:00",
-      "relevance_score": 0.0,
-      "title_it": "Il nostro approccio alla sostenibilità",
-      "title_en": "Our approach to sustainability",
-      "summary_it": "BlackRock illustra le strategie di investimento sostenibile integrate nei portafogli globali per il lungo termine.",
-      "summary_en": "BlackRock outlines sustainable investment strategies integrated into global portfolios for the long term.",
-      "market_impact": {
-        "direction": "bullish",
-        "magnitude": "low",
+        "magnitude": "medium",
         "assets_affected": [
           "S&P 500",
-          "MSCI World"
+          "Nasdaq"
         ]
       }
     },
     {
-      "title": "Global investment outlook",
-      "url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/outlook",
-      "source": "BlackRock Investment Institute",
-      "tier": 2,
-      "category": "mercati",
-      "snippet": "",
-      "date": "",
-      "fetched_at": "2026-12-28T06:47:02.625377+00:00",
-      "relevance_score": 0.0,
-      "title_it": "Prospettive di investimento globale",
-      "title_en": "Global investment outlook",
-      "summary_it": "BlackRock analizza le tendenze macroeconomiche globali per guidare le decisioni di allocazione degli asset nel 2027.",
-      "summary_en": "BlackRock analyzes global macroeconomic trends to guide asset allocation decisions throughout 2027.",
+      "title": "Trump’s LNG Play to Pull Iraq Out of Iran’s Orbit",
+      "url": "https://oilprice.com/Energy/Natural-Gas/Trumps-LNG-Play-to-Pull-Iraq-Out-of-Irans-Orbit.html",
+      "source": "OilPrice",
+      "tier": 4,
+      "category": "energia",
+      "snippet": "With liquefied natural gas (LNG) having become the world’s top emergency energy supply after Russia invaded Ukraine on 24 February 2022 and U.S. President Donald Trump looking to expedite the rollout of his Abraham Accords-based foreign policy in the Middle East, it makes perfect sense for Washington to combine the two elements wherever possible. That is, to bring U.S. expertise, technology and money to the creation or expansion of LNG capacity in a strategically important Middle Eastern country as a means of leveraging this into a potential…",
+      "date": "2026-12-28T18:00:00+00:00",
+      "date_status": "published",
+      "relevance_score": 1.0,
+      "title_it": "La mossa di Trump sul GNL per sottrarre l'Iraq dall'orbita dell'Iran",
+      "title_en": "Trump’s LNG Play to Pull Iraq Out of Iran’s Orbit",
+      "summary_it": "L'amministrazione Trump punta sul GNL per ridurre l'influenza iraniana in Iraq attraverso la fornitura energetica.",
+      "summary_en": "The Trump administration leverages LNG to reduce Iranian influence in Iraq through strategic energy supplies.",
       "market_impact": {
         "direction": "bullish",
         "magnitude": "medium",
         "assets_affected": [
-          "S&P 500",
-          "Bonds"
+          "Brent",
+          "Natural Gas"
         ]
       }
     },
     {
-      "title": "Global Investment Research",
-      "url": "https://www.goldmansachs.com/what-we-do/research",
-      "source": "Goldman Sachs Insights",
-      "tier": 2,
-      "category": "mercati",
-      "snippet": "",
-      "date": "",
-      "fetched_at": "2026-12-28T06:47:02.854853+00:00",
-      "relevance_score": 0.0,
-      "title_it": "Ricerca sugli investimenti globali",
-      "title_en": "Global Investment Research",
-      "summary_it": "Goldman Sachs fornisce analisi approfondite sui mercati finanziari globali per supportare le strategie di investimento.",
-      "summary_en": "Goldman Sachs provides in-depth analysis on global financial markets to support investment strategies.",
+      "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
+      "url": "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "The US dollar held near a 21-month high, while Bitcoin traders faced potential short liquidations around $49,000 as geopolitical uncertainty weighed on markets.",
+      "date": "2026-12-28T16:43:29+00:00",
+      "date_status": "published",
+      "relevance_score": 0.6,
+      "title_it": "Bitcoin tiene vicino a 48,5K mentre gli attacchi USA a Cuba pesano sui mercati",
+      "title_en": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
+      "summary_it": "L'incertezza geopolitica causata dagli attacchi USA a Cuba mette pressione su Bitcoin e sui mercati azionari.",
+      "summary_en": "Geopolitical uncertainty caused by US strikes on Cuba puts pressure on Bitcoin and global equity markets.",
+      "source_evidence": "geopolitical uncertainty weighed on markets",
       "market_impact": {
-        "direction": "bullish",
-        "magnitude": "low",
+        "direction": "bearish",
+        "magnitude": "medium",
         "assets_affected": [
-          "S&P 500",
-          "Nasdaq"
+          "Bitcoin",
+          "S&P 500"
         ]
       }
     },
     {
-      "title": "Investing & Trading Education",
-      "url": "https://www.fidelity.com/learning-center/personal-finance/investing-trading-education",
-      "source": "Fidelity Insights",
-      "tier": 2,
-      "category": "mercati",
-      "snippet": "",
-      "date": "",
-      "fetched_at": "2026-12-28T06:47:07.847058+00:00",
-      "relevance_score": 0.0,
-      "title_it": "Educazione all'investimento e al trading",
-      "title_en": "Investing & Trading Education",
-      "summary_it": "Fidelity offre risorse educative per migliorare le competenze di trading e la gestione del portafoglio.",
-      "summary_en": "Fidelity offers educational resources to improve trading skills and portfolio management for individual investors.",
+      "title": "China warns of crypto mining malware targeting AI developers",
+      "url": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "The malware can mine more than 30 cryptocurrencies and steal login credentials from AI coding tools including Claude Code and Cursor.",
+      "date": "2026-12-28T08:33:45+00:00",
+      "date_status": "published",
+      "relevance_score": 0.6,
+      "title_it": "La Cina avverte su malware di crypto mining che prende di mira gli sviluppatori IA",
+      "title_en": "China warns of crypto mining malware targeting AI developers",
+      "summary_it": "Un nuovo malware cinese ruba credenziali e sfrutta risorse di calcolo per il mining di criptovalute.",
+      "summary_en": "A new Chinese malware steals credentials and exploits computing resources for cryptocurrency mining operations.",
+      "source_evidence": "The malware can mine more than 30 cryptocurrencies and steal login credentials",
       "market_impact": {
-        "direction": "bullish",
+        "direction": "bearish",
         "magnitude": "low",
         "assets_affected": [
-          "S&P 500",
-          "Nasdaq"
+          "Bitcoin",
+          "Tech Stocks"
         ]
       }
     },
     {
-      "title": "Wealth Management Insights",
-      "url": "https://www.fidelity.com/learning-center/wealth-management-insights",
-      "source": "Fidelity Insights",
-      "tier": 2,
-      "category": "mercati",
-      "snippet": "",
-      "date": "",
-      "fetched_at": "2026-12-28T06:47:07.847134+00:00",
-      "relevance_score": 0.0,
-      "title_it": "Approfondimenti sulla gestione patrimoniale",
-      "title_en": "Wealth Management Insights",
-      "summary_it": "Fidelity analizza le migliori pratiche per la gestione della ricchezza in un contesto di mercato complesso.",
-      "summary_en": "Fidelity analyzes best practices for wealth management in a complex market environment.",
+      "title": "Bitcoin Price Slides to $47,646 After U.S. Strike on Cuba and China Chip Curbs, Surrendering Its Christmas Move Above $50,000",
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-slides-to-47646-strike",
+      "source": "Bitcoin Magazine",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Bitcoin Magazine Bitcoin Price Slides to $47,646 After U.S. Strike on Cuba and China Chip Curbs, Surrendering Its Christmas Move Above $50,000 The bitcoin price fell to $47,646.46 early Monday after a U.S. strike on Cuba and tighter U.S. chip export limits on China, surrendering a Christmas Day climb to $50,681.33. This post Bitcoin Price Slides to $47,646 After U.S. Strike on Cuba and China Chip Curbs, Surrendering Its Christmas Move Above $50,000 first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "date": "2026-12-28T14:26:30+00:00",
+      "date_status": "published",
+      "relevance_score": 0.4,
+      "title_it": "Il prezzo di Bitcoin scivola a 47.646$ dopo l'attacco USA a Cuba e le restrizioni sui chip cinesi",
+      "title_en": "Bitcoin Price Slides to $47,646 After U.S. Strike on Cuba and China Chip Curbs",
+      "summary_it": "Bitcoin perde terreno a causa delle tensioni geopolitiche e delle restrizioni commerciali sui semiconduttori in Cina.",
+      "summary_en": "Bitcoin loses ground due to geopolitical tensions and trade restrictions on semiconductors in China.",
+      "source_evidence": "Bitcoin Price Slides to $47,646 After U.S. Strike on Cuba and China Chip Curbs",
       "market_impact": {
-        "direction": "bullish",
+        "direction": "bearish",
+        "magnitude": "medium",
+        "assets_affected": [
+          "Bitcoin"
+        ]
+      }
+    },
+    {
+      "title": "Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC Preferred Stock",
+      "url": "https://bitcoinmagazine.com/news/strategy-mstr-pauses-bitcoin-purchases",
+      "source": "Bitcoin Magazine",
+      "tier": 4,
+      "category": "crypto",
+      "snippet": "Bitcoin Magazine Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC Preferred Stock Strategy (MSTR), the largest corporate holder of bitcoin, bought no bitcoin between Dec. 21 and Dec. 27 and spent $242.6 million buying back shares of its STRC preferred stock, the company said in a Form 8-K filed Monday, ending three straight weeks of purchases that had lifted its holdings to 855,000 BTC. The filing lists no bitcoin […] This post Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC Preferred Stock first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "date": "2026-12-28T14:04:14+00:00",
+      "date_status": "published",
+      "relevance_score": 0.4,
+      "title_it": "Strategy (MSTR) sospende gli acquisti di Bitcoin, spende 242,6 milioni per riacquistare azioni privilegiate STRC",
+      "title_en": "Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC Preferred Stock",
+      "summary_it": "MicroStrategy interrompe gli acquisti di Bitcoin per concentrarsi sul riacquisto di azioni privilegiate, influenzando il sentiment crypto.",
+      "summary_en": "MicroStrategy halts Bitcoin purchases to focus on buying back preferred stock, impacting sentiment in the crypto market.",
+      "source_evidence": "Strategy (MSTR) Pauses Bitcoin Purchases",
+      "market_impact": {
+        "direction": "bearish",
         "magnitude": "low",
         "assets_affected": [
-          "S&P 500",
-          "Bonds"
+          "Bitcoin",
+          "MSTR"
         ]
       }
     }
   ],
+  "editorial_quality": {
+    "version": "2026-12-28-v2",
+    "edition": "weekday",
+    "status": "partial",
+    "finance_words": 213,
+    "crypto_words": 36,
+    "finance_target": [
+      220,
+      280
+    ],
+    "crypto_target": [
+      75,
+      100
+    ],
+    "max_audio_duration_ms": 240000,
+    "available_market_keys": [
+      "nikkei",
+      "shanghai",
+      "hang_seng",
+      "sp500",
+      "nasdaq",
+      "stoxx_600",
+      "ftse_mib",
+      "dow",
+      "vix",
+      "dxy",
+      "eur_usd",
+      "gold",
+      "oil_brent",
+      "us_10y"
+    ],
+    "market_evidence": {
+      "nikkei": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "^N225",
+        "as_of": "2026-12-29",
+        "change": "+1.27%"
+      },
+      "shanghai": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "000001.SS",
+        "as_of": "2026-12-29",
+        "change": "+0.35%"
+      },
+      "hang_seng": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "^HSI",
+        "as_of": "2026-12-29",
+        "change": "+0.98%"
+      },
+      "sp500": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "^GSPC",
+        "as_of": "2026-12-28",
+        "change": "-0.16%"
+      },
+      "nasdaq": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "^IXIC",
+        "as_of": "2026-12-28",
+        "change": "-0.38%"
+      },
+      "stoxx_600": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "EXSA.DE",
+        "as_of": "2026-12-28",
+        "change": "+0.88%"
+      },
+      "ftse_mib": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "FTSEMIB.MI",
+        "as_of": "2026-12-28",
+        "change": "+0.40%"
+      },
+      "dow": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "^DJI",
+        "as_of": "2026-12-28",
+        "change": "-0.11%"
+      },
+      "vix": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "^VIX",
+        "as_of": "2026-12-28",
+        "change": "+4.12%"
+      },
+      "dxy": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "DX-Y.NYB",
+        "as_of": "2026-12-29",
+        "change": "+0.05%"
+      },
+      "eur_usd": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "EURUSD=X",
+        "as_of": "2026-12-29",
+        "change": "-0.28%"
+      },
+      "gold": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "GC=F",
+        "as_of": "2026-12-29",
+        "change": "+0.75%"
+      },
+      "oil_brent": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "BZ=F",
+        "as_of": "2026-12-29",
+        "change": "-1.77%"
+      },
+      "us_10y": {
+        "status": "available_dated",
+        "period": "vs_previous_close",
+        "source": "Yahoo Finance",
+        "source_symbol": "^TNX",
+        "as_of": "2026-12-28",
+        "change": "+0.16%"
+      },
+      "btp_10y": {
+        "status": "missing",
+        "period": "vs_previous_close",
+        "source": null,
+        "source_symbol": null,
+        "as_of": null,
+        "change": null
+      }
+    },
+    "market_keys_without_valid_dated_data": [
+      "btp_10y"
+    ],
+    "market_keys_not_narrated": [],
+    "story_candidates": [
+      {
+        "source": "Financial Times (Global Economy)",
+        "published_at": "2026-12-28T05:00:02+00:00",
+        "url": "https://www.ft.com/content/d1900b3b-a396-4892-883f-167e61ee9f54",
+        "evidence_id": "f3dd35d2e7ad5c8096a1"
+      },
+      {
+        "source": "War on the Rocks",
+        "published_at": "2026-12-28T08:30:11+00:00",
+        "url": "https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action",
+        "evidence_id": "1bba5b498cd8585732f2"
+      },
+      {
+        "source": "Project Syndicate",
+        "published_at": "2026-12-28T13:24:16+00:00",
+        "url": "https://www.project-syndicate.org/commentary/made-in-europe-rules-and-protectionist-policies-are-hampering-eu-ability-to-act-strategically-by-daniel-gros-2026-12",
+        "evidence_id": "7b6f7cfa1700df942f40"
+      },
+      {
+        "source": "Financial Times (Global Economy)",
+        "published_at": "2026-12-29T05:31:17+00:00",
+        "url": "https://www.ft.com/content/1035e3b4-ccd9-4142-8207-c4dd5ef2b038",
+        "evidence_id": "ee666776fd8b4b460a6f"
+      },
+      {
+        "source": "Project Syndicate",
+        "published_at": "2026-12-28T10:17:27+00:00",
+        "url": "https://www.project-syndicate.org/commentary/kevin-warsh-ending-forward-guidance-appropriate-for-heightened-uncertainty-by-desmond-lachman-2026-12",
+        "evidence_id": "1ccbc7c03cf10a9daad7"
+      },
+      {
+        "source": "PIIE",
+        "published_at": "2026-12-28T14:00:00+00:00",
+        "url": "https://www.piie.com/blogs/realtime-economics/2026/can-data-assets-rescue-chinas-cash-strapped-local-governments",
+        "evidence_id": "0444aebcb4d5060d7b13"
+      }
+    ],
+    "institutional_candidates": [],
+    "institutional_sources_mentioned": [],
+    "news_sources_mentioned": [
+      "Financial Times (Global Economy)",
+      "Project Syndicate",
+      "War on the Rocks"
+    ],
+    "week_sentiment_observations": 0,
+    "week_ahead_events_available": 1,
+    "week_ahead_official_sources": [
+      {
+        "date": "2027-01-05",
+        "event": "posti vacanti USA",
+        "source": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+      }
+    ],
+    "source_context_recovered": [],
+    "source_context_recovered_ids": [],
+    "story_coverage_signals": [
+      {
+        "evidence_id": "f3dd35d2e7ad5c8096a1",
+        "status": "source_mentioned_not_article_certified"
+      },
+      {
+        "evidence_id": "1bba5b498cd8585732f2",
+        "status": "source_mentioned_not_article_certified"
+      },
+      {
+        "evidence_id": "7b6f7cfa1700df942f40",
+        "status": "source_mentioned_not_article_certified"
+      }
+    ],
+    "flags": [
+      "finance_below_target",
+      "crypto_below_target",
+      "market_data_incomplete"
+    ],
+    "limitations": "Coverage and attribution signals only; not independent fact-checking or proof of causality."
+  },
   "audio_manifest_it": {
     "schema_version": 1,
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "language": "it",
-    "audio_url": "audio/briefing_20261228.mp3",
-    "duration_ms": 99672,
-    "sha256": "9da308ac9dbf8dd17988cee7f0eac9815b67d80877e94d3e0d5dade911aba42d",
+    "audio_url": "audio/briefing_20261229.mp3",
+    "duration_ms": 130272,
+    "sha256": "1924d957750b98177b0d5596c893b440b97d1e70691ac101a6c07ab01d3a7db2",
     "chapters": [
       {
         "id": "intro",
         "title": "Apertura",
         "start_ms": 0,
-        "end_ms": 3781
+        "end_ms": 3653
       },
       {
         "id": "asia",
         "title": "Mercati Asiatici",
-        "start_ms": 3781,
-        "end_ms": 29319
+        "start_ms": 3653,
+        "end_ms": 18197
       },
       {
         "id": "occidente",
         "title": "Mercati Occidentali",
-        "start_ms": 29319,
-        "end_ms": 60419
+        "start_ms": 18197,
+        "end_ms": 70612
       },
       {
         "id": "geopolitica",
         "title": "Geopolitica",
-        "start_ms": 60419,
-        "end_ms": 71595
+        "start_ms": 70612,
+        "end_ms": 80129
+      },
+      {
+        "id": "notizie",
+        "title": "Notizie e Outlook",
+        "start_ms": 80129,
+        "end_ms": 97923
       },
       {
         "id": "macro",
         "title": "Macro ed Economia",
-        "start_ms": 71595,
-        "end_ms": 74645
+        "start_ms": 97923,
+        "end_ms": 106035
       },
       {
         "id": "crypto",
         "title": "Criptovalute",
-        "start_ms": 74645,
-        "end_ms": 91975
+        "start_ms": 106035,
+        "end_ms": 122006
       },
       {
         "id": "close",
         "title": "Chiusura",
-        "start_ms": 91975,
-        "end_ms": 99672
+        "start_ms": 122006,
+        "end_ms": 130272
       }
     ]
   },
   "audio_manifest_en": {
     "schema_version": 1,
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "language": "en",
-    "audio_url": "audio/briefing_20261228_en.mp3",
-    "duration_ms": 106418,
-    "sha256": "c9589884d3b157c47e66f71c20aaf37c7c01cd223f9f932393aa9ff72e0cc6fe",
+    "audio_url": "audio/briefing_20261229_en.mp3",
+    "duration_ms": 136043,
+    "sha256": "6a07381858c638a861094b821b5697258974cb32e27650fa43db70a3ebaa41ca",
     "chapters": [
       {
         "id": "intro",
         "title": "Opening",
         "start_ms": 0,
-        "end_ms": 4617
+        "end_ms": 4571
       },
       {
         "id": "asia",
         "title": "Asian Markets",
-        "start_ms": 4617,
-        "end_ms": 30654
+        "start_ms": 4571,
+        "end_ms": 18383
       },
       {
         "id": "occidente",
         "title": "Western Markets",
-        "start_ms": 30654,
-        "end_ms": 61696
+        "start_ms": 18383,
+        "end_ms": 68662
       },
       {
         "id": "geopolitica",
         "title": "Geopolitics",
-        "start_ms": 61696,
-        "end_ms": 71944
+        "start_ms": 68662,
+        "end_ms": 78016
+      },
+      {
+        "id": "notizie",
+        "title": "News and Outlook",
+        "start_ms": 78016,
+        "end_ms": 98190
       },
       {
         "id": "macro",
         "title": "Macroeconomics",
-        "start_ms": 71944,
-        "end_ms": 76386
+        "start_ms": 98190,
+        "end_ms": 108577
       },
       {
         "id": "crypto",
         "title": "Cryptocurrencies",
-        "start_ms": 76386,
-        "end_ms": 97176
+        "start_ms": 108577,
+        "end_ms": 126383
       },
       {
         "id": "close",
         "title": "Closing",
-        "start_ms": 97176,
-        "end_ms": 106418
+        "start_ms": 126383,
+        "end_ms": 136043
       }
     ]
   }
