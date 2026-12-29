@@ -7,6 +7,7 @@ from audio_chapters import TITLES, validate_narrative
 from claim_guard import claim_parity, drop_claim_sentences
 from numeric_guard import PERCENT, _assets, script_market_issues, translation_quantities_match, market_subject_parity
 from text_normalize import normalize_text, split_sentences
+from news_metric_guard import trade_parity
 
 MAX_CHAPTER_RETRIES = 3
 LOG = logging.getLogger(__name__)
@@ -41,6 +42,8 @@ def check_chapter(source, items, market):
     if not valid:
         return None, 'empty'
     text = valid[0]['text']
+    if not trade_parity(source['text'], text):
+        return None, 'trade_metric'
     if not translation_quantities_match(source['text'], text):
         return None, 'quantities'
     if script_market_issues(text, market):
@@ -54,7 +57,7 @@ def check_chapter(source, items, market):
 
 # A chapter of figures only can be dropped: it is rebuilt from the feed afterwards.
 MARKET_CHAPTERS = ('finance', 'chiusure', 'wall_street', 'europa', 'asia', 'occidente', 'crypto')
-RECOVERABLE = ('claims', 'market_period', 'quantities', 'market_subject')
+RECOVERABLE = ('claims', 'market_period', 'quantities', 'market_subject', 'trade_metric')
 
 
 def _drop_market_sentences(text):
@@ -96,7 +99,7 @@ def _recover_news_quantities(source, candidate, market):
         kept = [(it, en) for it, en in pairs if not _NEWS_QUANTITATIVE.search(it)
                 and not _NEWS_QUANTITATIVE.search(en)
                 and translation_quantities_match(it, en) and claim_parity(it, en)
-                and market_subject_parity(it, en)
+                and market_subject_parity(it, en) and trade_parity(it, en)
                 and not script_market_issues(it, market) and not script_market_issues(en, market)]
     italian, english = ((' '.join(p[0] for p in kept) + ' ' + _NEWS_PARTIAL[0],
                          ' '.join(p[1] for p in kept) + ' ' + _NEWS_PARTIAL[1])
@@ -121,12 +124,12 @@ def _last_resort(source, items, problem, market):
     if source['id'] == 'notizie' and problem in ('quantities', 'market_subject'):
         return _recover_news_quantities(source, matches[0], market)
     italian, english = source['text'], matches[0]['text']
-    if problem == 'market_subject':
+    if problem in ('market_subject', 'trade_metric'):
         # Drop a mismatched financial statement symmetrically; if sentence
         # alignment is unclear, market chapters are rebuilt from the feed.
         pairs = list(zip(split_sentences(italian), split_sentences(english)))
         if len(split_sentences(italian)) == len(split_sentences(english)):
-            kept = [(it, en) for it, en in pairs if market_subject_parity(it, en)]
+            kept = [(it, en) for it, en in pairs if market_subject_parity(it, en) and trade_parity(it, en)]
             it, en = (' '.join(p[i] for p in kept) for i in (0, 1))
             if it and en:
                 result, remaining = check_chapter(dict(source, text=it), [dict(matches[0], text=en)], market)
@@ -134,7 +137,9 @@ def _last_resort(source, items, problem, market):
                     _log_cut(source['id'], problem, italian, it)
                     source['text'] = it
                     return result
-        if source['id'] in MARKET_CHAPTERS:
+        if source['id'] == 'notizie' and problem == 'trade_metric':
+            return _recover_news_quantities(source, matches[0], market)
+        if source['id'] in MARKET_CHAPTERS or problem == 'trade_metric':
             _log_cut(source['id'], problem, italian, '')
             return 'drop'
         return None

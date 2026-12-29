@@ -109,3 +109,19 @@ per fonte non RSS già configurata (5 fonti, massimo 15 GET pubbliche, timeout 8
 nessun retry/redirect, limite nominale 120s di attesa HTTP aggiuntiva); il confronto
 ETF usa esclusivamente i due endpoint già previsti, senza richieste aggiuntive
 oltre il tetto esistente. Nessun servizio a pagamento introdotto.
+
+### 29 dicembre — metrica e significato dei dati commerciali
+
+Una percentuale corretta non basta: distinguere prezzi, volumi, valore/importazioni
+non specificate, import/export, paese e partner, segno, unità (percentuale, punti
+percentuali, punti base), periodo e durata, stima/consuntivo e approssimazione.
+Il controllo deterministico `news_metric_guard` verifica le affermazioni
+commerciali percentuali riconoscibili contro una singola frase della fonte
+fornita al modello, non contro numeri casualmente presenti altrove. Se una
+frase non è verificabile, la rimuove; la sola grammatica di recupero ammessa
+ricostruisce un dato annuale osservato dei prezzi delle importazioni con paese,
+partner e durata consecutiva espliciti in una fonte attribuita senza ambiguità.
+Il controllo di parità IT/EN agisce prima della pubblicazione, anche sulle
+traduzioni e sul recupero di articoli. È una guardia mirata, non verifica
+semantica universale né prova indipendente della fonte. Le fixture distinguono
+casi corretti e mutazioni con numeri identici; nessuna chiamata AI aggiuntiva.

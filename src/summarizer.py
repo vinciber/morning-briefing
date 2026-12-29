@@ -25,6 +25,7 @@ from etf_flows import verified_flow, flow_sentence, flow_card, verified_weekly_f
 from editorial_policy import (INSTITUTIONAL, select_stories, source_context, editorial_report,
                               WORD_TARGETS, CRYPTO_WORD_TARGET, edition_kind, append_agenda, narration_market_view, append_week_sentiment)
 from editorial_news import restore_source_context, verified_source_excerpt
+from news_metric_guard import clean_trade_text, guard_trade_articles, trade_issue
 from admission import record_failure
 from chapter_completion import complete_chapters
 from article_quantity_guard import guard_article_quantities
@@ -1214,6 +1215,12 @@ def run():
         supported = evidence([f"{a['title']}. {a['snippet']}" for a in general_context + institutional_context + crypto_context + week_news], md)
         written_supported = evidence([f"{a['title']}. {a['snippet']}" for a in articles_slim], md)
         clean_briefing_claims(briefing, written_supported)
+        for section, fields in (('sentiment', ('reason_it', 'reason_en')), ('market_impact_summary', ('it', 'en'))):
+            data = briefing.get(section)
+            if isinstance(data, dict):
+                for field in fields:
+                    if isinstance(data.get(field), str):
+                        data[field], _ = clean_trade_text(data[field], articles_slim)
         ensure_reasons(briefing)
 
         logger.info(
@@ -1242,8 +1249,8 @@ def run():
             briefing['article_impacts'] = []
 
         # Guard the existing bilingual article summaries before any optional audio reuse.
-        articles_with_impact = guard_article_quantities(clean_article_claims(
-            _merge_article_impacts(articles, briefing.pop('article_impacts', [])), md))
+        articles_with_impact = guard_trade_articles(guard_article_quantities(clean_article_claims(
+            _merge_article_impacts(articles, briefing.pop('article_impacts', [])), md)))
 
         # --- GENERAZIONE AUDIO SCRIPT ---
         today_str = datetime.now(timezone.utc).strftime('%d %B %Y')
@@ -1346,7 +1353,7 @@ def run():
 
         finance_target = WORD_TARGETS[edition_kind(now.date())]
         finance_prompt = re.sub(r'LUNGHEZZA: \d+-\d+ parole', f'LUNGHEZZA: {finance_target[0]}-{finance_target[1]} parole', finance_prompt, count=1)
-        finance_prompt += "\nBUDGET TOTALE: il podcast completo deve durare al massimo 4 minuti, pause incluse; i conteggi delle singole sezioni sono indicativi, subordinati al budget complessivo. Raggruppa le variazioni per seduta e inserisci solo il contesto più rilevante. Non sacrificare la correttezza o le date per abbreviare."
+        finance_prompt += "\nBUDGET TOTALE: il podcast completo deve durare al massimo 4 minuti, pause incluse; i conteggi delle singole sezioni sono indicativi, subordinati al budget complessivo. Raggruppa le variazioni per seduta e inserisci solo il contesto più rilevante. Non sacrificare la correttezza o le date per abbreviare. Per ogni dato commerciale conserva soggetto, metrica (prezzi, volumi, valore), segno, unità, periodo, approssimazione e fonte: prezzi delle importazioni non significa importazioni o quantità; non confondere Eurozona con UE."
         it_finance_user = f"DATA: {today_str}\nSENTIMENT: {sentiment_label}\nMERCATI{' (ultima seduta, non necessariamente venerdì)' if is_saturday else ''}:\n{audio_finance_context}\n"
         if is_sunday:
             # Weekly context below carries the actual two-session comparison;
@@ -1398,7 +1405,9 @@ def run():
         narration_md = narration_market_view(md, datetime.now(timezone.utc).date())
         chapters_it = make_it_chapters(it_finance, it_crypto, it_close,
                                        saturday=is_saturday, sunday=is_sunday)
+        finance_sources = (week_news[:4] if is_sunday else general_context) + (institutional_context if is_monday else [])
         # Reserve ETF figures for the verified, deterministic sentence below.
+        trade_interventions = 0
         for chapter in chapters_it:
             sentences = split_sentences(chapter['text'])
             text = ' '.join(s for s in sentences if not re.search(r'\bETF\b', s, re.I))
@@ -1409,8 +1418,14 @@ def run():
                 text = label_market_periods(text, narration_md, 'it')
             kept = clean_market_sentences(text, narration_md)
             checked = clean_claims(kept, supported)
+            trade_sources = crypto_context if chapter['id'] == 'crypto' else finance_sources
+            before_trade = checked
+            checked, trade_rejected = clean_trade_text(checked, trade_sources, recover=True)
+            trade_interventions += trade_rejected
+            if trade_rejected:
+                logger.warning('Trade metric guard: chapter=%s rejected_or_recovered=%d', chapter.get('id'), trade_rejected)
             # Content-free trace of what the checks removed.
-            for reason, before, after in (('market_figures', text, kept), ('rate_claims', kept, checked)):
+            for reason, before, after in (('market_figures', text, kept), ('rate_claims', kept, before_trade)):
                 removed = len(split_sentences(before)) - len(split_sentences(after))
                 if removed:
                     logger.warning('Briefing cut: chapter=%s reason=%s sentences_removed=%d of %d',
@@ -1431,6 +1446,7 @@ def run():
         translate_prompt = """You are a professional financial radio translator. Translate the JSON array of Italian podcast chapters to English.
 Preserve the exact array structure. Preserve each numerical period (previous close, 24 hours, week, reference month, release or effective date). For each object in the array, keep the 'id' identical, translate the 'title' and the 'text' to English preserving:
 - All numbers, percentages, and tickers exactly as in the source
+- Preserve the exact trade metric and parties: import prices are not import volumes or import values; keep the approximation, direction, unit (percent versus percentage points), comparison period and duration.
 - Preserve the exact financial instrument and measure: "rendimento decennale USA" means "US ten-year Treasury yield", never "decade-to-date return". Never exchange two instruments or their periods.
 - Natural, concise spoken English with active verbs; preserve every explicit numeric sign as written and every period/reference date. Do not expand or add filler: the full episode has a strict four-minute limit, including pauses.
 
@@ -1466,6 +1482,9 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
         for chapter in chapters_it + chapters_en:
             if script_market_issues(chapter['text'], narration_md):
                 raise BriefingRejected('semantic:narration:market_period=' + chapter['id'])
+            trade_sources = crypto_context if chapter['id'] == 'crypto' else finance_sources
+            if any(trade_issue(s,trade_sources) for s in split_sentences(chapter['text'])):
+                raise BriefingRejected('semantic:narration:trade_metric=' + chapter['id'])
             if any(sentence_issue(s, supported) for s in split_sentences(chapter['text'])):
                 raise BriefingRejected('semantic:narration:claim=' + chapter['id'])
         # Earlier model prose already passed all gates; remember it so the special
@@ -1485,6 +1504,12 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
         chapters_it, chapters_en, recovered_sources = restore_source_context(
             chapters_it, chapters_en, candidates, articles_with_impact if not is_sunday else [], narration_md,
             max_stories=4 if is_sunday else 3, recovered_evidence_ids=recovered_evidence_ids)
+        # Recovered article prose is subject to the same source-bound check.
+        for lang_chapters in (chapters_it, chapters_en):
+            for chapter in lang_chapters:
+                trade_sources = crypto_context if chapter['id'] == 'crypto' else finance_sources
+                if any(trade_issue(s,trade_sources) for s in split_sentences(chapter['text'])):
+                    raise BriefingRejected('semantic:narration:recovered_trade_metric=' + chapter['id'])
         if recovered_sources:
             logger.info('Source-backed context recovery: %s', ', '.join(recovered_sources))
         if is_sunday:
@@ -1530,6 +1555,10 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
             stories=general_context, institutionals=institutional_context, week_news=week_news,
             etf_weekly=bool(verified_weekly_flow(flow, datetime.now(timezone.utc).date())) if flow else False,
             sentiment_observed=len(sent_rows), recovered_sources=recovered_sources, recovered_evidence_ids=recovered_evidence_ids)
+        briefing['editorial_quality']['trade_metric_guard_interventions'] = trade_interventions
+        if trade_interventions:
+            briefing['editorial_quality']['flags'].append('trade_metric_claims_filtered_or_recovered')
+            briefing['editorial_quality']['status'] = 'partial'
         if briefing['editorial_quality']['flags']:
             logger.warning('Editorial coverage PARTIAL: %s', ', '.join(briefing['editorial_quality']['flags']))
 

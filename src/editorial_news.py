@@ -12,6 +12,7 @@ from numeric_guard import (quantities, translation_quantities_match, market_subj
                            script_market_issues)
 from text_normalize import normalize_text, split_sentences
 from editorial_policy import canonical_url, source_mentioned, evidence_identity
+from news_metric_guard import trade_issue, trade_parity
 
 
 def _normalized(value):
@@ -53,13 +54,13 @@ def safe_summary_pair(article, market):
     raw_numbers = _numbers(raw)
     if _numbers(it) - raw_numbers or _numbers(en) - raw_numbers:
         return None
-    if not translation_quantities_match(it, en) or not market_subject_parity(it, en) or not claim_parity(it, en):
+    if not translation_quantities_match(it, en) or not market_subject_parity(it, en) or not claim_parity(it, en) or not trade_parity(it, en):
         return None
     source_quantities = quantities(raw, 'it') | quantities(raw, 'en')
     if quantities(it, 'it') - source_quantities or quantities(en, 'en') - source_quantities:
         return None
     supported = evidence([raw], market)
-    if any(script_market_issues(s, market) or sentence_issue(s, supported) for s in split_sentences(it) + split_sentences(en)):
+    if any(script_market_issues(s, market) or sentence_issue(s, supported) or trade_issue(s,[article]) for s in split_sentences(it) + split_sentences(en)):
         return None
     return (it.rstrip('.!?') + '.', en.rstrip('.!?') + '.')
 
