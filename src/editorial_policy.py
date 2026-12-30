@@ -7,6 +7,8 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit, parse_qsl, urlencode, urlunsplit
 from hashlib import sha256
 import re
+from fed_calendar import known_events
+from text_normalize import split_sentences
 
 VERSION = '2026-12-28-v2'
 # Count guidance is deliberately below four minutes: reserve room for dates,
@@ -224,7 +226,8 @@ def editorial_report(chapters, market, day, *, stories=(), institutionals=(), we
             'institutional_candidates': [{k: r[k] for k in ('source', 'published_at', 'url', 'evidence_id')} for r in institutionals], 'institutional_sources_mentioned': institutional_covered, 'news_sources_mentioned': story_sources,
             'week_sentiment_observations': sentiment_observed, 'week_ahead_events_available': len(upcoming_events(market,day)),
             'week_ahead_official_sources': [{'date': raw, 'event': labels[0], 'source': source}
-                for raw, labels, source in JANUARY_2027_EVENTS if day <= datetime.fromisoformat(raw).date() <= day + timedelta(days=7)],
+                for raw, labels, source in JANUARY_2027_EVENTS if day <= datetime.fromisoformat(raw).date() <= day + timedelta(days=7)]
+                + [{"date": d.isoformat(), "event": labels[0], "source": source} for d, labels, source in known_events(market, day)],
             'source_context_recovered': list(recovered_sources), 'source_context_recovered_ids': list(recovered_evidence_ids),
             'story_coverage_signals': [{'evidence_id': r['evidence_id'],
                 'status': 'source_backed_fallback' if r['evidence_id'] in recovered_evidence_ids else
@@ -287,6 +290,7 @@ def upcoming_events(market, today):
     for raw, labels, _source in JANUARY_2027_EVENTS:
         d = date.fromisoformat(raw)
         if today <= d <= today + timedelta(days=7): events.add((d, labels))
+    events.update((d, labels) for d, labels, _ in known_events(market, today))
     return sorted(events)
 
 
@@ -296,9 +300,23 @@ def append_agenda(italian, english, market, today, sunday=False):
     it, en = [dict(c) for c in italian], [dict(c) for c in english]
     macro = [next((c for c in cs if c['id'] == 'macro'), None) for cs in (it, en)]
     rows = upcoming_events(market, today)
+    # A same-day central-bank minutes event is important even if other events fill the cap.
+    policy_rows = {(d, labels) for d, labels, _ in known_events(market, today)}
+    rows.sort(key=lambda r: (r[0], r not in policy_rows, r[1]))
+    if any(d == today for d, _ in rows):
+        no_release = r"\b(?:nessun\w*|non ci sono|assenza di|no|there are no|nothing)\b[^.]{0,60}?\b(?:dat[oi]|rilasci\w*|release\w*|pubblicazion\w+|agenda|calendar\w*|data)\b"
+        for c in macro:
+            if c:
+                c['text'] = ' '.join(sentence for sentence in split_sentences(c['text']) if not re.search(no_release, sentence, re.I))
+    if policy_rows:
+        minutes_pattern = r'\b(?:verbal[ei]|minutes)\b[^.!?]{0,80}\b(?:Fed|FOMC|Federal Reserve)\b|\b(?:Fed|FOMC|Federal Reserve)\b[^.!?]{0,80}\b(?:verbal[ei]|minutes)\b'
+        for c in macro:
+            if c:
+                c['text'] = ' '.join(sentence for sentence in split_sentences(c['text'])
+                                     if not re.search(minutes_pattern, sentence, re.I))
     selected = []
     for d, labels in rows:
-        # Do not duplicate the calendar when both versions already named the event.
+        # Only skip if the complete dated label appears, not an ambiguous Fed reference.
         if all(c and labels[i].casefold() in c['text'].casefold() for i,c in enumerate(macro)):
             continue
         selected.append((d, labels))
@@ -306,12 +324,19 @@ def append_agenda(italian, english, market, today, sunday=False):
     if not selected:
         return it, en, False
     for lang, chapters in enumerate((it, en)):
-        items = [(f'{d.day} {MONTHS_IT[d.month-1]}, {labels[0]}' if lang == 0 else
-                  f'{MONTHS_EN[d.month-1]} {d.day}, {labels[1]}') for d, labels in selected]
-        prefix = ('Tra gli appuntamenti indicati dai calendari disponibili: ' if lang == 0 else 'Among the events listed in the available calendars: ')
-        text = prefix + '; '.join(items) + '.'
+        same_day = [labels[lang] for d, labels in selected if d == today]
+        future_items = [(f'{d.day} {MONTHS_IT[d.month-1]}, {labels[0]}' if lang == 0 else
+                         f'{MONTHS_EN[d.month-1]} {d.day}, {labels[1]}')
+                        for d, labels in selected if d != today]
+        today_text = (('In agenda oggi: ' if lang == 0 else "On today's agenda: ")
+                      + '; '.join(same_day) + '.') if same_day else ''
+        future_text = (('Tra gli appuntamenti indicati dai calendari disponibili: ' if lang == 0
+                        else 'Among the events listed in the available calendars: ')
+                       + '; '.join(future_items) + '.') if future_items else ''
+        original = macro[lang]['text'] if macro[lang] else ''
+        text = ' '.join(x for x in (today_text, original, future_text) if x).strip()
         if macro[lang]:
-            macro[lang]['text'] += ' ' + text
+            macro[lang]['text'] = text
         else:
             pos = next((i for i, c in enumerate(chapters) if c['id'] in ('crypto', 'close')), len(chapters))
             chapters.insert(pos, {'id': 'macro', 'title': TITLES['macro'][lang], 'text': text})

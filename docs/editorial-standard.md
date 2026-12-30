@@ -125,3 +125,30 @@ Il controllo di parità IT/EN agisce prima della pubblicazione, anche sulle
 traduzioni e sul recupero di articoli. È una guardia mirata, non verifica
 semantica universale né prova indipendente della fonte. Le fixture distinguono
 casi corretti e mutazioni con numeri identici; nessuna chiamata AI aggiuntiva.
+
+### 30 dicembre — macro, rendimenti comparabili e calendario Fed
+
+- Per CPI/core CPI YoY usare le serie FRED BLS non destagionalizzate
+  CPIAUCNS/CPILFENS, come il dato ufficiale annuale. CPI, core CPI e core PCE
+  confrontano lo stesso mese dell'anno precedente per data esatta, non per
+  indice della lista. Se manca un mese di base (es. ottobre 2025), precedente
+  N/A. Mai usare un livello dell'indice come percentuale. Il precedente NON
+  è il consenso; senza una fonte di consenso verificata, omettere il giudizio
+  sopra/sotto/in linea con le attese nei testi generati, in IT e EN.
+- Solo rendimenti giornalieri datati, della stessa fonte e seduta, possono
+  generare lo spread BTP/Bund. Una rilevazione mensile FRED/OECD resta
+  storica nella sottochiave dedicata con periodo; non può alimentare né il
+  valore giornaliero né lo spread. Non inventare 107 bp nel codice: se
+  Stooq non rende dati giornalieri verificabili, N/A.
+- Calendario ufficiale Fed: entro i sette giorni, massimo due GET pubbliche
+  (8 secondi di timeout, zero retry/redirect, nessun servizio a pagamento)
+  sulle pagine del mese corrente e successivo se necessario. Estrarre
+  esclusivamente la riga FOMC Minutes e il suo giorno/orario; convertire
+  da New York a Roma con fusi IANA. Fallback circoscritto al 30/12/2026
+  documentato dalla fonte ufficiale. Nessuna inferenza di una data da una
+  riunione o da una pagina indisponibile. Inserire l'evento reale in modo
+  deterministico nel copione bilingue, rimuovendo affermazioni di agenda
+  vuota o date/orari dei verbali non verificati.
+- I riscontri incrociati di controllo esterno verificano prima la fonte
+  originaria e poi altri riferimenti indipendenti allo stesso periodo,
+  metrica e orario; divergenza non spiegata non è prova di errore.

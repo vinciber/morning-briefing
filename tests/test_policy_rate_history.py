@@ -51,7 +51,7 @@ def test_fed_target_range_uses_previous_distinct_range(monkeypatch):
     assert market_fetcher.get_fed_target_range() == {
         'value': '3.75% - 4.00%',
         'previous': '3.50% - 3.75%',
-        'release_date': '2026-09-19',
+        'observed_on': '2026-09-19',
     }
 
 

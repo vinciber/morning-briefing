@@ -21,6 +21,8 @@ load_dotenv()
 from numeric_guard import script_market_issues, clean_market_sentences, label_market_periods, clean_briefing_market_fields
 from spoken_markets import final_market_issues
 from macro_time import future_date, policy_value, describe_indicator
+from fed_calendar import known_events
+from macro_claim_guard import clean_macro_fields, clean_macro_surprises, macro_keep_mask
 from etf_flows import verified_flow, flow_sentence, flow_card, verified_weekly_flow, weekly_flow_sentence
 from editorial_policy import (INSTITUTIONAL, select_stories, source_context, editorial_report,
                               WORD_TARGETS, CRYPTO_WORD_TARGET, edition_kind, append_agenda, narration_market_view, append_week_sentiment)
@@ -168,6 +170,7 @@ REGOLA CRITICA — MACRO TRUTH (BCE/FED):
 - Per la BCE (ECB), il tasso monitorato dai mercati è il DEPOSIT FACILITY RATE.
 - Il tasso principale di rifinanziamento (Refi) viene citato solo per il contesto dei mutui immobiliari.
 - Usa SOLO le date e i valori dei tassi del blocco [MACRO GROUND TRUTH] fornito nel messaggio utente per riferirti a riunioni passate/future e ai tassi correnti.
+- Per CPI/PCE/PIL/occupazione, previous significa dato precedente, MAI atteso. In assenza di consenso verificato, non dichiarare sorprese positive/negative o in linea con le attese.
 
 REGOLA CRITICA — market_impact.direction:
 "direction" indica l'impatto netto sul SENTIMENT DI MERCATO, NON la direzione del prezzo.
@@ -186,8 +189,7 @@ TABELLA OBBLIGATORIA:
   Crisi geopolitica / guerra → "bearish"
   De-escalation              → "bullish"
   PIL/occupazione positivi   → "bullish"
-  Inflazione sopra attese    → "bearish"
-  Inflazione sotto attese    → "bullish"
+  Inflazione sopra/sotto attese → non valutare la sorpresa: il feed non contiene un consenso verificato. Il precedente non è una previsione.
   Sanzioni / blocco commercio→ "bearish"
   Accordo commerciale        → "bullish"
 
@@ -691,6 +693,8 @@ def _build_week_ahead(md):
             continue
         if today <= d <= today + timedelta(days=7) and entry.get('label'):
             lines.append((d, f"  {DAYS_IT[d.weekday()]} {d.strftime('%d/%m')} — USA {entry['label']}"))
+    for d, labels, _source in known_events(md, today):
+        lines.append((d, f"  {DAYS_IT[d.weekday()]} {d.strftime('%d/%m')} — {labels[0]}"))
     lines.sort(key=lambda x: x[0])
     # Dedup mantenendo l'ordine (fed_funds/ecb_rate possono comparire due volte)
     out, seen = [], set()
@@ -750,7 +754,7 @@ def _set_policy_rate_cards(md, *, ecb_deposit, ecb_refi, fed_rate_range,
         'label_en': 'Fed Funds Rate',
         'value': fed_rate_range,
         'last_meeting_date': fed_last,
-        'observed_on': source_fed.get('release_date'),
+        'observed_on': source_fed.get('observed_on') or source_fed.get('release_date'),
         'status': 'released',
         'next_meeting': fed_next,
     }
@@ -764,7 +768,7 @@ REGOLE DI VERIFICA (le frasi non conformi vengono eliminate):
 - Scrivi per chi ascolta: verbi naturali (sale, perde, cede, guadagna), frasi brevi, niente linguaggio da tabella. Non usare segno più/meno se il verbo esprime già la direzione. Evita ripetizioni e formule burocratiche.
 - Per la verifica automatica conserva una frase, un solo strumento e una sola percentuale, con un periodo esplicito: "rispetto alla chiusura precedente", "nelle 24 ore" (crypto) o "nella settimana". Varia la costruzione senza togliere il periodo o la data verificata; il raggruppamento di riserva avviene dal feed dopo la verifica. Non trasformare rilevazioni intraday in chiusure.
 - In italiano usa "paura estrema" per Extreme Fear, "invita alla prudenza"; non dire che le altcoin non si muovono se un movimento assoluto sulle 24 ore supera il 2%.
-- Non dire "stabile" o "invariato" se la variazione è N/A.
+- Non dire "stabile" o "invariato" se la variazione è N/A. Non confrontare dati macro con le attese: non è disponibile un consenso verificato. Non inventare date dei verbali Fed; usa esclusivamente gli appuntamenti indicati.
 - Scrivi "rendimento decennale USA" e "BTP decennale". Il dato STOXX 600 viene da un replicante: di' "il proxy EXSA dello STOXX 600".
 - Decisioni delle banche centrali solo se le fonti le danno per prese; le previsioni restano previsioni attribuite alla fonte.
 - Nessun consiglio di investimento.
@@ -942,12 +946,13 @@ def run():
             releases_today.append(f"EU {item.get('label', key)} ({'riunione' if item.get('next_meeting') == today_iso else 'pubblicazione'})")
     if jobless_claims_day(datetime.now(timezone.utc).date()).isoformat() == today_iso:
         releases_today.append('USA richieste settimanali di sussidi di disoccupazione (pubblicazione)')
+    releases_today += [labels[0] for d, labels, _ in known_events(md, date.fromisoformat(today_iso)) if d.isoformat() == today_iso]
     macro_today_line = (
         f"\nMACRO OGGI ({today_iso}): {', '.join(releases_today)}\n"
         if releases_today else
         f"\nMACRO OGGI ({today_iso}): calendario non disponibile (NON dire che non ci sono dati in uscita)\n"
         if not macro_calendar_covered(datetime.now(timezone.utc).date()) else
-        f"\nMACRO OGGI ({today_iso}): nessuno (NON inventare dati in uscita oggi)\n"
+        f"\nMACRO OGGI ({today_iso}): nessun appuntamento individuato nei calendari consultati; copertura non integrale (NON dichiarare che non esistono altri appuntamenti)\n"
     )
 
     audio_market_context = market_context + macro_today_line
@@ -1221,6 +1226,7 @@ def run():
                 for field in fields:
                     if isinstance(data.get(field), str):
                         data[field], _ = clean_trade_text(data[field], articles_slim)
+        clean_macro_fields(briefing)
         ensure_reasons(briefing)
 
         logger.info(
@@ -1430,7 +1436,7 @@ def run():
                 if removed:
                     logger.warning('Briefing cut: chapter=%s reason=%s sentences_removed=%d of %d',
                                    chapter.get('id'), reason, removed, len(split_sentences(before)))
-            chapter['text'] = checked
+            chapter['text'] = clean_macro_surprises(checked)
         # A chapter emptied by the checks is dropped, never translated or faked.
         chapters_it = [c for c in chapters_it if c['text'].strip()]
         if not macro_calendar_covered(datetime.now(timezone.utc).date()):
@@ -1504,6 +1510,24 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
         chapters_it, chapters_en, recovered_sources = restore_source_context(
             chapters_it, chapters_en, candidates, articles_with_impact if not is_sunday else [], narration_md,
             max_stories=4 if is_sunday else 3, recovered_evidence_ids=recovered_evidence_ids)
+        # Do not let recovered article prose introduce an unsupported macro surprise.
+        # Remove affected aligned pairs rather than publish different languages.
+        for it_ch, en_ch in zip(chapters_it, chapters_en):
+            if it_ch['id'] != en_ch['id']:
+                raise BriefingRejected('semantic:narration:chapter_alignment')
+            before_it, before_en = it_ch['text'], en_ch['text']
+            if clean_macro_surprises(before_it) == before_it and clean_macro_surprises(before_en) == before_en:
+                continue
+            it_parts, en_parts = split_sentences(before_it), split_sentences(before_en)
+            if len(it_parts) != len(en_parts):
+                raise BriefingRejected('semantic:narration:macro_surprise=' + it_ch['id'])
+            pairs = [pair for pair, keep_it, keep_en in zip(zip(it_parts, en_parts),
+                     macro_keep_mask(before_it), macro_keep_mask(before_en)) if keep_it and keep_en]
+            it_ch['text'], en_ch['text'] = (' '.join(pair[i] for pair in pairs) for i in (0, 1))
+            if clean_macro_surprises(it_ch['text']) != it_ch['text'] or clean_macro_surprises(en_ch['text']) != en_ch['text']:
+                raise BriefingRejected('semantic:narration:macro_surprise=' + it_ch['id'])
+        chapters_it = [c for c in chapters_it if c['text'].strip()]
+        chapters_en = [c for c in chapters_en if c['text'].strip()]
         # Recovered article prose is subject to the same source-bound check.
         for lang_chapters in (chapters_it, chapters_en):
             for chapter in lang_chapters:
