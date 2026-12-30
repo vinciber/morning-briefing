@@ -57,3 +57,49 @@ def describe_indicator(item, today):
         if value:
             parts.append(f'{label} {value}')
     return ', '.join(parts) or 'data non verificata'
+
+
+def shift_month(day, delta):
+    """Shift a monthly observation by an exact number of calendar months."""
+    month = day.year * 12 + day.month - 1 + delta
+    year, m = divmod(month, 12)
+    return date(year, m + 1, 1)
+
+
+def monthly_yoy(observations, observation_date):
+    """Annual rates for the actual month and the preceding calendar month.
+
+    A hole, nonfinite value, or contradictory duplicate is not silently
+    replaced by the neighbouring observation.
+    """
+    import math
+    try:
+        current = date.fromisoformat(observation_date)
+    except (TypeError, ValueError):
+        return None, None
+    if current.day != 1:
+        return None, None
+    values = {}
+    seen = set()
+    for row in observations:
+        try:
+            d = date.fromisoformat(row['date'])
+            v = float(row['value'])
+            if d.day != 1 or not math.isfinite(v) or v <= 0:
+                v = None
+        except (KeyError, TypeError, ValueError):
+            try:
+                d = date.fromisoformat(row['date'])
+            except (KeyError, TypeError, ValueError):
+                continue
+            v = None
+        if d in seen and values[d] != v:
+            values[d] = None
+        elif d not in seen:
+            values[d] = v
+        seen.add(d)
+
+    def rate(d):
+        a, b = values.get(d), values.get(shift_month(d, -12))
+        return 100 * (a / b - 1) if a is not None and b is not None else None
+    return rate(current), rate(shift_month(current, -1))

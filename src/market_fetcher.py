@@ -3,7 +3,7 @@ import json, logging, math, os, requests
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from macro_time import reference_period
+from macro_time import reference_period, monthly_yoy
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -444,33 +444,65 @@ def get_stooq(symbol):
         logger.error(f'Stooq {symbol}: {e}')
         return 'N/A', 'N/A'
 
-def get_btp_10y_yield():
-    """Recupera il rendimento del BTP 10Y. Prova Stooq, fallback su FRED."""
-    # 1. Prova Stooq (Daily)
-    SESSION_DATES.pop('10YITY.B', None)
-    val, chg = get_stooq('10YITY.B')
-    if val != 'N/A':
-        return val, chg
-        
-    # 2. Fallback su FRED (Monthly benchmark)
+def _yield_card(symbol, monthly_series, today=None):
+    """A daily benchmark and a historical monthly series are different products."""
+    today = today or datetime.now(ZoneInfo('Europe/Rome')).date()
+    SESSION_DATES.pop(symbol, None)
+    val, chg = get_stooq(symbol)
+    card = {'value': 'N/A', 'change': 'N/A', 'status': 'unavailable',
+            'change_period': 'vs_previous_close', 'source_symbol': symbol}
+    try:
+        observed = date.fromisoformat(SESSION_DATES.get(symbol, ''))
+        number = float(val)
+        if math.isfinite(number) and timedelta(0) < today - observed <= timedelta(days=7):
+            return dict(card, value=f'{number:.2f}%', change=chg,
+                        status='available', session_date=observed.isoformat(),
+                        source='Stooq', frequency='daily', yield_percent=number)
+    except (ValueError, TypeError):
+        pass
     if FRED_API_KEY:
-        logger.info('🔄 Stooq BTP 10Y failed. Falling back to FRED (IRLTLT01ITM156N)...')
         try:
-            # IRLTLT01ITM156N: Long-Term Government Bond Yields: 10-year for Italy
-            url = (f'https://api.stlouisfed.org/fred/series/observations'
-                   f'?series_id=IRLTLT01ITM156N&api_key={FRED_API_KEY}'
-                   f'&file_type=json&sort_order=desc&limit=1')
-            r = requests.get(url, timeout=15)
+            r = requests.get('https://api.stlouisfed.org/fred/series/observations',
+                params={'series_id': monthly_series, 'api_key': FRED_API_KEY,
+                        'file_type': 'json', 'sort_order': 'desc', 'limit': 1}, timeout=15)
             r.raise_for_status()
-            data = r.json().get('observations', [])
-            if data and data[0]['value'] != '.':
-                yield_val = float(data[0]['value'])
-                # Nota: chg è stimato o N/A per il fallback bench
-                return f'{yield_val:.2f}', 'N/A'
-        except Exception as e:
-            logger.error(f'FRED Italy 10Y Fallback failed: {e}')
-            
-    return 'N/A', 'N/A'
+            row = r.json().get('observations', [])[0]
+            observed = date.fromisoformat(row['date'])
+            value = float(row['value'])
+            if observed.day == 1 and observed <= today and math.isfinite(value):
+                card['historical_monthly'] = {
+                    'value': f'{value:.2f}%', 'reference_period': observed.strftime('%Y-%m'),
+                    'source': 'FRED/OECD', 'source_series': monthly_series,
+                    'frequency': 'monthly'}
+                card['reason'] = 'monthly_fallback_not_daily'
+        except (ValueError, KeyError, TypeError, IndexError, requests.RequestException):
+            logger.warning('Monthly yield fallback unavailable: %s', monthly_series)
+    return card
+
+
+def get_btp_10y_yield():
+    return _yield_card('10YITY.B', 'IRLTLT01ITM156N')
+
+
+def bond_spread(btp, bund):
+    """Only combine same-date daily benchmarks from the same feed."""
+    unavailable = {'value': 'N/A', 'change': 'N/A', 'status': 'unavailable',
+                   'reason': 'no_matched_daily_benchmarks'}
+    if not (btp.get('status') == bund.get('status') == 'available'
+            and btp.get('frequency') == bund.get('frequency') == 'daily'
+            and btp.get('source') == bund.get('source') == 'Stooq'
+            and btp.get('session_date') and btp.get('session_date') == bund.get('session_date')):
+        return unavailable
+    try:
+        date.fromisoformat(btp['session_date'])
+        a, b = (float(row.get('yield_percent', row['value'].rstrip('%'))) for row in (btp, bund))
+        if not all(map(math.isfinite, (a, b))):
+            return unavailable
+    except (TypeError, ValueError, KeyError):
+        return unavailable
+    return {'value': f'{(a-b)*100:.0f} bp', 'change': '', 'status': 'available',
+            'source': 'Stooq', 'frequency': 'daily', 'session_date': btp['session_date']}
+
 
 def get_fred_series(series_id):
     if not FRED_API_KEY:
@@ -543,24 +575,8 @@ def get_fred_release_calendar(days=8):
         return []
 
 def get_bund_10y_yield():
-    """Rendimento Bund 10Y (per lo spread BTP-Bund). Stooq, fallback FRED (mensile)."""
-    val, chg = get_stooq('10YDEY.B')
-    if val != 'N/A':
-        return val, chg
-    if FRED_API_KEY:
-        logger.info('🔄 Stooq Bund 10Y failed. Falling back to FRED (IRLTLT01DEM156N)...')
-        try:
-            url = (f'https://api.stlouisfed.org/fred/series/observations'
-                   f'?series_id=IRLTLT01DEM156N&api_key={FRED_API_KEY}'
-                   f'&file_type=json&sort_order=desc&limit=1')
-            r = requests.get(url, timeout=15)
-            r.raise_for_status()
-            data = r.json().get('observations', [])
-            if data and data[0]['value'] != '.':
-                return f'{float(data[0]["value"]):.2f}', 'N/A'
-        except Exception as e:
-            logger.error(f'FRED Germany 10Y Fallback failed: {e}')
-    return 'N/A', 'N/A'
+    return _yield_card('10YDEY.B', 'IRLTLT01DEM156N')
+
 
 def get_fed_target_range():
     """Target range UFFICIALE Fed Funds da FRED (DFEDTARL/DFEDTARU, serie giornaliere).
@@ -600,7 +616,7 @@ def get_fed_target_range():
 
         result = {
             'value': f'{current[0]:.2f}% - {current[1]:.2f}%',
-            'release_date': latest_date,
+            'observed_on': latest_date,
         }
         if previous:
             result['previous'] = f'{previous[0]:.2f}% - {previous[1]:.2f}%'
@@ -738,8 +754,8 @@ def get_macro_calendar() -> dict:
 
     # Serie FRED → (label, unità, decimali)
     SERIES = {
-        'cpi':         ('CPIAUCSL',       'CPI YoY USA',          1, '%', 'CPI YoY USA'),
-        'core_cpi':    ('CPILFESL',       'Core CPI YoY USA',     1, '%', 'Core CPI YoY USA'),
+        'cpi':         ('CPIAUCNS',       'CPI YoY USA',          1, '%', 'CPI YoY USA'),
+        'core_cpi':    ('CPILFENS',       'Core CPI YoY USA',     1, '%', 'Core CPI YoY USA'),
         'nfp':         ('PAYEMS',         'Non-Farm Payrolls',     0, 'K', 'Non-Farm Payrolls'),
         'unemployment':('UNRATE',         'Unemployment Rate USA', 1, '%', 'Tasso Disoccupazione USA'),
         'pce_core':    ('PCEPILFE',       'PCE Core YoY',         1, '%', 'PCE Core YoY'),
@@ -820,30 +836,9 @@ def get_macro_calendar() -> dict:
 
             # Calcolo Valore Visualizzato (val_fmt) e Previous
             if key in ('cpi', 'core_cpi', 'pce_core'):
-                # Filtra valori nulli per calcolo YoY corretto
-                clean_obs = [o for o in obs if o['value'] != '.']
-                
-                # Calcola YoY reale (vs 12 mesi fa)
-                val = float(latest['value'])
-                yoy_obs = clean_obs[12] if len(clean_obs) >= 13 else None
-                if yoy_obs:
-                    base_val = float(yoy_obs['value'])
-                    yoy_val = ((val - base_val) / base_val) * 100
-                    val_fmt = f'{yoy_val:.{decimals}f}{unit}'
-                else:
-                    val_fmt = f'{val:.{decimals}f}' # Fallback
-                
-                # Previous YoY (dato del mese scorso vs 13 mesi fa)
-                prev_latest_obs = clean_obs[1] if len(clean_obs) > 1 else None
-                prev_base_obs = clean_obs[13] if len(clean_obs) >= 14 else None
-                
-                if prev_latest_obs and prev_base_obs:
-                    p_val = float(prev_latest_obs['value'])
-                    p_base = float(prev_base_obs['value'])
-                    p_yoy = ((p_val - p_base) / p_base) * 100
-                    prev_fmt = f'{p_yoy:.{decimals}f}{unit}'
-                else:
-                    prev_fmt = 'N/A'
+                yoy, prev_yoy = monthly_yoy(obs, date_str)
+                val_fmt = f'{yoy:.{decimals}f}{unit}' if yoy is not None else 'N/A'
+                prev_fmt = f'{prev_yoy:.{decimals}f}{unit}' if prev_yoy is not None else 'N/A'
 
             elif key == 'nfp':
                 # NFP: Valore è la variazione (+200k), Previous è la variazione del mese scorso
@@ -871,10 +866,13 @@ def get_macro_calendar() -> dict:
                 'value':        val_fmt,
                 'previous':     prev_fmt,
                 'reference_period': reference_period(date_str, 'quarter' if key == 'gdp' else 'month'),
-                'status':       'released',
+                'status':       'released' if val_fmt != 'N/A' else 'unverified',
+                'source':       'FRED',
+                'source_series': series_id,
+                'source_url':   f'https://fred.stlouisfed.org/series/{series_id}',
                 'next_release': NEXT_RELEASE.get(key, 'N/A'),
             }
-            logger.info(f'✅ {label_it}: {val_fmt} (prev: {prev_fmt})')
+            logger.info(f'{label_it}: {val_fmt} (prev: {prev_fmt})')
 
         except Exception as e:
             logger.error(f'✗ FRED {key} ({series_id}): {e}')
@@ -1203,17 +1201,11 @@ def run():
     else:
         logger.info('EURO STOXX 50 futures roll non usato: %s', futures['reason'])
 
-    val, chg = get_btp_10y_yield()
-    results['btp_10y'] = {'value': f'{_format_market_value(val)}%' if val != 'N/A' else 'N/A', 'change': chg}
-    logger.info(f'BTP 10Y: {val}')
-
-    bund_val, _ = get_bund_10y_yield()
-    try:
-        spread_bp = (float(str(val).replace(',', '')) - float(str(bund_val).replace(',', ''))) * 100
-        results['btp_bund_spread'] = {'value': f'{spread_bp:.0f} bp', 'change': ''}
-    except (ValueError, TypeError):
-        results['btp_bund_spread'] = {'value': 'N/A', 'change': 'N/A'}
-    logger.info(f"Spread BTP-Bund: {results['btp_bund_spread']['value']}")
+    results['btp_10y'] = get_btp_10y_yield()
+    results['bund_10y'] = get_bund_10y_yield()
+    results['btp_bund_spread'] = bond_spread(results['btp_10y'], results['bund_10y'])
+    logger.info('BTP 10Y: %s; BTP-Bund spread: %s',
+                results['btp_10y']['value'], results['btp_bund_spread']['value'])
 
     val, chg = get_global_m2_proxy()
     results['global_m2'] = {'value': _format_market_value(val), 'change': chg}
@@ -1237,7 +1229,7 @@ def run():
         if key in results:
             results[key]['change_period'] = 'vs_previous_close'
     for key, symbol in FEED_SYMBOLS.items():
-        if key in results and SESSION_DATES.get(symbol):
+        if key in results and key != 'btp_10y' and SESSION_DATES.get(symbol):
             results[key]['session_date'] = SESSION_DATES[symbol]
             results[key]['source_symbol'] = symbol
             results[key]['source'] = 'Stooq' if key == 'btp_10y' else 'Yahoo Finance'
@@ -1262,6 +1254,8 @@ def run():
     logger.info('📅 Fetching macro calendar...')
     results['macro_calendar'] = get_macro_calendar()
     results['macro_calendar_eu'] = get_macro_calendar_eu()
+    from fed_calendar import fetch_minutes
+    results['fed_minutes_calendar'] = fetch_minutes(datetime.now(ZoneInfo('Europe/Rome')).date())
 
     fed_range = get_fed_target_range()
     if fed_range:
