@@ -149,3 +149,47 @@ def final_market_issues(text, market, language=None):
         if sentence not in (expected if language is None else expected[:1] if language == 'it' else expected[1:]):
             issues.append('spoken market group differs from verified feed')
     return issues
+
+
+def compact_verified_groups(italian, english, market, *, sunday=False):
+    """Coalesce already checked price statements by actual session, not by prose.
+
+    Preserve the verified instruments in both languages and leave nonnumeric
+    commentary untouched. If the two languages disagree about the instruments
+    or any row is not eligible for our renderer, leave the original text alone.
+    """
+    if sunday:
+        return italian, english  # preserve the separately validated weekly grammar
+    eligible = {'finance','asia','occidente','chiusure','wall_street','europa','commodities'}
+    period = 'vs_previous_close'
+    out = [[], []]
+    for a,b in zip(italian,english):
+        pair = [dict(a),dict(b)]
+        if a['id']==b['id'] and a['id'] in eligible:
+            split = [split_sentences(c['text']) for c in pair]
+            keys, positions = [[],[]], [[],[]]
+            for lang, parts in enumerate(split):
+                for i,sentence in enumerate(parts):
+                    assets = _assets(normalize_text(sentence))
+                    if not assets or not PERCENT.search(sentence):
+                        continue
+                    if final_market_issues(sentence, market, ('it','en')[lang]):
+                        continue
+                    if all(_row(market,k,period) is not None for k in assets):
+                        keys[lang] += assets
+                        positions[lang].append(i)
+            if (len(positions[0]) > 1 or len(positions[1]) > 1) and keys[0] and set(keys[0])==set(keys[1]):
+                # Detection of duplicates is based on the verified asset identity.
+                unique = tuple(dict.fromkeys(keys[0]))
+                rendered = render_groups(unique,market,period)
+                if rendered[0] and rendered[1]:
+                    for i,c in enumerate(pair):
+                        pos,parts=positions[i],split[i]
+                        kept=[s for j,s in enumerate(parts) if j not in pos]
+                        kept.insert(pos[0],rendered[i])
+                        c['text']=' '.join(kept)
+        for i,c in enumerate(pair):
+            out[i].append(c)
+    if len(italian)!=len(english):
+        raise ValueError('chapter_alignment')
+    return tuple(out)

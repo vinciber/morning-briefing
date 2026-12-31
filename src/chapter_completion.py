@@ -83,7 +83,7 @@ def _unsupported_altcoin_absence(sentence):
 
 
 # These are the provider's recurring filler templates, not a general NLP rewrite.
-_STOCK_SENTIMENT = re.compile(r'^(?:Il sentiment di mercato (?:è marcato|è caratterizzato) da un valore|Market sentiment is (?:marked|characterized) by a value)\b', re.I)
+_STOCK_SENTIMENT = re.compile(r'^(?:Il sentiment di mercato (?:è marcato|è caratterizzato) da un valore|Market sentiment is (?:marked|characterized) by a value|Il Fear & Greed è a|Fear & Greed(?: index)? is at|The Fear & Greed(?: index)? is at)\b', re.I)
 _FEAR_CLASSES = {'extreme fear': ('paura estrema', 'extreme fear'), 'fear': ('paura', 'fear'),
                  'neutral': ('neutralità', 'neutral'), 'greed': ('avidità', 'greed'),
                  'extreme greed': ('avidità estrema', 'extreme greed')}

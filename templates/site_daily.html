@@ -354,6 +354,9 @@
             {{ cat_labels_en.get(item.get('category', 'mercati'), item.get('category', '').replace('_',' ').upper()) }}
           {% endif %}
         </span>
+        {% if item.get('editorial_freshness') in ('unverified','context','historical') or item.get('date_status') == 'unverified' %}
+        <span class="tier-badge">{% if item.get('editorial_freshness') == 'historical' or item.get('editorial_freshness') == 'context' %}{{ 'Contesto, non notizia del giorno' if lang == 'it' else 'Background, not today’s news' }}{% else %}{{ 'Data non verificata' if lang == 'it' else 'Publication date unverified' }}{% endif %}</span>
+        {% endif %}
         {% set sentiment_val = item.get('sentiment_label', 'mixed') %}
         <span class="impact-badge impact-{{ sentiment_val }}">
           {% if sentiment_val == 'bullish' %}▲ bullish

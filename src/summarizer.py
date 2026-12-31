@@ -19,12 +19,13 @@ import time
 load_dotenv()
 
 from numeric_guard import script_market_issues, clean_market_sentences, label_market_periods, clean_briefing_market_fields
-from spoken_markets import final_market_issues
+from spoken_markets import final_market_issues, compact_verified_groups
 from macro_time import future_date, policy_value, describe_indicator
 from fed_calendar import known_events
 from macro_claim_guard import clean_macro_fields, clean_macro_surprises, macro_keep_mask
+from editorial_semantics import (clean_generated, clean_written, clean_article_modalities, finalize_chapters)
 from etf_flows import verified_flow, flow_sentence, flow_card, verified_weekly_flow, weekly_flow_sentence
-from editorial_policy import (INSTITUTIONAL, select_stories, source_context, editorial_report,
+from editorial_policy import (INSTITUTIONAL, select_stories, source_context, editorial_report, annotate_article_freshness,
                               WORD_TARGETS, CRYPTO_WORD_TARGET, edition_kind, append_agenda, narration_market_view, append_week_sentiment)
 from editorial_news import restore_source_context, verified_source_excerpt
 from news_metric_guard import clean_trade_text, guard_trade_articles, trade_issue
@@ -768,7 +769,7 @@ REGOLE DI VERIFICA (le frasi non conformi vengono eliminate):
 - Scrivi per chi ascolta: verbi naturali (sale, perde, cede, guadagna), frasi brevi, niente linguaggio da tabella. Non usare segno più/meno se il verbo esprime già la direzione. Evita ripetizioni e formule burocratiche.
 - Per la verifica automatica conserva una frase, un solo strumento e una sola percentuale, con un periodo esplicito: "rispetto alla chiusura precedente", "nelle 24 ore" (crypto) o "nella settimana". Varia la costruzione senza togliere il periodo o la data verificata; il raggruppamento di riserva avviene dal feed dopo la verifica. Non trasformare rilevazioni intraday in chiusure.
 - In italiano usa "paura estrema" per Extreme Fear, "invita alla prudenza"; non dire che le altcoin non si muovono se un movimento assoluto sulle 24 ore supera il 2%.
-- Non dire "stabile" o "invariato" se la variazione è N/A. Non confrontare dati macro con le attese: non è disponibile un consenso verificato. Non inventare date dei verbali Fed; usa esclusivamente gli appuntamenti indicati.
+- Non dire "stabile" o "invariato" se la variazione è N/A. Non confrontare dati macro con le attese: non è disponibile un consenso verificato. Non inventare date dei verbali Fed; usa esclusivamente gli appuntamenti indicati. I valori macro numerici saranno resi in modo deterministico: non duplicarli nel testo generato. Le rivendicazioni devono conservare una chiara attribuzione, non presentarle come eventi confermati. Evita causalità non dimostrata.
 - Scrivi "rendimento decennale USA" e "BTP decennale". Il dato STOXX 600 viene da un replicante: di' "il proxy EXSA dello STOXX 600".
 - Decisioni delle banche centrali solo se le fonti le danno per prese; le previsioni restano previsioni attribuite alla fonte.
 - Nessun consiglio di investimento.
@@ -885,7 +886,7 @@ def run():
             'shanghai':  'SHANGHAI (chiusura Asia)',
             'hang_seng': 'HANG SENG (Hong Kong)',
             'btp_10y':   'BTP 10Y',
-            'global_m2': 'Global M2 Liquidity (proxy mensile)',
+            'global_m2': 'M2 USA in USD; proxy direzionale delle regioni (non aggregato globale)',
 
         }
         for key, label in labels.items():
@@ -896,6 +897,8 @@ def run():
                 period = item.get('change_period') or ('monthly proxy' if key == 'global_m2' else 'vs previous close')
                 if item.get('session_date'):
                     period += f", session: {item['session_date']}"
+                if item.get('reference_period'):
+                    period += f", reference: {item['reference_period']}"
                 lines.append(f"  {label}: {val} ({chg}; period: {period})")
 
         europe_futures = md.get('europe_futures') or {}
@@ -1227,6 +1230,7 @@ def run():
                     if isinstance(data.get(field), str):
                         data[field], _ = clean_trade_text(data[field], articles_slim)
         clean_macro_fields(briefing)
+        clean_written(briefing, articles_slim)
         ensure_reasons(briefing)
 
         logger.info(
@@ -1257,6 +1261,8 @@ def run():
         # Guard the existing bilingual article summaries before any optional audio reuse.
         articles_with_impact = guard_trade_articles(guard_article_quantities(clean_article_claims(
             _merge_article_impacts(articles, briefing.pop('article_impacts', [])), md)))
+        clean_article_modalities(articles_with_impact)
+        annotate_article_freshness(articles_with_impact, now)
 
         # --- GENERAZIONE AUDIO SCRIPT ---
         today_str = datetime.now(timezone.utc).strftime('%d %B %Y')
@@ -1436,7 +1442,7 @@ def run():
                 if removed:
                     logger.warning('Briefing cut: chapter=%s reason=%s sentences_removed=%d of %d',
                                    chapter.get('id'), reason, removed, len(split_sentences(before)))
-            chapter['text'] = clean_macro_surprises(checked)
+            chapter['text'] = clean_generated(clean_macro_surprises(checked), trade_sources)
         # A chapter emptied by the checks is dropped, never translated or faked.
         chapters_it = [c for c in chapters_it if c['text'].strip()]
         if not macro_calendar_covered(datetime.now(timezone.utc).date()):
@@ -1450,7 +1456,7 @@ def run():
         logger.info('🎙️ Generazione Audio EN (traduzione da IT)...')
 
         translate_prompt = """You are a professional financial radio translator. Translate the JSON array of Italian podcast chapters to English.
-Preserve the exact array structure. Preserve each numerical period (previous close, 24 hours, week, reference month, release or effective date). For each object in the array, keep the 'id' identical, translate the 'title' and the 'text' to English preserving:
+Preserve the exact array structure. Preserve each numerical period (previous close, 24 hours, week, reference month, release or effective date). Preserve the country, unit, and source certainty exactly. A claim of an attack is a claim, not confirmed fact. For each object in the array, keep the 'id' identical, translate the 'title' and the 'text' to English preserving:
 - All numbers, percentages, and tickers exactly as in the source
 - Preserve the exact trade metric and parties: import prices are not import volumes or import values; keep the approximation, direction, unit (percent versus percentage points), comparison period and duration.
 - Preserve the exact financial instrument and measure: "rendimento decennale USA" means "US ten-year Treasury yield", never "decade-to-date return". Never exchange two instruments or their periods.
@@ -1534,10 +1540,22 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
                 trade_sources = crypto_context if chapter['id'] == 'crypto' else finance_sources
                 if any(trade_issue(s,trade_sources) for s in split_sentences(chapter['text'])):
                     raise BriefingRejected('semantic:narration:recovered_trade_metric=' + chapter['id'])
+        # Add one or two evidence-backed crypto stories only when meaningful context is missing.
+        if sum(len(c['text'].split()) for c in chapters_it if c['id']=='crypto') < CRYPTO_WORD_TARGET[0]:
+            chapters_it, chapters_en, crypto_recovered_sources = restore_source_context(
+                chapters_it, chapters_en, crypto_context, articles_with_impact, narration_md,
+                max_stories=2, target='crypto', recovered_evidence_ids=recovered_evidence_ids)
+            recovered_sources = sorted(set(recovered_sources) | set(crypto_recovered_sources))
         if recovered_sources:
             logger.info('Source-backed context recovery: %s', ', '.join(recovered_sources))
         if is_sunday:
             chapters_it, chapters_en = append_week_sentiment(chapters_it, chapters_en, sent_rows)
+        # A model cannot bind a correct number to the wrong country or unit;
+        # macro actuals are emitted only by this bilingual deterministic renderer.
+        chapters_it, chapters_en = finalize_chapters(
+            chapters_it, chapters_en, md, now.date(), finance_sources + crypto_context,
+            jobless_today=jobless_claims_day(now.date()) == now.date())
+        chapters_it, chapters_en = compact_verified_groups(chapters_it, chapters_en, narration_md, sunday=is_sunday)
         chapters_it, chapters_en, agenda_added = append_agenda(
             chapters_it, chapters_en, md, datetime.now(timezone.utc).date(), sunday=is_sunday)
         # The generated groups are a narrower, deterministic output grammar;
@@ -1580,6 +1598,8 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
             etf_weekly=bool(verified_weekly_flow(flow, datetime.now(timezone.utc).date())) if flow else False,
             sentiment_observed=len(sent_rows), recovered_sources=recovered_sources, recovered_evidence_ids=recovered_evidence_ids)
         briefing['editorial_quality']['trade_metric_guard_interventions'] = trade_interventions
+        briefing['editorial_quality']['macro_rendering'] = 'deterministic_source_cards'
+        briefing['editorial_quality']['semantic_guard_scope'] = ['macro_quantities', 'yield_units', 'attack_attribution']
         if trade_interventions:
             briefing['editorial_quality']['flags'].append('trade_metric_claims_filtered_or_recovered')
             briefing['editorial_quality']['status'] = 'partial'

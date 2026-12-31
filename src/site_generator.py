@@ -60,7 +60,7 @@ def build_market_strip(market_data, lang='it'):
         ('eth',       'ETH'),
         ('fear_greed', 'FEAR & GREED'),
         ('btc_etf_flow', 'BTC ETF'),
-        ('global_m2', 'M2 GLOBAL'),
+        ('global_m2', 'M2 USA (PROXY)' if lang == 'it' else 'US M2 (PROXY)'),
     ]
     # Voci derivate dalla sezione crypto (annidata)
     data = dict(market_data)

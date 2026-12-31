@@ -504,26 +504,49 @@ def bond_spread(btp, bund):
             'source': 'Stooq', 'frequency': 'daily', 'session_date': btp['session_date']}
 
 
-def get_fred_series(series_id):
+def get_monthly_m2_series(series_id):
+    """Monthly observation and exact year-on-year comparator; never skip gaps."""
     if not FRED_API_KEY:
-        return 'N/A', 'N/A'
+        return None
     try:
-        url = (f'https://api.stlouisfed.org/fred/series/observations'
-               f'?series_id={series_id}&api_key={FRED_API_KEY}'
-               f'&file_type=json&sort_order=desc&limit=14')
-        r = requests.get(url, timeout=15)
-        obs = [o for o in r.json()['observations'] if o['value'] != '.']
-        if len(obs) < 2:
-            return 'N/A', 'N/A'
-        latest = float(obs[0]['value'])
-        yoy_obs = obs[12] if len(obs) >= 13 else obs[-1]
-        yoy_base = float(yoy_obs['value'])
-        yoy_pct = ((latest - yoy_base) / yoy_base) * 100
-        val_str = f'${latest/1000:.1f}T' if latest > 1000 else f'${latest:.0f}B'
-        return val_str, f'{yoy_pct:+.1f}% YoY'
+        r = requests.get('https://api.stlouisfed.org/fred/series/observations',
+            params={'series_id':series_id,'api_key':FRED_API_KEY,'file_type':'json',
+                    'sort_order':'desc','limit':25},timeout=15)
+        r.raise_for_status()
+        obs=r.json()['observations']
+        from math import isfinite
+        now=datetime.now(timezone.utc).date()
+        valid=[]
+        for row in obs:
+            try:
+                d=date.fromisoformat(row['date'])
+                val=float(row['value'])
+                if d.day==1 and d<=now and isfinite(val) and val>0:
+                    valid.append((d,val))
+            except (TypeError,ValueError,KeyError):
+                continue
+        if not valid:
+            return None
+        d=max(x[0] for x in valid)
+        values={v for day,v in valid if day==d}
+        if len(values)!=1 or (now-d).days>120:
+            return None
+        yoy,_=monthly_yoy(obs,d.isoformat())
+        return {'source_series':series_id,'reference_period':d.strftime('%Y-%m'),
+                'value':values.pop(),'yoy_pct':yoy}
     except Exception as e:
-        logger.error(f'FRED {series_id}: {e}')
-        return 'N/A', 'N/A'
+        logger.warning('FRED monthly M2 %s: %s',series_id,type(e).__name__)
+        return None
+
+
+def get_fred_series(series_id):
+    """Compatibility helper used for monthly US dollar M2 only."""
+    row=get_monthly_m2_series(series_id)
+    if not row or series_id!='M2SL':
+        return 'N/A','N/A'
+    amount=row['value']
+    val=f'${amount/1000:.1f}T' if amount>1000 else f'${amount:.0f}B'
+    return val, f"{row['yoy_pct']:+.1f}% YoY" if row['yoy_pct'] is not None else 'N/A'
 
 # Release FRED per la "settimana in arrivo" domenicale — SOLO indicatori non già
 # coperti dal calendario statico del summarizer (CPI/NFP/PIL/PCE/Fed/BCE).
@@ -625,28 +648,35 @@ def get_fed_target_range():
         logger.error(f'FRED Fed target range: {e}')
         return None
 
+def get_global_m2_card():
+    """US M2 level (USD billions), plus directional four-region proxy only
+    when all exact monthly YoY rates share an observation month. Never call
+    the US figure a global balance or infer contraction from missing regions.
+    """
+    series=('M2SL','MABMM301EZM189S','MYAGM2JPM189S','MYAGM2CNM189N')
+    rows=[get_monthly_m2_series(k) for k in series]
+    us=rows[0]
+    card={'value':'N/A','change':'N/A','source':'FRED','source_series':'M2SL',
+          'value_scope':'US M2, not global aggregate','frequency':'monthly',
+          'change_period':'year_over_year','global_proxy_status':'unverified'}
+    if not us:
+        return card
+    amount=us['value']
+    card.update(value=f'${amount/1000:.1f}T' if amount>1000 else f'${amount:.0f}B',
+                reference_period=us['reference_period'])
+    if us['yoy_pct'] is not None:
+        card['change']=f"US YoY: {us['yoy_pct']:+.1f}%"
+    if all(r and r['yoy_pct'] is not None and r['reference_period']==us['reference_period'] for r in rows):
+        expanding=sum(r['yoy_pct']>0 for r in rows)
+        card.update(global_proxy_status='available',global_proxy_positive_regions=expanding,
+                    global_proxy_series=list(series),global_proxy_reference_period=us['reference_period'])
+        card['change']+=f' | M2 proxy: {expanding}/4 regions positive'
+    return card
+
+
 def get_global_m2_proxy():
-    if not FRED_API_KEY:
-        return 'N/A', 'N/A'
-    try:
-        us_val, us_chg = get_fred_series('M2SL')
-        _, eu_chg = get_fred_series('MABMM301EZM189S')
-        _, jp_chg = get_fred_series('MYAGM2JPM189S')
-        _, cn_chg = get_fred_series('MYAGM2CNM189N')
-        changes = [us_chg, eu_chg, jp_chg, cn_chg]
-        expanding = sum(
-            1 for c in changes
-            if c != 'N/A' and float(
-                c.replace('%','').replace(' YoY','').replace('+','')
-            ) > 0
-        )
-        trend = ('expanding 📈' if expanding >= 3
-                 else 'contracting 📉' if expanding <= 1
-                 else 'flat ➡️')
-        return us_val, f'{trend} | US YoY: {us_chg}'
-    except Exception as e:
-        logger.error(f'Global M2 proxy: {e}')
-        return 'N/A', 'N/A'
+    card=get_global_m2_card()
+    return card['value'],card['change']
 
 def get_crypto_fear_greed():
     """Recupera l'indice Crypto Fear & Greed da alternative.me."""
@@ -974,6 +1004,7 @@ def get_macro_calendar_eu() -> dict:
                 'status':       'released',
                 'next_release': NEXT_RELEASE_EU.get('gdp_eu', 'N/A'),
                 'region':       'EU',
+                'source': 'Eurostat', 'source_series': 'namq_10_gdp', 'source_url': gdp_url,
             }
             logger.info(f'✅ EU PIL QoQ: {val:.1f}% ({date_str})')
         else:
@@ -1000,6 +1031,7 @@ def get_macro_calendar_eu() -> dict:
                 'status':       'released',
                 'next_release': NEXT_RELEASE_EU.get('cpi_eu', 'N/A'),
                 'region':       'EU',
+                'source': 'Eurostat', 'source_series': 'prc_hicp_minr', 'source_url': cpi_url,
             }
             logger.info(f'✅ EU CPI YoY: {val:.1f}% ({date_str})')
 
@@ -1025,6 +1057,7 @@ def get_macro_calendar_eu() -> dict:
                 'status':       'released',
                 'next_release': NEXT_RELEASE_EU.get('unemployment_eu', 'N/A'),
                 'region':       'EU',
+                'source': 'Eurostat', 'source_series': 'une_rt_m', 'source_url': unemp_url,
             }
             logger.info(f'✅ EU Disoccupazione: {val:.1f}% ({date_str})')
 
@@ -1207,9 +1240,8 @@ def run():
     logger.info('BTP 10Y: %s; BTP-Bund spread: %s',
                 results['btp_10y']['value'], results['btp_bund_spread']['value'])
 
-    val, chg = get_global_m2_proxy()
-    results['global_m2'] = {'value': _format_market_value(val), 'change': chg}
-    logger.info(f'Global M2: {val} ({chg})')
+    results['global_m2'] = get_global_m2_card()
+    logger.info('US M2 / regional proxy: %s', results['global_m2'])
 
     from etf_flows import flow_card
     etf_data = get_etf_flow()

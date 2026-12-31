@@ -10,7 +10,7 @@ import re
 from fed_calendar import known_events
 from text_normalize import split_sentences
 
-VERSION = '2026-12-28-v2'
+VERSION = '2026-12-31-v3'
 # Count guidance is deliberately below four minutes: reserve room for dates,
 # spoken numbers, deterministic coverage recovery, pauses and the final greeting.
 WORD_TARGETS = {'weekday': (220, 280), 'monday': (240, 290), 'saturday': (210, 270), 'sunday': (240, 290)}
@@ -124,6 +124,25 @@ def eligible_story(article, now, *, weekly=False, institutional=False):
     return published >= cutoff
 
 
+def annotate_article_freshness(articles, now):
+    """Preserve originals, distinguish recently published news from context.
+    Unknown date, event listings and old reports cannot silently become today's news.
+    """
+    for article in articles:
+        published = strict_datetime(article.get('published_at') or article.get('date'))
+        path = urlsplit(canonical_url(article.get('url'))).path.lower()
+        if '/events/' in path:
+            status = 'context'
+        elif not published or published > now or article.get('date_status')=='unverified':
+            status = 'unverified'
+        elif published < now-timedelta(hours=36):
+            status = 'historical'
+        else:
+            status = 'recent'
+        article['editorial_freshness']=status
+    return articles
+
+
 def select_stories(articles, now, *, weekly=False, institutional=False, crypto=False, limit=4):
     """Dedup canonical URLs and limit each source. Labels never prove causality."""
     rows, seen, per_source = [], set(), {}
@@ -196,6 +215,7 @@ def editorial_report(chapters, market, day, *, stories=(), institutionals=(), we
     institutional_covered = sorted({r['source'] for r in institutionals if source_mentioned(r['source'], news)})
     flags = []
     if words < WORD_TARGETS[kind][0]: flags.append('finance_below_target')
+    if words > WORD_TARGETS[kind][1]: flags.append('finance_above_target')
     if crypto_words < CRYPTO_WORD_TARGET[0]: flags.append('crypto_below_target')
     if set(available) - heard: flags.append('available_market_coverage_gap')
     if len(available) < len(expected): flags.append('market_data_incomplete')
