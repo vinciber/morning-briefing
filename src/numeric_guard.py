@@ -104,7 +104,7 @@ PERIOD_WORDS = {
 # Preserve the instrument, not just the number. A ten-year yield is not a
 # cumulative return over ten years or since the start of a decade.
 US_10Y = (
-    r"\b(?:US\s+10Y(?:\s+yield)?|(?:U\.?S\.?|US|USA|United States)\s+"
+    r"\b(?:rendiment\w*\s+(?:del\s+)?10Y|10Y\s+yield|US\s+10Y(?:\s+yield)?|(?:U\.?S\.?|US|USA|United States)\s+"
     r"(?:10|ten)[- ]year\s+(?:Treasury\s+)?(?:bond\s+)?yield|"
     r"(?:10|ten)[- ]year\s+(?:U\.?S\.?\s+)?Treasury\s+(?:bond\s+)?yield|"
     r"yield\s+on\s+(?:the\s+)?(?:U\.?S\.?\s+)?(?:10|ten)[- ]year\s+Treasur\w+|"

@@ -346,7 +346,7 @@
             </div>
             <div class="news-grid">
                 {% set featured_items = [] %}
-                {% for item in all_articles if (item.relevance_score | default(0)) >= 0.6 %}
+                {% for item in all_articles if (item.relevance_score | default(0)) >= 0.6 and item.get('editorial_freshness', 'recent') == 'recent' and item.get('date_status') != 'unverified' %}
                     {% set _ = featured_items.append(item) %}
                 {% endfor %}
                 {% set featured_items = featured_items | sort(attribute='relevance_score', reverse=True) %}

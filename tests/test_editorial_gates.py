@@ -124,6 +124,13 @@ def test_full_summary_run_with_fake_models(monkeypatch, tmp_path):
     groq.Groq = lambda **_: object()
     sys.modules.setdefault('groq', groq)
     import summarizer
+    from datetime import datetime, timezone
+    class FixtureClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            value = datetime(2026, 12, 24, 7, tzinfo=timezone.utc)
+            return value.astimezone(tz) if tz else value.replace(tzinfo=None)
+    monkeypatch.setattr(summarizer, 'datetime', FixtureClock)
     monkeypatch.setattr(summarizer, 'Groq', lambda **_: object())
     monkeypatch.setattr(summarizer, 'GROQ_API_KEYS', [('SYNTHETIC', 'x')])
     monkeypatch.setattr(summarizer, 'GEMINI_API_KEYS', [])

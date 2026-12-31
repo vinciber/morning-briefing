@@ -13,6 +13,7 @@ from numeric_guard import (quantities, translation_quantities_match, market_subj
 from text_normalize import normalize_text, split_sentences
 from editorial_policy import canonical_url, source_mentioned, evidence_identity
 from news_metric_guard import trade_issue, trade_parity
+from editorial_semantics import semantic_issue
 
 
 def _normalized(value):
@@ -60,12 +61,12 @@ def safe_summary_pair(article, market):
     if quantities(it, 'it') - source_quantities or quantities(en, 'en') - source_quantities:
         return None
     supported = evidence([raw], market)
-    if any(script_market_issues(s, market) or sentence_issue(s, supported) or trade_issue(s,[article]) for s in split_sentences(it) + split_sentences(en)):
+    if any(script_market_issues(s, market) or sentence_issue(s, supported) or trade_issue(s,[article]) or semantic_issue(s,[article]) for s in split_sentences(it) + split_sentences(en)):
         return None
     return (it.rstrip('.!?') + '.', en.rstrip('.!?') + '.')
 
 
-def restore_source_context(italian, english, candidates, articles, market, *, max_stories=3, recovered_evidence_ids=None):
+def restore_source_context(italian, english, candidates, articles, market, *, max_stories=3, recovered_evidence_ids=None, target='notizie'):
     """Only add source-attributed safe bilingual summaries for missing source coverage.
 
     Actual model-authored passages are preserved. Source names are a conservative
@@ -73,8 +74,10 @@ def restore_source_context(italian, english, candidates, articles, market, *, ma
     """
     from audio_chapters import TITLES
     it, en = [dict(c) for c in italian], [dict(c) for c in english]
-    used_it = ' '.join(c['text'] for c in it if c['id'] not in ('crypto', 'close'))
-    used_en = ' '.join(c['text'] for c in en if c['id'] not in ('crypto', 'close'))
+    if target not in ('notizie','crypto'):
+        raise ValueError('unsupported context target')
+    used_it = ' '.join(c['text'] for c in it if c['id']=='crypto') if target=='crypto' else ' '.join(c['text'] for c in it if c['id'] not in ('crypto','close'))
+    used_en = ' '.join(c['text'] for c in en if c['id']=='crypto') if target=='crypto' else ' '.join(c['text'] for c in en if c['id'] not in ('crypto','close'))
     by_url = {}
     for a in articles:
         url = canonical_url(a.get('url'))
@@ -107,8 +110,18 @@ def restore_source_context(italian, english, candidates, articles, market, *, ma
         name = source.split(' (')[0]
         if not name or len(name) > 80 or not re.fullmatch(r"[\w àèéìòù&.'’-]+", name):
             continue
-        additions[0].append(f'{name} riferisce: {pair[0]}')
-        additions[1].append(f'{name} reports: {pair[1]}')
+        if target == 'crypto':
+            from editorial_policy import strict_datetime
+            from audio_chapters import MONTHS_IT, MONTHS_EN
+            published = strict_datetime(row.get('published_at'))
+            if not published:
+                continue
+            # A story about yesterday's $50k is not a real-time quote today.
+            additions[0].append(f'Il {published.day} {MONTHS_IT[published.month-1]}, {name} riportava: {pair[0]}')
+            additions[1].append(f'On {MONTHS_EN[published.month-1]} {published.day}, {name} reported: {pair[1]}')
+        else:
+            additions[0].append(f'{name} riferisce: {pair[0]}')
+            additions[1].append(f'{name} reports: {pair[1]}')
         sources.add(source)
         if recovered_evidence_ids is not None:
             recovered_evidence_ids.append(identity)
@@ -118,11 +131,12 @@ def restore_source_context(italian, english, candidates, articles, market, *, ma
         text = ' '.join(additions[lang])
         if not text:
             continue
-        existing = next((c for c in chapters if c['id'] == 'notizie'), None)
+        existing = next((c for c in chapters if c['id'] == target), None)
         if existing:
             existing['text'] += ' ' + text
         else:
-            item = {'id': 'notizie', 'title': TITLES['notizie'][lang], 'text': text}
-            pos = next((i for i, c in enumerate(chapters) if c['id'] in ('macro', 'crypto', 'close')), len(chapters))
+            item = {'id': target, 'title': TITLES[target][lang], 'text': text}
+            following = ('close',) if target == 'crypto' else ('macro', 'crypto', 'close')
+            pos = next((i for i, c in enumerate(chapters) if c['id'] in following), len(chapters))
             chapters.insert(pos, item)
     return it, en, sorted(sources)

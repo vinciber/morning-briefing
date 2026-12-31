@@ -6,9 +6,11 @@ from text_normalize import normalize_text
 
 ACRONYMS = {
     'it': {'ETF': 'fondo negoziato in borsa', 'BCE': 'Banca centrale europea',
-           'ECB': 'Banca centrale europea', 'CPI': 'indice dei prezzi al consumo'},
+           'ECB': 'Banca centrale europea', 'CPI': 'indice dei prezzi al consumo',
+           'PIL': 'prodotto interno lordo', 'PCE': 'indice delle spese per consumi personali', 'QoQ': 'sul trimestre precedente', 'GNL': 'gas naturale liquefatto', 'LNG': 'gas naturale liquefatto'},
     'en': {'ETF': 'exchange traded fund', 'ECB': 'European Central Bank',
-           'BCE': 'European Central Bank', 'CPI': 'consumer price index'},
+           'BCE': 'European Central Bank', 'CPI': 'consumer price index',
+           'GDP': 'gross domestic product', 'PCE': 'personal consumption expenditures price index', 'QoQ': 'quarter on quarter', 'LNG': 'liquefied natural gas'},
 }
 
 

@@ -152,3 +152,41 @@ casi corretti e mutazioni con numeri identici; nessuna chiamata AI aggiuntiva.
 - I riscontri incrociati di controllo esterno verificano prima la fonte
   originaria e poi altri riferimenti indipendenti allo stesso periodo,
   metrica e orario; divergenza non spiegata non è prova di errore.
+
+### 31 dicembre — macro deterministica, unità e attribuzione
+
+- Le percentuali macro prodotte dal modello non sono fatti attestati solo
+  perché coincidono con un numero nei dati. Il capitolo macro ricostruisce
+  le osservazioni effettive in IT/EN dalle card strutturate: paese/area,
+  serie, periodo, status e unità. Assenze o metadati incompatibili comportano
+  omissione. Non inferire valori italiani dal dato USA o dell'Eurozona.
+- PIL USA: variazione trimestrale annualizzata BEA; PIL Eurozona: variazione sul
+  trimestre precedente. Se entrambi appartengono allo stesso trimestre, il
+  tasso trimestrale USA derivato è esplicitamente approssimato. Non è un dato
+  aggiuntivo della fonte. Le decisioni, i valori osservati e l'agenda futura
+  restano distinti.
+- Non usare bps/punti percentuali per variazioni relative percentuali di
+  Treasury/BTP/Bund; protezione inclusiva delle abbreviazioni 10Y e riepiloghi
+  scritti. Le rivendicazioni di attacchi riconoscibili dalle fonti restano
+  attribuite; se la modalità non è dimostrabile, la frase viene omessa in
+  entrambe le lingue. Nei titoli delle notizie conserva l'originale e
+  neutralizza l'impatto generato quando la parafrasi non è verificabile.
+- Il controllo `editorial_semantics` è mirato e conservativo: non è un
+  fact-checker universale, e può omettere frasi anche corrette che non
+  riesce a legare alla fonte. I dati grezzi restano distinti dal testo.
+- Raggruppare le variazioni di asset già verificati per la seduta effettiva;
+  non modificare la grammatica settimanale della domenica. Nel capitolo crypto
+  recuperare fino a due contesti già presenti nei riassunti bilinguistici
+  qualificati, datati e attribuiti, senza confondere prezzo storico con
+  quello live. Indicatore di qualità quando parole sopra o sotto la guida;
+  il limite MP3 di 240 secondi resta invariato e non aggirato.
+- Le date mancanti e le pagine evento non costituiscono notizie recenti:
+  mantenere i link come contesto, contrassegnarli sulle card e non promuoverli
+  in Top Stories. Nessun aggiornamento retroattivo della pubblicazione.
+- La chiave compatibile `global_m2` espone il livello USA (FRED M2SL), non
+  un aggregato mondiale. Il proxy direzionale delle quattro regioni è
+  disponibile solo se tutte le serie hanno un confronto annuale per mese
+  esatto e medesimo periodo. Buchi o periodi divergenti non sono contrazione.
+- Nessuna chiamata LLM aggiuntiva; i recuperi sono deterministici dal feed
+  esistente. Nessuna fonte a pagamento. Collaudo sintetico senza rete e
+  pubblicazione reale separata e autorizzata.

@@ -35,11 +35,14 @@ def sanitize_audio_text(text, language='it'):
 
     # Instrument codes are read letter by letter: say the instrument.
     if language == 'it':
+        text = re.sub(r'\bpiantola\s+LNG\b', 'impianto di GNL', text, flags=re.I)
+        text = re.sub(r'\bhanno dichiarato attacchi\b', 'hanno rivendicato attacchi', text, flags=re.I)
         text = re.sub(r'\b(?:il )?rendimento (?:del )?(?:US|USA) ?10 ?(?:Y|anni)(?: Yield)?\b',
                       'il rendimento decennale USA', text, flags=re.I)
         text = re.sub(r'\bUS ?10 ?Y(?: Yield)?\b', 'rendimento decennale USA', text)
         text = re.sub(r'\bBTP ?10 ?(?:Y\b|anni\b)', 'BTP decennale', text)
     else:
+        text = re.sub(r'\bhave declared attacks\b', 'have claimed attacks', text, flags=re.I)
         text = re.sub(r'\bUS ?10 ?Y(?: Yield| yield)?\b', 'US ten-year yield', text)
         text = re.sub(r'\bBTP ?10 ?Y(?: yield)?\b', 'Italian ten-year BTP', text)
 
