@@ -75,6 +75,7 @@ ASSETS = {
     'sp500': ('S&P 500',), 'nasdaq': ('Nasdaq',), 'dow': ('Dow Jones',),
     'vix': ('VIX',), 'gold': ('oro', 'gold'), 'oil_brent': ('Brent',),
     'dxy': ('DXY', 'Dollar Index', 'indice del dollaro'), 'eur_usd': ('EUR/USD', 'euro-dollaro', 'euro-dollar'),
+    'usd_eur': ('USD/EUR', 'USD-EUR', 'USDEUR', 'dollaro-euro', 'dollaro/euro', 'dollar-euro', 'dollar/euro'),
     'btp_10y': ('BTP decennale', 'BTP 10Y', 'BTP a dieci anni', 'Italian ten-year BTP', 'ten-year Italian bond yield'),
     'stoxx_600': ('STOXX 600',), 'ftse_mib': ('FTSE MIB',),
     'nikkei': ('Nikkei',), 'shanghai': ('Shanghai',), 'hang_seng': ('Hang Seng',),
@@ -136,6 +137,14 @@ CLAUSES = r'[,;:]\s+|\s+(?:mentre|while|whereas|as|but|ma)\s+'
 def _assets(sentence):
     matches = [key for key, names in ASSET_ALIASES.items() if any(
         re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence, re.I) for name in names)]
+    # Allow whitespace and alternative slash/dash formatting, keeping the
+    # orientation distinct. Only EUR/USD has a qualified feed in this project.
+    for key, pattern in (
+        ('eur_usd', r'(?<!\w)EUR\s*[/–—-]\s*USD(?!\w)'),
+        ('usd_eur', r'(?<!\w)USD\s*[/–—-]\s*EUR(?!\w)|\b(?:dollaro|dollar)\s+(?:contro|against|versus)\s+(?:l[’\']?\s*|the\s+)?euro\b'),
+    ):
+        if key not in matches and re.search(pattern, sentence, re.I):
+            matches.append(key)
     if re.search(US_10Y, sentence, re.I):
         matches.append('us_10y')
     return matches
@@ -184,8 +193,8 @@ def _named_day_mismatch(sentence, item):
 
 _MONTHS_IT = 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split()
 _MONTHS_EN = 'january february march april may june july august september october november december'.split()
-_IT_SESSION_DATE = re.compile(r'\b(?:seduta|chiusura) del (\d{1,2}) (' + '|'.join(_MONTHS_IT) + r')\b', re.I)
-_EN_SESSION_DATE = re.compile(r'\b(?:session|close|trading) (?:on|of|in the) (' + '|'.join(_MONTHS_EN) + r') (\d{1,2})\b|\b(' + '|'.join(_MONTHS_EN) + r') (\d{1,2}) (?:session|close|trading)\b', re.I)
+_IT_SESSION_DATE = re.compile(r'\b(?:seduta|chiusura|quotazione) del (\d{1,2}) (' + '|'.join(_MONTHS_IT) + r')\b', re.I)
+_EN_SESSION_DATE = re.compile(r'\b(?:session|close|trading|quote) (?:on|of|in the) (' + '|'.join(_MONTHS_EN) + r') (\d{1,2})\b|\b(' + '|'.join(_MONTHS_EN) + r') (\d{1,2}) (?:session|close|trading)\b', re.I)
 
 
 def _explicit_session_date_mismatch(sentence, item):
@@ -207,6 +216,12 @@ def _market_sentence_issue(sentence, market, strict=False):
             not PERCENT.search(str((market.get('btp_10y') or {}).get('change', ''))):
         return 'btp_10y: change not available'
     matches = _assets(sentence)
+    # A reciprocal is not the same instrument. Do not copy its sign or
+    # calculate a rounded inverse from the displayed rounded percentage.
+    # Leave only the canonical EUR/USD row, even if an inverse is plausible.
+    if 'usd_eur' in matches and (PERCENT.search(sentence) or
+            re.search(DIRECTION_UP + '|' + DIRECTION_DOWN + '|' + FLAT_WORDS, sentence, re.I)):
+        return 'usd_eur: inverse pair not independently qualified'
     # Feed changes are relative percentages, never an asserted number of basis
     # points or percentage points. A yield level/delta requires separate data.
     if set(matches) & {'us_10y', 'btp_10y'} and re.search(r'\b(?:basis points?|percentage points?|punti base|punti percentuali|bps?|pb)\b', sentence, re.I):

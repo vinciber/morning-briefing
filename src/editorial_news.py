@@ -14,6 +14,7 @@ from text_normalize import normalize_text, split_sentences
 from editorial_policy import canonical_url, source_mentioned, evidence_identity
 from news_metric_guard import trade_issue, trade_parity
 from editorial_semantics import semantic_issue
+from market_direction import rolling_link_issue
 
 
 def _normalized(value):
@@ -61,7 +62,7 @@ def safe_summary_pair(article, market):
     if quantities(it, 'it') - source_quantities or quantities(en, 'en') - source_quantities:
         return None
     supported = evidence([raw], market)
-    if any(script_market_issues(s, market) or sentence_issue(s, supported) or trade_issue(s,[article]) or semantic_issue(s,[article]) for s in split_sentences(it) + split_sentences(en)):
+    if any(script_market_issues(s, market) or sentence_issue(s, supported) or trade_issue(s,[article]) or semantic_issue(s,[article]) or rolling_link_issue(s) for s in split_sentences(it) + split_sentences(en)):
         return None
     return (it.rstrip('.!?') + '.', en.rstrip('.!?') + '.')
 

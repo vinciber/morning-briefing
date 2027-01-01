@@ -28,7 +28,8 @@ NAMES = {
 }
 CRYPTO = ('BTC', 'ETH', 'SOL', 'BNB')
 PREFIXES = ('Nella seduta del ', 'In the session on ', 'Nel bilancio della settimana:',
-            'In the weekly recap:', 'Nelle ultime 24 ore:', 'Over the past 24 hours:')
+            'In the weekly recap:', 'Nelle ultime 24 ore:', 'Over the past 24 hours:',
+            'Nella quotazione del ', 'In the quote on ')
 
 
 def _row(market, key, period):
@@ -56,11 +57,15 @@ def _row(market, key, period):
     return value, session
 
 
-def _head(period, session, lang):
+def _head(period, session, lang, fx=False):
     if period == '24h':
         return 'Nelle ultime 24 ore:' if lang == 0 else 'Over the past 24 hours:'
     if period == 'weekly':
         return 'Nel bilancio della settimana:' if lang == 0 else 'In the weekly recap:'
+    if fx:
+        if lang == 0:
+            return f'Nella quotazione del {session.day} {MONTHS_IT[session.month - 1]}, rispetto alla chiusura precedente:'
+        return f'In the quote on {MONTHS_EN[session.month - 1]} {session.day}, versus the previous close:'
     if lang == 0:
         return f'Nella seduta del {session.day} {MONTHS_IT[session.month - 1]}, rispetto alla chiusura precedente:'
     return f'In the session on {MONTHS_EN[session.month - 1]} {session.day}, versus the previous close:'
@@ -94,12 +99,12 @@ def render_groups(keys, market, period):
         row = _row(market, key, period)
         if row is not None:
             value, session = row
-            grouped[session].append((key, value))
+            grouped[(session, key == 'eur_usd' and period == 'vs_previous_close')].append((key, value))
     result = []
-    for session, rows in grouped.items():
+    for (session, fx), rows in grouped.items():
         pair = []
         for lang in (0, 1):
-            head = _head(period, session, lang)
+            head = _head(period, session, lang, fx)
             clauses = [_clause(key, value, lang, i) for i, (key, value) in enumerate(rows)]
             # Keep each clause subject, direction and value independently checked
             # by the original numeric guard before rendering the shared header.
@@ -140,7 +145,7 @@ def final_market_issues(text, market, language=None):
         if len(set(keys)) != len(keys):
             issues.append('duplicate spoken market subject')
             continue
-        period = ('24h' if sentence.startswith(PREFIXES[4:]) else 'weekly'
+        period = ('24h' if sentence.startswith(PREFIXES[4:6]) else 'weekly'
                   if sentence.startswith(PREFIXES[2:4]) else 'vs_previous_close')
         try:
             expected = render_groups(keys, market, period)
