@@ -20,6 +20,7 @@ load_dotenv()
 
 from numeric_guard import script_market_issues, clean_market_sentences, label_market_periods, clean_briefing_market_fields
 from spoken_markets import final_market_issues, compact_verified_groups
+from market_direction import ground_written_overview, clean_rolling_links, rolling_link_issue
 from macro_time import future_date, policy_value, describe_indicator
 from fed_calendar import known_events
 from macro_claim_guard import clean_macro_fields, clean_macro_surprises, macro_keep_mask
@@ -1232,6 +1233,7 @@ def run():
         clean_macro_fields(briefing)
         clean_written(briefing, articles_slim)
         ensure_reasons(briefing)
+        ground_written_overview(briefing, md, now.date(), sunday=is_sunday)
 
         logger.info(
             '🤖 Chiamata 2: LLM Article Impacts (Groq NEWS → Gemini → NEWS_2) '
@@ -1428,6 +1430,8 @@ def run():
                 text = re.sub(r'cautela sugli investitori', 'cautela agli investitori', text, flags=re.I)
             if not is_sunday:
                 text = label_market_periods(text, narration_md, 'it')
+            if chapter['id'] == 'crypto':
+                text = clean_rolling_links(text)
             kept = clean_market_sentences(text, narration_md)
             checked = clean_claims(kept, supported)
             trade_sources = crypto_context if chapter['id'] == 'crypto' else finance_sources
@@ -1499,6 +1503,15 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
                 raise BriefingRejected('semantic:narration:trade_metric=' + chapter['id'])
             if any(sentence_issue(s, supported) for s in split_sentences(chapter['text'])):
                 raise BriefingRejected('semantic:narration:claim=' + chapter['id'])
+        # A translation can introduce a causal/temporal link not present in
+        # the source. Refuse it in both languages before the completion stage.
+        for it_ch, en_ch in zip(chapters_it, chapters_en):
+            if it_ch['id'] != 'crypto':
+                continue
+            left, right = split_sentences(it_ch['text']), split_sentences(en_ch['text'])
+            if any(rolling_link_issue(s) for s in left + right):
+                kept = [(a,b) for a,b in zip(left,right) if not rolling_link_issue(a) and not rolling_link_issue(b)] if len(left)==len(right) else []
+                it_ch['text'], en_ch['text'] = (' '.join(p[i] for p in kept) for i in (0,1))
         # Earlier model prose already passed all gates; remember it so the special
         # output grammar cannot mistakenly reject a legitimate original sentence.
         checked_original = {lang: {(c['id'], sentence) for c in chapters for sentence in split_sentences(c['text'])}
@@ -1564,6 +1577,8 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
             for chapter in chapters:
                 added = ' '.join(sentence for sentence in split_sentences(chapter['text'])
                                  if (chapter['id'], sentence) not in checked_original[lang])
+                if chapter['id'] == 'crypto' and any(rolling_link_issue(s) for s in split_sentences(chapter['text'])):
+                    raise BriefingRejected('semantic:narration:rolling_event_link')
                 if final_market_issues(added, narration_md, language=lang):
                     raise BriefingRejected('semantic:narration:completed_market=' + chapter['id'])
         briefing['audio_narrative_it'] = chapters_it
@@ -1599,7 +1614,8 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
             sentiment_observed=len(sent_rows), recovered_sources=recovered_sources, recovered_evidence_ids=recovered_evidence_ids)
         briefing['editorial_quality']['trade_metric_guard_interventions'] = trade_interventions
         briefing['editorial_quality']['macro_rendering'] = 'deterministic_source_cards'
-        briefing['editorial_quality']['semantic_guard_scope'] = ['macro_quantities', 'yield_units', 'attack_attribution']
+        briefing['editorial_quality']['written_market_rendering'] = 'deterministic_dated_rows'
+        briefing['editorial_quality']['semantic_guard_scope'] = ['macro_quantities', 'yield_units', 'attack_attribution', 'inverse_fx_pair', 'written_market_direction', 'rolling_event_link']
         if trade_interventions:
             briefing['editorial_quality']['flags'].append('trade_metric_claims_filtered_or_recovered')
             briefing['editorial_quality']['status'] = 'partial'
