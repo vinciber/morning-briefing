@@ -73,7 +73,7 @@ def translation_quantities_match(source, translated):
 
 ASSETS = {
     'sp500': ('S&P 500',), 'nasdaq': ('Nasdaq',), 'dow': ('Dow Jones',),
-    'vix': ('VIX',), 'gold': ('oro', 'gold'), 'oil_brent': ('Brent',),
+    'vix': ('VIX',), 'gold': ('oro', 'gold', 'bullion'), 'oil_brent': ('Brent',),
     'dxy': ('DXY', 'Dollar Index', 'indice del dollaro'), 'eur_usd': ('EUR/USD', 'euro-dollaro', 'euro-dollar'),
     'usd_eur': ('USD/EUR', 'USD-EUR', 'USDEUR', 'dollaro-euro', 'dollaro/euro', 'dollar-euro', 'dollar/euro'),
     'btp_10y': ('BTP decennale', 'BTP 10Y', 'BTP a dieci anni', 'Italian ten-year BTP', 'ten-year Italian bond yield'),
@@ -209,6 +209,56 @@ def _explicit_session_date_mismatch(sentence, item):
     return bool(claims) and (not day or any((day.day, day.month) != c for c in claims))
 
 
+# Direct market assertions in prose must not manufacture absolute quotes or
+# unquantified performance. Percentage changes are handled by the existing
+# metric/period/sign gate. Absolute levels instead belong to the deterministic
+# renderer; this avoids accepting a matching but misattributed number.
+_LEVEL = re.compile(r"\b(?:a|at|quota|quoted at|trades? at|trading at|ha chiuso a|closed at|is at|è a|vale|stands? at|stood at|around|near|intorno a|sui|sul|to)\s+(?:[$€]\s*)?(?:\d|(?:un[oa]?|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|cento|mille|[a-z]*(?:cento|mila|milione|miliardo)[a-z]*|venti|trenta|quaranta|cinquanta|sessanta|settanta|ottanta|novanta|one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)\b)", re.I)
+_GENERIC_OIL = re.compile(r'\b(?:petrolio|greggio|crude oil|oil|WTI|West Texas Intermediate)\b', re.I)
+
+
+def _level_issue(sentence, market, matches):
+    # Generic oil is not proof of the Brent instrument (and WTI is different).
+    oil = bool(_GENERIC_OIL.search(sentence))
+    direction = bool(re.search(DIRECTION_UP + '|' + DIRECTION_DOWN + '|' + FLAT_WORDS, sentence, re.I))
+    has_pct = bool(PERCENT.search(sentence))
+    level = bool(_LEVEL.search(PERCENT.sub(' [percent] ', sentence)) or MONEY.search(sentence))
+    bare_level = False
+    bare_text = re.sub(PERIOD_WORDS['24h'], ' [period] ', PERCENT.sub(' [percent] ', sentence), flags=re.I)
+    for names in [ASSET_ALIASES.get(k, ()) for k in matches] + [('petrolio', 'oil', 'greggio', 'WTI')]:
+        for name in names:
+            if re.search(r'(?<!\w)' + re.escape(name) + r'(?:\s+(?:price|prezzo|quotazione))?\s*[:=]?\s*[$€]?\s*\d+(?:[.,]\d+)*(?=$|[\s.!?;,:])', bare_text, re.I):
+                bare_level = True
+    level = level or bare_level
+    # Spot and futures, even for the same commodity, are different measures.
+    if (re.search(r'\b(?:XAU\s*/?\s*USD|spot\s+(?:gold|brent)|(?:gold|oro|brent|petrolio)\s+spot)\b', sentence, re.I)
+            and (level or has_pct or direction)):
+        return 'commodity: unqualified spot benchmark'
+    if re.search(r'\b(?:WTI|West Texas Intermediate)\b', sentence, re.I) and (has_pct or direction or level):
+        return 'oil: unqualified WTI benchmark'
+    if oil and 'oil_brent' not in matches and (level or has_pct or direction):
+        return 'oil: ambiguous or unsupported benchmark'
+    if not matches:
+        return None
+    # Don't interpret a percentage value introduced by "at" as a price.
+    masked = PERCENT.sub(' [percent] ', sentence)
+    # Instrument labels themselves can contain numbers or «a dieci anni».
+    masked = re.sub(US_10Y, ' [instrument] ', masked, flags=re.I)
+    for key in matches:
+        for name in ASSET_ALIASES.get(key, ()):
+            masked = re.sub(r'(?<!\w)' + re.escape(name) + r'(?!\w)', ' [instrument] ', masked, flags=re.I)
+    if _LEVEL.search(masked) or MONEY.search(masked) or bare_level:
+        return 'market: absolute level reserved for source renderer'
+    if not has_pct and direction:
+        if re.search(r'\b(?:potrebbe|potrebbero|could|might|may)\b', sentence, re.I):
+            return None
+        # A bare direction can be news context, but no current market movement
+        # without an explicit dated period and validated numerical change.
+        # Direct quotes are removed and reconstructed from the rows.
+        return 'market: unquantified direction'
+    return None
+
+
 def _market_sentence_issue(sentence, market, strict=False):
     sentence = normalize_text(sentence)
     # "Stable" is a claim too: without a feed change it cannot be said.
@@ -216,6 +266,8 @@ def _market_sentence_issue(sentence, market, strict=False):
             not PERCENT.search(str((market.get('btp_10y') or {}).get('change', ''))):
         return 'btp_10y: change not available'
     matches = _assets(sentence)
+    if __issue := _level_issue(sentence, market, matches):
+        return __issue
     # A reciprocal is not the same instrument. Do not copy its sign or
     # calculate a rounded inverse from the displayed rounded percentage.
     # Leave only the canonical EUR/USD row, even if an inverse is plausible.

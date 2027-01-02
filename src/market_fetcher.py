@@ -172,15 +172,33 @@ def get_yahoo_finance(symbol):
     """
     SESSION_DATES.pop(symbol, None)
     try:
-        url = (f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}'
-               f'?interval=1d&range=5d')
         headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
             'Accept': 'application/json',
         }
-        r = requests.get(url, headers=headers, timeout=15)
-        data = r.json()
-        result = data.get('chart', {}).get('result', [])
+        result = []
+        # Alternate Yahoo host is transport redundancy, not independent data.
+        for host in ('query1.finance.yahoo.com', 'query2.finance.yahoo.com'):
+            try:
+                url = f'https://{host}/v8/finance/chart/{symbol}?interval=1d&range=5d'
+                r = requests.get(url, headers=headers, timeout=15)
+                r.raise_for_status()
+                candidate = r.json().get('chart', {}).get('result', [])
+                if not candidate or (candidate[0].get('meta') or {}).get('symbol') != symbol:
+                    continue
+                closes = candidate[0].get('indicators', {}).get('quote', [{}])[0].get('close', [])
+                if len({c for c in closes if isinstance(c, (int, float)) and not isinstance(c, bool)
+                        and math.isfinite(c) and c > 0}) < 2:
+                    continue
+                if any(c is not None and (not isinstance(c, (int, float)) or isinstance(c, bool)
+                        or not math.isfinite(c) or c <= 0) for c in closes):
+                    continue
+                if not _session_date(candidate[0]):
+                    continue
+                result = candidate
+                break
+            except (requests.RequestException, ValueError, TypeError, KeyError, IndexError, AttributeError):
+                continue
         if not result:
             return 'N/A', 'N/A'
         reported_symbol = (result[0].get('meta') or {}).get('symbol')
@@ -367,22 +385,23 @@ def _weekly_quote(result, symbol, now):
 def get_yahoo_weekly(symbol, now=None):
     """Sunday recap based only on dated source bars from the two target weeks."""
     now = now or datetime.now(timezone.utc)
-    try:
-        url = (f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}'
-               f'?interval=1d&range=1mo')
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-            'Accept': 'application/json',
-        }
-        r = requests.get(url, headers=headers, timeout=15)
-        r.raise_for_status()
-        result = r.json().get('chart', {}).get('result', [])
-        if not result:
-            return _weekly_unavailable(symbol, 'source_unavailable')
-        return _weekly_quote(result[0], symbol, now)
-    except Exception as e:
-        logger.error(f'Yahoo weekly {symbol}: {e}')
-        return _weekly_unavailable(symbol, 'source_error')
+    last = _weekly_unavailable(symbol, 'source_unavailable')
+    for host in ('query1.finance.yahoo.com', 'query2.finance.yahoo.com'):
+        try:
+            url = f'https://{host}/v8/finance/chart/{symbol}?interval=1d&range=1mo'
+            headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+                       'Accept': 'application/json'}
+            r = requests.get(url, headers=headers, timeout=15)
+            r.raise_for_status()
+            result = r.json().get('chart', {}).get('result', [])
+            if not result:
+                continue
+            last = _weekly_quote(result[0], symbol, now)
+            if last.get('status') == 'available':
+                return last
+        except (requests.RequestException, ValueError, TypeError, KeyError, IndexError, AttributeError):
+            last = _weekly_unavailable(symbol, 'source_error')
+    return last
 
 
 # Simboli per il recap settimanale della domenica (chiave → ticker Yahoo)
@@ -1265,6 +1284,10 @@ def run():
             results[key]['session_date'] = SESSION_DATES[symbol]
             results[key]['source_symbol'] = symbol
             results[key]['source'] = 'Stooq' if key == 'btp_10y' else 'Yahoo Finance'
+
+    from market_fallbacks import collect_fallbacks
+    results['market_fallbacks'] = collect_fallbacks(
+        results, FEED_SYMBOLS, ROOT / 'docs' / 'archive', datetime.now(timezone.utc).date())
 
     # Performance settimanale — solo la domenica, alimenta il recap settimanale
     weekly_now = datetime.now(timezone.utc)
