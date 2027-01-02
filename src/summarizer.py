@@ -770,7 +770,7 @@ REGOLE DI VERIFICA (le frasi non conformi vengono eliminate):
 - Scrivi per chi ascolta: verbi naturali (sale, perde, cede, guadagna), frasi brevi, niente linguaggio da tabella. Non usare segno più/meno se il verbo esprime già la direzione. Evita ripetizioni e formule burocratiche.
 - Per la verifica automatica conserva una frase, un solo strumento e una sola percentuale, con un periodo esplicito: "rispetto alla chiusura precedente", "nelle 24 ore" (crypto) o "nella settimana". Varia la costruzione senza togliere il periodo o la data verificata; il raggruppamento di riserva avviene dal feed dopo la verifica. Non trasformare rilevazioni intraday in chiusure.
 - In italiano usa "paura estrema" per Extreme Fear, "invita alla prudenza"; non dire che le altcoin non si muovono se un movimento assoluto sulle 24 ore supera il 2%.
-- Non dire "stabile" o "invariato" se la variazione è N/A. Non confrontare dati macro con le attese: non è disponibile un consenso verificato. Non inventare date dei verbali Fed; usa esclusivamente gli appuntamenti indicati. I valori macro numerici saranno resi in modo deterministico: non duplicarli nel testo generato. Le rivendicazioni devono conservare una chiara attribuzione, non presentarle come eventi confermati. Evita causalità non dimostrata.
+- Non citare prezzi o movimenti dei dati mancanti o N/A, nemmeno scritti in lettere. Non dire "stabile" o "invariato" se la variazione è N/A. Non usare il prezzo spot come future né il WTI come Brent. I riferimenti alternativi datati sono aggiunti solo dal codice, non inventarli. Non confrontare dati macro con le attese: non è disponibile un consenso verificato. Non inventare date dei verbali Fed; usa esclusivamente gli appuntamenti indicati. I valori macro numerici saranno resi in modo deterministico: non duplicarli nel testo generato. Le rivendicazioni devono conservare una chiara attribuzione, non presentarle come eventi confermati. Evita causalità non dimostrata.
 - Scrivi "rendimento decennale USA" e "BTP decennale". Il dato STOXX 600 viene da un replicante: di' "il proxy EXSA dello STOXX 600".
 - Decisioni delle banche centrali solo se le fonti le danno per prese; le previsioni restano previsioni attribuite alla fonte.
 - Nessun consiglio di investimento.
@@ -1512,10 +1512,6 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
             if any(rolling_link_issue(s) for s in left + right):
                 kept = [(a,b) for a,b in zip(left,right) if not rolling_link_issue(a) and not rolling_link_issue(b)] if len(left)==len(right) else []
                 it_ch['text'], en_ch['text'] = (' '.join(p[i] for p in kept) for i in (0,1))
-        # Earlier model prose already passed all gates; remember it so the special
-        # output grammar cannot mistakenly reject a legitimate original sentence.
-        checked_original = {lang: {(c['id'], sentence) for c in chapters for sentence in split_sentences(c['text'])}
-                            for lang, chapters in (('it', chapters_it), ('en', chapters_en))}
         # Required market chapters are completed from the feed in both languages,
         # or nothing is published.
         chapters_it, chapters_en, missing = complete_chapters(
@@ -1571,15 +1567,21 @@ FORMATO OUTPUT OBBLIGATORIO: restituisci SOLO un oggetto JSON con la chiave "aud
         chapters_it, chapters_en = compact_verified_groups(chapters_it, chapters_en, narration_md, sunday=is_sunday)
         chapters_it, chapters_en, agenda_added = append_agenda(
             chapters_it, chapters_en, md, datetime.now(timezone.utc).date(), sunday=is_sunday)
+        # Dated alternative observations are never supplied to the model as
+        # canonical quotes. Append exactly the same qualified context bilingually.
+        from market_fallbacks import fallback_sentences
+        for lang, chapters in (('it', chapters_it), ('en', chapters_en)):
+            refs = fallback_sentences(narration_md, lang)
+            target = next((c for c in chapters if c['id'] in ('commodities', 'occidente', 'chiusure', 'finance', 'wall_street')), None)
+            if refs and target:
+                target['text'] += ' ' + ' '.join(refs)
         # The generated groups are a narrower, deterministic output grammar;
         # independently validate each value and reference against the feed.
         for lang, chapters in (('it', chapters_it), ('en', chapters_en)):
             for chapter in chapters:
-                added = ' '.join(sentence for sentence in split_sentences(chapter['text'])
-                                 if (chapter['id'], sentence) not in checked_original[lang])
                 if chapter['id'] == 'crypto' and any(rolling_link_issue(s) for s in split_sentences(chapter['text'])):
                     raise BriefingRejected('semantic:narration:rolling_event_link')
-                if final_market_issues(added, narration_md, language=lang):
+                if final_market_issues(chapter['text'], narration_md, language=lang):
                     raise BriefingRejected('semantic:narration:completed_market=' + chapter['id'])
         briefing['audio_narrative_it'] = chapters_it
         briefing['audio_script_it'] = '\n\n'.join(c['text'] for c in chapters_it)

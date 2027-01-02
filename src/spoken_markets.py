@@ -11,6 +11,7 @@ from decimal import Decimal
 from audio_chapters import MONTHS_IT, MONTHS_EN
 from numeric_guard import PERCENT, _assets, _decimal, script_market_issues
 from text_normalize import normalize_text, split_sentences
+from market_fallbacks import FALLBACK_PREFIXES, fallback_sentences
 
 NAMES = {
     'sp500': ('L’indice S&P 500', 'The S&P 500'),
@@ -129,6 +130,10 @@ def final_market_issues(text, market, language=None):
     """
     issues = []
     for sentence in split_sentences(normalize_text(text)):
+        if sentence.startswith(FALLBACK_PREFIXES):
+            if sentence not in fallback_sentences(market, language or 'it') and (language is not None or sentence not in fallback_sentences(market, 'en')):
+                issues.append('fallback observation differs from verified reference')
+            continue
         if not sentence.startswith(PREFIXES) or ": " not in sentence:
             issues.extend(script_market_issues(sentence, market))
             continue

@@ -8,7 +8,7 @@ from datetime import date
 import re
 
 from audio_chapters import MONTHS_IT, MONTHS_EN
-from editorial_policy import market_row_state
+from editorial_policy import market_row_state, narration_market_view
 from numeric_guard import PERCENT, _decimal, _assets, DIRECTION_UP, DIRECTION_DOWN
 from text_normalize import split_sentences
 
@@ -78,6 +78,9 @@ def ground_written_overview(briefing, market, day, *, sunday=False):
     """Keep the editorial sentiment label/score; ground its explanation and
     written market recap in actual comparable rows, never raw model inference."""
     it, en = written_snapshot(market, day, sunday=sunday)
+    from market_fallbacks import fallback_sentences
+    it = ' '.join([it] + fallback_sentences(narration_market_view(market, day), 'it'))
+    en = ' '.join([en] + fallback_sentences(narration_market_view(market, day), 'en'))
     briefing['market_impact_summary'] = {'it': it, 'en': en}
     sentiment = briefing.get('sentiment')
     if isinstance(sentiment, dict):

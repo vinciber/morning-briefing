@@ -398,6 +398,9 @@ def narration_market_view(market, day):
         item = market.get(key)
         if isinstance(item, dict) and market_row_state(item, 'vs_previous_close', day) != 'available_dated':
             view[key] = dict(item, change='N/A')
+    if 'market_fallbacks' in market:
+        view['market_fallbacks'] = {key: item for key, item in (market.get('market_fallbacks') or {}).items()
+                                    if isinstance(item, dict) and item.get('as_of') == day.isoformat()}
     weekly = dict(market.get('weekly') or {})
     for key, item in list(weekly.items()):
         if isinstance(item, dict) and market_row_state(item, 'weekly', day) != 'available_dated':
